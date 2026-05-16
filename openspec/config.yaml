@@ -1,0 +1,20 @@
+context: |
+  语言：中文（简体）
+  所有产出物必须用简体中文撰写。
+rules:
+  proposal:
+    - 包含回滚计划
+    - 确认受影响的团队
+  specs:
+    - 使用 Given/When/Then 格式
+    - 在发明新模式前引用现有模式
+  design:
+    - 遵循 Android 开发规范
+    - 包含类图和流程图
+schema: spec-driven
+profile: core
+project:
+  name: ApiDemos
+  description: Android API Demos sample application
+  language: java
+  framework: android
