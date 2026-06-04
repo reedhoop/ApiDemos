@@ -16,6 +16,8 @@
 
 package com.example.android.apis.view;
 
+import com.example.android.apis.EdgeToEdgeHelper;
+
 import android.app.Activity;
 import android.os.Bundle;
 
@@ -26,5 +28,8 @@ public class ControlsMaterialLight extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(com.example.android.apis.R.layout.controls_material);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

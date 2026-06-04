@@ -88,6 +88,9 @@ Thumbs.db
 .codebuddy/
 .trae/
 
+# Gradle temp extraction
+gradle-temp/
+
 # OpenSpec temporary files
 openspec/.cache/
 # openspec/changes/archive/ 保留归档变更作为历史记录

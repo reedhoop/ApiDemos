@@ -57,6 +57,7 @@
     <!--<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="24" /> -->
 
     <application android:name="ApiDemosApplication"
+            android:windowSoftInputMode="adjustResize"
             android:label="@string/activity_sample_code"
             android:icon="@drawable/app_sample_code"
             android:hardwareAccelerated="true"
@@ -68,7 +69,7 @@
              to be installed if it doesn't exist. -->
         <uses-library android:name="com.example.will.never.exist" android:required="false" />
 
-        <activity android:name="ApiDemos">
+        <activity android:name="ApiDemos" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -82,7 +83,7 @@
 
         <!-- Activity Samples -->
 
-        <activity android:name=".app.HelloWorld" android:label="@string/activity_hello_world">
+        <activity android:name=".app.HelloWorld" android:label="@string/activity_hello_world" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -91,7 +92,7 @@
 
         <activity android:name=".app.DialogActivity"
                 android:label="@string/activity_dialog"
-                android:theme="@style/ThemeCurrentDialog">
+                android:theme="@style/ThemeCurrentDialog" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -100,7 +101,7 @@
 
         <activity android:name=".app.CustomDialogActivity"
                 android:label="@string/activity_custom_dialog"
-                android:theme="@style/Theme.CustomDialog">
+                android:theme="@style/Theme.CustomDialog" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -110,7 +111,7 @@
         <activity android:name=".app.OverscanActivity"
                 android:label="@string/activity_overscan"
                 android:theme="@android:style/Theme.Holo.NoActionBar.Overscan"
-                android:enabled="@bool/atLeastJellyBeanMR2">
+                android:enabled="@bool/atLeastJellyBeanMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -118,7 +119,7 @@
         </activity>
 
        <activity android:name=".app.QuickContactsDemo"
-                android:label="@string/quick_contacts_demo">
+                android:label="@string/quick_contacts_demo" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -127,7 +128,7 @@
 
         <activity android:name=".app.WallpaperActivity"
                 android:label="@string/activity_wallpaper"
-                android:theme="@style/Theme.Wallpaper">
+                android:theme="@style/Theme.Wallpaper" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -136,7 +137,7 @@
 
         <activity android:name=".app.TranslucentActivity"
                 android:label="@string/activity_translucent"
-                android:theme="@style/Theme.Translucent">
+                android:theme="@style/Theme.Translucent" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -145,14 +146,14 @@
 
         <activity android:name=".app.TranslucentBlurActivity"
                 android:label="@string/activity_translucent_blur"
-                android:theme="@style/Theme.Transparent">
+                android:theme="@style/Theme.Transparent" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".app.Animation" android:label="@string/activity_animation">
+        <activity android:name=".app.Animation" android:label="@string/activity_animation" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -161,7 +162,7 @@
 
         <activity android:name=".app.SaveRestoreState"
                 android:label="@string/activity_save_restore"
-                android:windowSoftInputMode="stateVisible|adjustResize">
+                android:windowSoftInputMode="stateVisible|adjustResize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -170,7 +171,7 @@
 
         <activity android:name=".app.PersistentState"
                 android:label="@string/activity_persistent"
-                android:windowSoftInputMode="stateVisible|adjustResize">
+                android:windowSoftInputMode="stateVisible|adjustResize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -179,7 +180,7 @@
 
         <activity android:name=".app.ActivityRecreate"
                 android:label="@string/activity_recreate"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -189,7 +190,7 @@
         <activity android:name=".app.FinishAffinity"
                 android:label="@string/activity_finish_affinity"
                 android:taskAffinity=":finishing"
-                android:enabled="@bool/atLeastJellyBean">
+                android:enabled="@bool/atLeastJellyBean" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -197,14 +198,14 @@
         </activity>
 
         <activity android:name=".app.SoftInputModes"
-                android:label="@string/soft_input_modes">
+                android:label="@string/soft_input_modes" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".app.ReceiveResult" android:label="@string/activity_receive_result">
+        <activity android:name=".app.ReceiveResult" android:label="@string/activity_receive_result" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -215,7 +216,7 @@
                 android:theme="@style/ThemeDialogWhenLarge">
         </activity>
 
-        <activity android:name=".app.Forwarding" android:label="@string/activity_forwarding">
+        <activity android:name=".app.Forwarding" android:label="@string/activity_forwarding" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -225,7 +226,7 @@
         <activity android:name=".app.ForwardTarget">
         </activity>
 
-        <activity android:name=".app.RedirectEnter" android:label="@string/activity_redirect">
+        <activity android:name=".app.RedirectEnter" android:label="@string/activity_redirect" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -243,7 +244,7 @@
         <activity android:name=".app.CustomTitle"
                 android:label="@string/activity_custom_title"
                 android:windowSoftInputMode="stateVisible|adjustPan"
-                android:theme="@android:style/Theme">
+                android:theme="@android:style/Theme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -251,7 +252,7 @@
         </activity>
 
         <activity android:name=".app.ReorderOnLaunch"
-                android:label="@string/activity_reorder">
+                android:label="@string/activity_reorder" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -260,19 +261,19 @@
 
         <activity android:name=".app.RotationAnimation"
                 android:label="@string/activity_rotation_animation"
-                android:rotationAnimation="crossfade">
+                android:rotationAnimation="crossfade" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".app.ReorderTwo" />
-        <activity android:name=".app.ReorderThree" />
-        <activity android:name=".app.ReorderFour" />
+        <activity android:name=".app.ReorderTwo"  android:exported="true" />
+        <activity android:name=".app.ReorderThree"  android:exported="true" />
+        <activity android:name=".app.ReorderFour"  android:exported="true" />
 
         <activity android:name=".app.SetWallpaperActivity"
-                  android:label="@string/activity_setwallpaper">
+                  android:label="@string/activity_setwallpaper" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -280,7 +281,7 @@
         </activity>
 
         <activity android:name=".app.ScreenOrientation"
-                  android:label="@string/activity_screen_orientation">
+                  android:label="@string/activity_screen_orientation" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -288,7 +289,7 @@
         </activity>
 
         <activity android:name=".app.KeepClearRects"
-            android:label="@string/activity_keep_clear">
+            android:label="@string/activity_keep_clear" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -301,7 +302,7 @@
                   android:supportsPictureInPicture="true"
                   android:theme="@style/Theme.NoActionBar"
                   android:configChanges=
-                    "screenSize|smallestScreenSize|screenLayout|orientation">
+                    "screenSize|smallestScreenSize|screenLayout|orientation" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -321,7 +322,7 @@
                   android:label="@string/activity_max_aspect_ratio_square"
                   android:resizeableActivity="false"
                   android:theme="@android:style/Theme.DeviceDefault.Settings"
-                  android:maxAspectRatio="1">
+                  android:maxAspectRatio="1" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -332,7 +333,7 @@
             android:label="@string/activity_max_aspect_ratio_16to9"
             android:resizeableActivity="false"
             android:theme="@android:style/Theme.DeviceDefault.Settings"
-            android:maxAspectRatio="1.77777778">
+            android:maxAspectRatio="1.77777778" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -342,7 +343,7 @@
         <activity android:name=".app.MaxAspectRatio$Any"
             android:label="@string/activity_max_aspect_ratio_any"
             android:resizeableActivity="true"
-            android:theme="@android:style/Theme.DeviceDefault.Settings">
+            android:theme="@android:style/Theme.DeviceDefault.Settings" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -350,7 +351,7 @@
         </activity>
 
         <activity android:name=".app.PresentationActivity"
-                android:label="@string/activity_presentation">
+                android:label="@string/activity_presentation" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -358,7 +359,7 @@
         </activity>
 
         <activity android:name=".app.PresentationWithMediaRouterActivity"
-                android:label="@string/activity_presentation_with_media_router">
+                android:label="@string/activity_presentation_with_media_router" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -366,7 +367,7 @@
         </activity>
 
         <activity android:name=".app.SecureWindowActivity"
-                android:label="@string/activity_secure_window">
+                android:label="@string/activity_secure_window" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -374,7 +375,7 @@
         </activity>
 
         <activity android:name=".app.SecureDialogActivity"
-                android:label="@string/activity_secure_dialog">
+                android:label="@string/activity_secure_dialog" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -382,7 +383,7 @@
         </activity>
 
         <activity android:name=".app.SecureSurfaceViewActivity"
-                android:label="@string/activity_secure_surface_view">
+                android:label="@string/activity_secure_surface_view" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -393,7 +394,7 @@
 
         <activity android:name=".app.FragmentAlertDialog"
                 android:label="@string/fragment_alert_dialog"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -402,7 +403,7 @@
 
         <activity android:name=".app.FragmentArguments"
                 android:label="@string/fragment_arguments"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -411,7 +412,7 @@
 
         <activity android:name=".app.FragmentCustomAnimations"
                 android:label="@string/fragment_custom_animations"
-                android:enabled="@bool/atLeastHoneycombMR2">
+                android:enabled="@bool/atLeastHoneycombMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -421,7 +422,7 @@
         <activity android:name=".app.FragmentHideShow"
                 android:label="@string/fragment_hide_show"
                 android:windowSoftInputMode="stateUnchanged"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -430,7 +431,7 @@
 
         <activity android:name=".app.FragmentContextMenu"
                 android:label="@string/fragment_context_menu"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -439,7 +440,7 @@
 
         <activity android:name=".app.FragmentDialog"
                 android:label="@string/fragment_dialog"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -448,7 +449,7 @@
 
         <activity android:name=".app.FragmentDialogOrActivity"
                 android:label="@string/fragment_dialog_or_activity"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -457,7 +458,7 @@
 
         <activity android:name=".app.FragmentLayout"
                 android:label="@string/fragment_layout"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -465,11 +466,11 @@
         </activity>
 
         <activity android:name=".app.FragmentLayout$DetailsActivity"
-                android:enabled="@bool/atLeastHoneycomb" />
+                android:enabled="@bool/atLeastHoneycomb"  android:exported="true" />
 
         <activity android:name=".app.FragmentListArray"
                 android:label="@string/fragment_list_array"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -478,7 +479,7 @@
 
         <activity android:name=".app.FragmentMenu"
                 android:label="@string/fragment_menu"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -487,7 +488,7 @@
 
         <activity android:name=".app.FragmentNestingTabs"
                 android:label="@string/fragment_nesting_tabs"
-                android:enabled="@bool/atLeastJellyBeanMR1">
+                android:enabled="@bool/atLeastJellyBeanMR1" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -496,7 +497,7 @@
 
         <activity android:name=".app.FragmentRetainInstance"
                 android:label="@string/fragment_retain_instance"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -505,7 +506,7 @@
 
         <activity android:name=".app.FragmentReceiveResult"
                 android:label="@string/fragment_receive_result"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -514,7 +515,7 @@
 
         <activity android:name=".app.FragmentStack"
                 android:label="@string/fragment_stack"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -523,7 +524,7 @@
 
         <activity android:name=".app.FragmentTabs"
                 android:label="@string/fragment_tabs"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -534,7 +535,7 @@
 
         <activity android:name=".app.LoaderCursor"
                 android:label="@string/loader_cursor"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -543,7 +544,7 @@
 
         <activity android:name=".app.LoaderCustom"
                 android:label="@string/loader_custom"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -553,7 +554,7 @@
 <!-- BEGIN_INCLUDE(loader_throttle) -->
         <activity android:name=".app.LoaderThrottle"
                 android:label="@string/loader_throttle"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -561,12 +562,12 @@
         </activity>
         <provider android:name=".app.LoaderThrottle$SimpleProvider"
                   android:authorities="com.example.android.apis.app.LoaderThrottle"
-                  android:enabled="@bool/atLeastHoneycomb" />
+                  android:enabled="@bool/atLeastHoneycomb"  android:exported="true" />
 <!-- END_INCLUDE(loader_throttle) -->
 
         <activity android:name=".app.LoaderRetained"
                 android:label="@string/loader_retained"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -575,7 +576,7 @@
 
         <!-- Intent Samples -->
 
-        <activity android:name=".app.Intents" android:label="@string/activity_intents">
+        <activity android:name=".app.Intents" android:label="@string/activity_intents" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -583,7 +584,7 @@
         </activity>
 
         <activity android:name=".app.IntentActivityFlags"
-                android:label="@string/activity_intent_activity_flags">
+                android:label="@string/activity_intent_activity_flags" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -592,11 +593,11 @@
 
         <!-- Service Samples -->
 
-        <service android:name=".app.LocalService" android:stopWithTask="true" />
+        <service android:name=".app.LocalService" android:stopWithTask="true"  android:exported="true" />
 
         <activity android:name=".app.LocalServiceActivities$Controller"
                 android:label="@string/activity_local_service_controller"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -604,7 +605,7 @@
         </activity>
 
         <activity android:name=".app.LocalServiceActivities$Binding"
-                android:label="@string/activity_local_service_binding">
+                android:label="@string/activity_local_service_binding" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -613,22 +614,22 @@
 
 <!-- BEGIN_INCLUDE(remote_service_declaration) -->
         <service android:name=".app.MessengerService"
-                android:process=":remote" />
+                android:process=":remote"  android:exported="true" />
 <!-- END_INCLUDE(remote_service_declaration) -->
 
         <activity android:name=".app.MessengerServiceActivities$Binding"
-                android:label="@string/activity_messenger_service_binding">
+                android:label="@string/activity_messenger_service_binding" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.RemoteService" android:process=":remote" />
+        <service android:name=".app.RemoteService" android:process=":remote"  android:exported="true" />
 
         <activity android:name=".app.RemoteService$Controller"
                 android:label="@string/activity_remote_service_controller"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -636,7 +637,7 @@
         </activity>
 
         <activity android:name=".app.RemoteService$Binding"
-                android:label="@string/activity_remote_service_binding">
+                android:label="@string/activity_remote_service_binding" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -644,18 +645,18 @@
         </activity>
 
         <activity android:name=".app.RemoteService$BindingOptions"
-                android:label="@string/activity_remote_service_binding_options">
+                android:label="@string/activity_remote_service_binding_options" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.ServiceStartArguments" />
+        <service android:name=".app.ServiceStartArguments"  android:exported="true" />
 
         <activity android:name=".app.ServiceStartArguments$Controller"
                 android:label="@string/activity_service_start_arguments_controller"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -663,23 +664,23 @@
         </activity>
 
         <service android:name=".app.JobWorkService"
-            android:permission="android.permission.BIND_JOB_SERVICE"/>
+            android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
 
         <activity android:name=".app.JobWorkServiceActivity"
             android:label="@string/activity_job_work_service"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.ForegroundService" />
-        <service android:name=".app.ForegroundService2" />
+        <service android:name=".app.ForegroundService"  android:exported="true" />
+        <service android:name=".app.ForegroundService2"  android:exported="true" />
 
         <activity android:name=".app.ForegroundService$Controller"
                 android:label="@string/activity_foreground_service_controller"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -689,7 +690,7 @@
         <activity android:name=".app.IsolatedService$Controller"
                 android:label="@string/activity_isolated_service_controller"
                 android:launchMode="singleTop"
-                android:enabled="@bool/atLeastJellyBean">
+                android:enabled="@bool/atLeastJellyBean" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -697,26 +698,26 @@
         </activity>
 
         <service android:name=".app.IsolatedService" android:isolatedProcess="true"
-                android:enabled="@bool/atLeastJellyBean" />
+                android:enabled="@bool/atLeastJellyBean"  android:exported="true" />
         <service android:name=".app.IsolatedService2" android:isolatedProcess="true"
-                android:enabled="@bool/atLeastJellyBean" />
+                android:enabled="@bool/atLeastJellyBean"  android:exported="true" />
 
         <!-- Alarm Samples -->
 
-        <receiver android:name=".app.OneShotAlarm" android:process=":remote" />
+        <receiver android:name=".app.OneShotAlarm" android:process=":remote"  android:exported="true" />
 
-        <receiver android:name=".app.RepeatingAlarm" android:process=":remote" />
+        <receiver android:name=".app.RepeatingAlarm" android:process=":remote"  android:exported="true" />
 
-        <activity android:name=".app.AlarmController" android:label="@string/activity_alarm_controller">
+        <activity android:name=".app.AlarmController" android:label="@string/activity_alarm_controller" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.AlarmService_Service" android:process=":remote" />
+        <service android:name=".app.AlarmService_Service" android:process=":remote"  android:exported="true" />
 
-        <activity android:name=".app.AlarmService" android:label="@string/activity_alarm_service">
+        <activity android:name=".app.AlarmService" android:label="@string/activity_alarm_service" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -733,7 +734,7 @@
         <!-- ============================ -->
 
         <activity android:name=".accessibility.ClockBackActivity"
-            android:label="@string/accessibility_service">
+            android:label="@string/accessibility_service" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -742,7 +743,7 @@
 
         <service android:name=".accessibility.ClockBackService"
             android:label="@string/accessibility_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
@@ -750,7 +751,7 @@
 
         <service android:name=".accessibility.MagnificationService"
                  android:label="@string/magnification_service_label"
-                 android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+                 android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
@@ -760,7 +761,7 @@
 
         <activity android:name=".accessibility.TaskListActivity"
                   android:label="@string/accessibility_query_window"
-                  android:enabled="@bool/atLeastIceCreamSandwich">
+                  android:enabled="@bool/atLeastIceCreamSandwich" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -770,7 +771,7 @@
         <service android:name=".accessibility.TaskBackService"
                  android:label="@string/accessibility_query_window_label"
                  android:enabled="@bool/atLeastIceCreamSandwich"
-                 android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+                 android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
@@ -781,7 +782,7 @@
 
         <activity android:name=".accessibility.CustomViewAccessibilityActivity"
                   android:label="@string/accessibility_custom_view"
-                  android:enabled="@bool/atLeastIceCreamSandwich">
+                  android:enabled="@bool/atLeastIceCreamSandwich" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -790,14 +791,14 @@
 
         <!-- Instrumentation Samples -->
 
-        <activity android:name=".app.LocalSample" android:label="@string/activity_local_sample">
+        <activity android:name=".app.LocalSample" android:label="@string/activity_local_sample" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <!-- category android:name="android.intent.category.SAMPLE_CODE" /-->
             </intent-filter>
         </activity>
 
-        <activity android:name=".app.ContactsFilter" android:label="@string/activity_contacts_filter">
+        <activity android:name=".app.ContactsFilter" android:label="@string/activity_contacts_filter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <!-- category android:name="android.intent.category.SAMPLE_CODE" /-->
@@ -807,7 +808,7 @@
 
         <!-- Notifications samples -->
 
-        <activity android:name=".app.NotifyWithText" android:label="App/Notification/NotifyWithText">
+        <activity android:name=".app.NotifyWithText" android:label="App/Notification/NotifyWithText" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -815,7 +816,7 @@
         </activity>
 
         <activity android:name=".app.IncomingMessage"
-                android:label="App/Notification/IncomingMessage">
+                android:label="App/Notification/IncomingMessage" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -849,25 +850,25 @@
 
         <activity android:name=".app.StatusBarNotifications"
                 android:label="App/Notification/Status Bar"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.NotifyingService" />
+        <service android:name=".app.NotifyingService"  android:exported="true" />
 
-        <activity android:name=".app.NotifyingController" android:label="App/Notification/Notifying Service Controller">
+        <activity android:name=".app.NotifyingController" android:label="App/Notification/Notifying Service Controller" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <service android:name=".app.NotificationBackgroundService" />
+        <service android:name=".app.NotificationBackgroundService"  android:exported="true" />
         <activity android:name=".app.NotificationBackgroundService$Controller"
-                  android:label="App/Notification/Background Service">
+                  android:label="App/Notification/Background Service" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -875,7 +876,7 @@
         </activity>
 
         <!-- Dialog samples -->
-        <activity android:name=".app.AlertDialogSamples" android:label="@string/activity_alert_dialog">
+        <activity android:name=".app.AlertDialogSamples" android:label="@string/activity_alert_dialog" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -890,7 +891,7 @@
         <!-- level, where it can serve as a default for all of your activities. -->
 
         <activity android:name=".app.SearchInvoke"
-                  android:label="@string/search_invoke">
+                  android:label="@string/search_invoke" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -914,7 +915,7 @@
         <!-- search results are gathered and displayed. -->
 
         <activity android:name=".app.SearchQueryResults"
-                  android:label="@string/search_query_results">
+                  android:label="@string/search_query_results" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -938,7 +939,7 @@
         <!-- Search suggestions, and provides information about how to access it. -->
 
         <provider android:name=".app.SearchSuggestionSampleProvider"
-                  android:authorities="com.example.android.apis.SuggestionProvider" />
+                  android:authorities="com.example.android.apis.SuggestionProvider"  android:exported="true" />
 
         <!-- Shortcuts Samples -->
 
@@ -964,7 +965,7 @@
         <!--     intents from the shortcut itself. -->
 
         <activity android:name=".app.LauncherShortcuts"
-                  android:label="@string/shortcuts">
+                  android:label="@string/shortcuts" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -978,7 +979,7 @@
 
         <activity-alias android:name=".app.CreateShortcuts"
             android:targetActivity=".app.LauncherShortcuts"
-            android:label="@string/sample_shortcuts">
+            android:label="@string/sample_shortcuts" android:exported="true">
 
             <!--  This intent-filter allows your shortcuts to be created in the launcher. -->
             <intent-filter>
@@ -990,7 +991,7 @@
 
         <!-- Menu Samples -->
 
-        <activity android:name=".app.MenuInflateFromXml" android:label="@string/menu_from_xml_title">
+        <activity android:name=".app.MenuInflateFromXml" android:label="@string/menu_from_xml_title" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1000,7 +1001,7 @@
         <!-- Device Admin Samples -->
 
         <activity android:name=".app.DeviceAdminSample"
-                android:label="@string/activity_sample_device_admin">
+                android:label="@string/activity_sample_device_admin" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1011,7 +1012,7 @@
         <receiver android:name=".app.DeviceAdminSample$DeviceAdminSampleReceiver"
                 android:label="@string/sample_device_admin"
                 android:description="@string/sample_device_admin_description"
-                android:permission="android.permission.BIND_DEVICE_ADMIN">
+                android:permission="android.permission.BIND_DEVICE_ADMIN" android:exported="true">
             <meta-data android:name="android.app.device_admin"
                        android:resource="@xml/device_admin_sample" />
             <intent-filter>
@@ -1021,7 +1022,7 @@
         <receiver android:name=".app.DeviceAdminSample$DeviceAdminSampleReceiver2"
             android:label="@string/sample_device_admin2"
             android:description="@string/sample_device_admin_description2"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            android:permission="android.permission.BIND_DEVICE_ADMIN" android:exported="true">
             <meta-data android:name="android.app.device_admin"
                 android:resource="@xml/device_admin_sample" />
             <intent-filter>
@@ -1032,7 +1033,7 @@
 
         <!-- Voice Recognition Samples -->
 
-        <activity android:name=".app.VoiceRecognition" android:label="@string/voice_recognition">
+        <activity android:name=".app.VoiceRecognition" android:label="@string/voice_recognition" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1041,7 +1042,7 @@
 
         <!-- Text-To-Speech Samples -->
 
-        <activity android:name=".app.TextToSpeechActivity" android:label="@string/text_to_speech">
+        <activity android:name=".app.TextToSpeechActivity" android:label="@string/text_to_speech" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1051,7 +1052,7 @@
         <!-- Action Bar Samples -->
         <activity android:name=".app.ActionBarMechanics"
                 android:label="@string/action_bar_mechanics"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1060,7 +1061,7 @@
 
         <activity android:name=".app.ActionBarUsage"
                 android:label="@string/action_bar_usage"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1070,7 +1071,7 @@
         <activity android:name=".app.ActionBarDisplayOptions"
                 android:label="@string/action_bar_display_options"
                 android:logo="@drawable/apidemo_androidlogo"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1079,7 +1080,7 @@
 
         <activity android:name=".app.ActionBarTabs"
                 android:label="@string/action_bar_tabs"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1088,7 +1089,7 @@
 
         <activity android:name=".app.ActionBarSettingsActionProviderActivity"
                 android:label="@string/action_bar_settings_action_provider"
-                android:enabled="@bool/atLeastIceCreamSandwich">
+                android:enabled="@bool/atLeastIceCreamSandwich" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1097,7 +1098,7 @@
 
         <activity android:name=".app.ActionBarShareActionProviderActivity"
                 android:label="@string/action_bar_share_action_provider"
-                android:enabled="@bool/atLeastIceCreamSandwich">
+                android:enabled="@bool/atLeastIceCreamSandwich" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1108,7 +1109,7 @@
                 android:label="@string/action_bar_navigation"
                 android:enabled="@bool/atLeastJellyBean"
                 android:taskAffinity=":bar_navigation"
-                android:launchMode="singleTask">
+                android:launchMode="singleTask" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1124,7 +1125,7 @@
 
         <activity android:name=".app.PrintBitmap"
                 android:label="@string/print_bitmap"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1133,7 +1134,7 @@
 
         <activity android:name=".app.PrintHtmlFromScreen"
                 android:label="@string/print_html_from_screen"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1142,7 +1143,7 @@
 
         <activity android:name=".app.PrintHtmlOffScreen"
                 android:label="@string/print_html_off_screen"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1151,7 +1152,7 @@
 
         <activity android:name=".app.PrintCustomContent"
                 android:label="@string/print_custom_content"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1161,14 +1162,14 @@
         <!-- Application Updating Samples -->
 
 <!-- BEGIN_INCLUDE(app_update_declaration) -->
-        <receiver android:name=".app.AppUpdateReceiver">
+        <receiver android:name=".app.AppUpdateReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 <!-- END_INCLUDE(app_update_declaration) -->
 
-        <receiver android:name=".app.AppUpdateSspReceiver">
+        <receiver android:name=".app.AppUpdateSspReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_REPLACED" />
                 <data android:scheme="package" android:ssp="com.example.android.apis" />
@@ -1181,22 +1182,14 @@
 
         <activity android:name=".content.ClipboardSample"
                 android:label="@string/activity_clipboard"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.ExternalStorage" android:label="@string/activity_external_storage">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-                <category android:name="android.intent.category.EMBED" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".content.StyledText" android:label="@string/activity_styled_text">
+        <activity android:name=".content.ExternalStorage" android:label="@string/activity_external_storage" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1204,7 +1197,15 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.TextUndoActivity" android:label="@string/activity_text_undo">
+        <activity android:name=".content.StyledText" android:label="@string/activity_styled_text" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+                <category android:name="android.intent.category.EMBED" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".content.TextUndoActivity" android:label="@string/activity_text_undo" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1213,7 +1214,7 @@
         </activity>
 
         <activity android:name=".content.ResourcesLayoutReference"
-                android:label="@string/activity_resources_layout_reference">
+                android:label="@string/activity_resources_layout_reference" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1223,7 +1224,7 @@
 
         <activity android:name=".content.ResourcesWidthAndHeight"
                 android:label="@string/activity_resources_width_and_height"
-                android:enabled="@bool/atLeastHoneycombMR2">
+                android:enabled="@bool/atLeastHoneycombMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1233,7 +1234,7 @@
 
         <activity android:name=".content.ResourcesSmallestWidth"
                 android:label="@string/activity_resources_smallest_width"
-                android:enabled="@bool/atLeastHoneycombMR2">
+                android:enabled="@bool/atLeastHoneycombMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1241,7 +1242,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.ReadAsset" android:label="@string/activity_read_asset">
+        <activity android:name=".content.ReadAsset" android:label="@string/activity_read_asset" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1249,28 +1250,28 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.ResourcesSample" android:label="@string/activity_resources">
+        <activity android:name=".content.ResourcesSample" android:label="@string/activity_resources" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.PickContact" android:label="@string/activity_pick_contact">
+        <activity android:name=".content.PickContact" android:label="@string/activity_pick_contact" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.ShareContent" android:label="@string/activity_share_content">
+        <activity android:name=".content.ShareContent" android:label="@string/activity_share_content" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".content.ChangedContacts" android:label="@string/activity_changed_contact">
+        <activity android:name=".content.ChangedContacts" android:label="@string/activity_changed_contact" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
@@ -1278,7 +1279,7 @@
         </activity>
 
         <activity android:name=".content.MediaContentObserver"
-                android:label="@string/activity_media_content_observer">
+                android:label="@string/activity_media_content_observer" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
@@ -1286,13 +1287,13 @@
         </activity>
 
         <service android:name=".content.MediaContentJob"
-                android:permission="android.permission.BIND_JOB_SERVICE" />
+                android:permission="android.permission.BIND_JOB_SERVICE"  android:exported="true" />
 
         <service android:name=".content.PhotosContentJob"
-                android:permission="android.permission.BIND_JOB_SERVICE" />
+                android:permission="android.permission.BIND_JOB_SERVICE"  android:exported="true" />
 
         <activity android:name=".content.InstallApk" android:label="@string/activity_install_apk"
-                android:enabled="@bool/atLeastHoneycombMR2">
+                android:enabled="@bool/atLeastHoneycombMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1312,7 +1313,7 @@
 
         <activity android:name=".content.InstallApkSessionApi"
                 android:label="@string/activity_install_apk_session_api"
-                android:launchMode="singleTop">
+                android:launchMode="singleTop" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1325,7 +1326,7 @@
 
         <activity android:name=".content.DocumentsSample"
                 android:label="@string/activity_documents"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1339,13 +1340,13 @@
                   android:enabled="@bool/atLeastHoneycombMR2" />
 
         <activity android:name=".content.ProcessTextLauncher"
-                android:label="@string/process_text_title" >
+                android:label="@string/process_text_title"  android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
-        <activity android:name=".content.ProcessText" >
+        <activity android:name=".content.ProcessText"  android:exported="true">
             <intent-filter >
                 <action android:name="android.intent.action.PROCESS_TEXT"/>
                 <category android:name="android.intent.category.DEFAULT" />
@@ -1357,7 +1358,7 @@
         <!--     HARDWARE PACKAGE SAMPLES          -->
         <!-- ************************************* -->
 
-        <activity android:name=".hardware.ConsumerIr" android:label="Hardware/Consumer IR">
+        <activity android:name=".hardware.ConsumerIr" android:label="Hardware/Consumer IR" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1368,28 +1369,28 @@
         <!--     OS PACKAGE SAMPLES                -->
         <!-- ************************************* -->
 
-        <activity android:name=".os.MorseCode" android:label="OS/Morse Code">
+        <activity android:name=".os.MorseCode" android:label="OS/Morse Code" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".os.TriggerSensors" android:label="OS/TriggerSensors">
+        <activity android:name=".os.TriggerSensors" android:label="OS/TriggerSensors" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".os.RotationVectorDemo" android:label="OS/Rotation Vector"  android:screenOrientation="nosensor">
+        <activity android:name=".os.RotationVectorDemo" android:label="OS/Rotation Vector"  android:screenOrientation="nosensor" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".os.SmsMessagingDemo" android:label="OS/SMS Messaging">
+        <activity android:name=".os.SmsMessagingDemo" android:label="OS/SMS Messaging" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1402,7 +1403,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".os.MmsMessagingDemo" android:label="OS/MMS Messaging">
+        <activity android:name=".os.MmsMessagingDemo" android:label="OS/MMS Messaging" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1417,10 +1418,10 @@
 
         <activity android:name=".os.SmsReceivedDialog"
                   android:theme="@android:style/Theme.Translucent.NoTitleBar"
-                  android:launchMode="singleInstance" />
+                  android:launchMode="singleInstance"  android:exported="true" />
 
         <receiver android:name=".os.SmsMessageReceiver" android:enabled="false"
-                android:permission="android.permission.BROADCAST_SMS">
+                android:permission="android.permission.BROADCAST_SMS" android:exported="true">
             <intent-filter>
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
@@ -1430,7 +1431,7 @@
         </receiver>
 
         <receiver android:name=".os.MmsWapPushReceiver" android:enabled="false"
-                  android:permission="android.permission.BROADCAST_WAP_PUSH">
+                  android:permission="android.permission.BROADCAST_WAP_PUSH" android:exported="true">
             <intent-filter>
                 <action android:name="android.provider.Telephony.WAP_PUSH_RECEIVED" />
                 <data android:mimeType="application/vnd.wap.mms-message" />
@@ -1467,7 +1468,7 @@
         <activity android:name=".animation.ActivityTransition"
                 android:label="Animation/Activity Transition"
                 android:enabled="@bool/atLeastLRelease"
-                android:theme="@style/ActivityTransitionTheme">
+                android:theme="@style/ActivityTransitionTheme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1477,7 +1478,7 @@
         <activity android:name=".animation.ActivityTransitionDetails"
                 android:label="Animation/Details of a specific thingy"
                 android:enabled="@bool/atLeastLRelease"
-                android:theme="@style/ActivityTransitionTheme">
+                android:theme="@style/ActivityTransitionTheme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
             </intent-filter>
@@ -1485,7 +1486,7 @@
 
         <activity android:name=".animation.AnimationLoading"
                 android:label="Animation/Loading"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1494,7 +1495,7 @@
 
         <activity android:name=".animation.AnimationCloning"
                 android:label="Animation/Cloning"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1503,7 +1504,7 @@
 
         <activity android:name=".animation.AnimationSeeking"
                 android:label="Animation/Seeking"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1512,7 +1513,7 @@
 
         <activity android:name=".animation.AnimatorEvents"
                 android:label="Animation/Events"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1521,7 +1522,7 @@
 
         <activity android:name=".animation.BouncingBalls"
                 android:label="Animation/Bouncing Balls"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1530,7 +1531,7 @@
 
         <activity android:name=".animation.CustomEvaluator"
                 android:label="Animation/Custom Evaluator"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1539,7 +1540,7 @@
 
         <activity android:name=".animation.ListFlipper"
                 android:label="Animation/View Flip"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1548,7 +1549,7 @@
 
         <activity android:name=".animation.ReversingAnimation"
                 android:label="Animation/Reversing"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1557,7 +1558,7 @@
 
         <activity android:name=".animation.MultiPropertyAnimation"
                 android:label="Animation/Multiple Properties"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1566,7 +1567,7 @@
 
         <activity android:name=".animation.LayoutAnimations"
                 android:label="Animation/Layout Animations"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1575,7 +1576,7 @@
 
         <activity android:name=".animation.LayoutAnimationsHideShow"
                 android:label="Animation/Hide-Show Animations"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1584,7 +1585,7 @@
 
         <activity android:name=".animation.LayoutAnimationsByDefault"
                   android:label="Animation/Default Layout Animations"
-                  android:enabled="@bool/atLeastHoneycomb">
+                  android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1593,7 +1594,7 @@
 
         <activity android:name=".animation.Transitions"
                   android:label="Animation/Simple Transitions"
-                  android:enabled="@bool/atLeastHoneycomb">
+                  android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1602,7 +1603,7 @@
 
         <activity android:name=".animation.PathAnimations"
                   android:label="Animation/Path Animations"
-                  android:enabled="@bool/atLeastHoneycomb">
+                  android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1613,7 +1614,7 @@
         <!--     ANIMATION PACKAGE SAMPLES         -->
         <!-- ************************************* -->
 
-        <activity android:name=".animation.Transition3d" android:label="Views/Animation/3D Transition">
+        <activity android:name=".animation.Transition3d" android:label="Views/Animation/3D Transition" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1624,27 +1625,27 @@
         <!--      VIEW/WIDGET PACKAGE SAMPLES      -->
         <!-- ************************************* -->
 
-        <activity android:name=".view.ChronometerDemo" android:label="Views/Chronometer">
+        <activity android:name=".view.ChronometerDemo" android:label="Views/Chronometer" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
-        <activity android:name=".view.WebView1" android:label="Views/WebView">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".view.RelativeLayout1" android:label="Views/Layouts/RelativeLayout/1. Vertical">
+        <activity android:name=".view.WebView1" android:label="Views/WebView" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.RelativeLayout2" android:label="Views/Layouts/RelativeLayout/2. Simple Form">
+        <activity android:name=".view.RelativeLayout1" android:label="Views/Layouts/RelativeLayout/1. Vertical" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".view.RelativeLayout2" android:label="Views/Layouts/RelativeLayout/2. Simple Form" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1652,7 +1653,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout1"
-                  android:label="Views/Layouts/LinearLayout/01. Vertical">
+                  android:label="Views/Layouts/LinearLayout/01. Vertical" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1660,7 +1661,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout2"
-                  android:label="Views/Layouts/LinearLayout/02. Vertical (Fill Screen)">
+                  android:label="Views/Layouts/LinearLayout/02. Vertical (Fill Screen)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1668,7 +1669,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout3"
-                  android:label="Views/Layouts/LinearLayout/03. Vertical (Padded)">
+                  android:label="Views/Layouts/LinearLayout/03. Vertical (Padded)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1676,7 +1677,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout4"
-                  android:label="Views/Layouts/LinearLayout/04. Horizontal">
+                  android:label="Views/Layouts/LinearLayout/04. Horizontal" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1684,7 +1685,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout5"
-                  android:label="Views/Layouts/LinearLayout/05. Simple Form">
+                  android:label="Views/Layouts/LinearLayout/05. Simple Form" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1692,7 +1693,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout6"
-                  android:label="Views/Layouts/LinearLayout/06. Uniform Size">
+                  android:label="Views/Layouts/LinearLayout/06. Uniform Size" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1700,7 +1701,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout7"
-                  android:label="Views/Layouts/LinearLayout/07. Fill Parent">
+                  android:label="Views/Layouts/LinearLayout/07. Fill Parent" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1708,7 +1709,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout8"
-                  android:label="Views/Layouts/LinearLayout/08. Gravity">
+                  android:label="Views/Layouts/LinearLayout/08. Gravity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1716,7 +1717,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout9"
-                  android:label="Views/Layouts/LinearLayout/09. Layout Weight">
+                  android:label="Views/Layouts/LinearLayout/09. Layout Weight" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1724,7 +1725,7 @@
         </activity>
 
         <activity android:name=".view.LinearLayout10"
-                  android:label="Views/Layouts/LinearLayout/10. Background Image">
+                  android:label="Views/Layouts/LinearLayout/10. Background Image" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -1732,56 +1733,56 @@
         </activity>
 
         <activity android:name=".view.CustomLayoutActivity"
-                  android:label="Views/Layouts/CustomLayout">
+                  android:label="Views/Layouts/CustomLayout" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.RadioGroup1" android:label="Views/Radio Group">
+        <activity android:name=".view.RadioGroup1" android:label="Views/Radio Group" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ScrollView1" android:label="Views/Layouts/ScrollView/1. Short">
+        <activity android:name=".view.ScrollView1" android:label="Views/Layouts/ScrollView/1. Short" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ScrollView2" android:label="Views/Layouts/ScrollView/2. Long">
+        <activity android:name=".view.ScrollView2" android:label="Views/Layouts/ScrollView/2. Long" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.HorizontalScrollView1" android:label="Views/Layouts/HorizontalScrollView">
+        <activity android:name=".view.HorizontalScrollView1" android:label="Views/Layouts/HorizontalScrollView" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tabs1" android:label="Views/Tabs/1. Content By Id">
+        <activity android:name=".view.Tabs1" android:label="Views/Tabs/1. Content By Id" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tabs2" android:label="Views/Tabs/2. Content By Factory">
+        <activity android:name=".view.Tabs2" android:label="Views/Tabs/2. Content By Factory" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tabs3" android:label="Views/Tabs/3. Content By Intent">
+        <activity android:name=".view.Tabs3" android:label="Views/Tabs/3. Content By Intent" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
@@ -1789,364 +1790,364 @@
         </activity>
 
         <activity android:name=".view.Tabs4" android:label="Views/Tabs/4. Non Holo theme"
-                  android:theme="@android:style/Theme">
+                  android:theme="@android:style/Theme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tabs5" android:label="Views/Tabs/5. Scrollable">
+        <activity android:name=".view.Tabs5" android:label="Views/Tabs/5. Scrollable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tabs6" android:label="Views/Tabs/6. Right aligned">
+        <activity android:name=".view.Tabs6" android:label="Views/Tabs/6. Right aligned" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.SAMPLE_CODE"/>
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.InternalSelectionScroll" android:label="Views/Layouts/ScrollView/3. Internal Selection">
+        <activity android:name=".view.InternalSelectionScroll" android:label="Views/Layouts/ScrollView/3. Internal Selection" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout1" android:label="Views/Layouts/TableLayout/01. Basic">
+        <activity android:name=".view.TableLayout1" android:label="Views/Layouts/TableLayout/01. Basic" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout2" android:label="Views/Layouts/TableLayout/02. Empty Cells">
+        <activity android:name=".view.TableLayout2" android:label="Views/Layouts/TableLayout/02. Empty Cells" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout3" android:label="Views/Layouts/TableLayout/03. Long Content">
+        <activity android:name=".view.TableLayout3" android:label="Views/Layouts/TableLayout/03. Long Content" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout4" android:label="Views/Layouts/TableLayout/04. Stretchable">
+        <activity android:name=".view.TableLayout4" android:label="Views/Layouts/TableLayout/04. Stretchable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout5" android:label="Views/Layouts/TableLayout/05. Spanning and Stretchable">
+        <activity android:name=".view.TableLayout5" android:label="Views/Layouts/TableLayout/05. Spanning and Stretchable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout6" android:label="Views/Layouts/TableLayout/06. More Spanning and Stretchable">
+        <activity android:name=".view.TableLayout6" android:label="Views/Layouts/TableLayout/06. More Spanning and Stretchable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout7" android:label="Views/Layouts/TableLayout/07. Column Collapse">
+        <activity android:name=".view.TableLayout7" android:label="Views/Layouts/TableLayout/07. Column Collapse" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout8" android:label="Views/Layouts/TableLayout/08. Toggle Stretch">
+        <activity android:name=".view.TableLayout8" android:label="Views/Layouts/TableLayout/08. Toggle Stretch" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout9" android:label="Views/Layouts/TableLayout/09. Toggle Shrink">
+        <activity android:name=".view.TableLayout9" android:label="Views/Layouts/TableLayout/09. Toggle Shrink" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout10" android:label="Views/Layouts/TableLayout/10. Simple Form">
+        <activity android:name=".view.TableLayout10" android:label="Views/Layouts/TableLayout/10. Simple Form" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout11" android:label="Views/Layouts/TableLayout/11. Gravity">
+        <activity android:name=".view.TableLayout11" android:label="Views/Layouts/TableLayout/11. Gravity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.TableLayout12" android:label="Views/Layouts/TableLayout/12. Cell Spanning">
+        <activity android:name=".view.TableLayout12" android:label="Views/Layouts/TableLayout/12. Cell Spanning" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.GridLayout1" android:label="Views/Layouts/GridLayout/1. Simple Form">
+        <activity android:name=".view.GridLayout1" android:label="Views/Layouts/GridLayout/1. Simple Form" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.GridLayout2" android:label="Views/Layouts/GridLayout/2. Form (XML)">
+        <activity android:name=".view.GridLayout2" android:label="Views/Layouts/GridLayout/2. Form (XML)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.GridLayout3" android:label="Views/Layouts/GridLayout/3. Form (Java)">
+        <activity android:name=".view.GridLayout3" android:label="Views/Layouts/GridLayout/3. Form (Java)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline1" android:label="Views/Layouts/Baseline/1. Top">
+        <activity android:name=".view.Baseline1" android:label="Views/Layouts/Baseline/1. Top" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline2" android:label="Views/Layouts/Baseline/2. Bottom">
+        <activity android:name=".view.Baseline2" android:label="Views/Layouts/Baseline/2. Bottom" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline3" android:label="Views/Layouts/Baseline/3. Center">
+        <activity android:name=".view.Baseline3" android:label="Views/Layouts/Baseline/3. Center" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline4" android:label="Views/Layouts/Baseline/4. Everywhere">
+        <activity android:name=".view.Baseline4" android:label="Views/Layouts/Baseline/4. Everywhere" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline6" android:label="Views/Layouts/Baseline/5. Multi-line">
+        <activity android:name=".view.Baseline6" android:label="Views/Layouts/Baseline/5. Multi-line" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Baseline7" android:label="Views/Layouts/Baseline/6. Relative">
+        <activity android:name=".view.Baseline7" android:label="Views/Layouts/Baseline/6. Relative" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.BaselineNested1" android:label="Views/Layouts/Baseline/Nested Example 1">
+        <activity android:name=".view.BaselineNested1" android:label="Views/Layouts/Baseline/Nested Example 1" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.BaselineNested2" android:label="Views/Layouts/Baseline/Nested Example 2">
+        <activity android:name=".view.BaselineNested2" android:label="Views/Layouts/Baseline/Nested Example 2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.BaselineNested3" android:label="Views/Layouts/Baseline/Nested Example 3">
+        <activity android:name=".view.BaselineNested3" android:label="Views/Layouts/Baseline/Nested Example 3" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ScrollBar1" android:label="Views/ScrollBars/1. Basic">
+        <activity android:name=".view.ScrollBar1" android:label="Views/ScrollBars/1. Basic" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ScrollBar2" android:label="Views/ScrollBars/2. Fancy">
+        <activity android:name=".view.ScrollBar2" android:label="Views/ScrollBars/2. Fancy" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ScrollBar3" android:label="Views/ScrollBars/3. Style">
+        <activity android:name=".view.ScrollBar3" android:label="Views/ScrollBars/3. Style" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Visibility1" android:label="Views/Visibility">
+        <activity android:name=".view.Visibility1" android:label="Views/Visibility" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List1" android:label="Views/Lists/01. Array">
+        <activity android:name=".view.List1" android:label="Views/Lists/01. Array" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List2" android:label="Views/Lists/02. Cursor (People)">
+        <activity android:name=".view.List2" android:label="Views/Lists/02. Cursor (People)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List3" android:label="Views/Lists/03. Cursor (Phones)">
+        <activity android:name=".view.List3" android:label="Views/Lists/03. Cursor (Phones)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List4" android:label="Views/Lists/04. ListAdapter">
+        <activity android:name=".view.List4" android:label="Views/Lists/04. ListAdapter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List5" android:label="Views/Lists/05. Separators">
+        <activity android:name=".view.List5" android:label="Views/Lists/05. Separators" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List6" android:label="Views/Lists/06. ListAdapter Collapsed">
+        <activity android:name=".view.List6" android:label="Views/Lists/06. ListAdapter Collapsed" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List7" android:label="Views/Lists/07. Cursor (Phones)">
+        <activity android:name=".view.List7" android:label="Views/Lists/07. Cursor (Phones)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List8" android:label="Views/Lists/08. Photos">
+        <activity android:name=".view.List8" android:label="Views/Lists/08. Photos" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List9" android:label="Views/Lists/09. Array (Overlay)">
+        <activity android:name=".view.List9" android:label="Views/Lists/09. Array (Overlay)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List10" android:label="Views/Lists/10. Single choice list">
+        <activity android:name=".view.List10" android:label="Views/Lists/10. Single choice list" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List11" android:label="Views/Lists/11. Multiple choice list">
+        <activity android:name=".view.List11" android:label="Views/Lists/11. Multiple choice list" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List12" android:label="Views/Lists/12. Transcript">
+        <activity android:name=".view.List12" android:label="Views/Lists/12. Transcript" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List13" android:label="Views/Lists/13. Slow Adapter">
+        <activity android:name=".view.List13" android:label="Views/Lists/13. Slow Adapter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List14" android:label="Views/Lists/14. Efficient Adapter">
+        <activity android:name=".view.List14" android:label="Views/Lists/14. Efficient Adapter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List15" android:label="Views/Lists/15. Selection Mode">
+        <activity android:name=".view.List15" android:label="Views/Lists/15. Selection Mode" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List16" android:label="Views/Lists/16. Border selection mode">
+        <activity android:name=".view.List16" android:label="Views/Lists/16. Border selection mode" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.List17" android:label="Views/Lists/17. Activate items">
+        <activity android:name=".view.List17" android:label="Views/Lists/17. Activate items" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ExpandableList1" android:label="Views/Expandable Lists/1. Custom Adapter">
+        <activity android:name=".view.ExpandableList1" android:label="Views/Expandable Lists/1. Custom Adapter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ExpandableList2" android:label="Views/Expandable Lists/2. Cursor (People)">
+        <activity android:name=".view.ExpandableList2" android:label="Views/Expandable Lists/2. Cursor (People)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ExpandableList3" android:label="Views/Expandable Lists/3. Simple Adapter">
+        <activity android:name=".view.ExpandableList3" android:label="Views/Expandable Lists/3. Simple Adapter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2155,28 +2156,28 @@
 
         <activity android:name=".view.CustomView1"
                 android:label="Views/Custom"
-                android:theme="@android:style/Theme.Light">
+                android:theme="@android:style/Theme.Light" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Spinner1" android:label="Views/Spinner">
+        <activity android:name=".view.Spinner1" android:label="Views/Spinner" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Grid1" android:label="Views/Grid/1. Icon Grid">
+        <activity android:name=".view.Grid1" android:label="Views/Grid/1. Icon Grid" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Grid2" android:label="Views/Grid/2. Photo Grid">
+        <activity android:name=".view.Grid2" android:label="Views/Grid/2. Photo Grid" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2184,7 +2185,7 @@
         </activity>
 
         <activity android:name=".view.Grid3"
-                  android:label="Views/Grid/3. Selection Mode">
+                  android:label="Views/Grid/3. Selection Mode" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2192,7 +2193,7 @@
         </activity>
 
         <activity android:name=".view.ImageView1"
-                android:label="Views/ImageView">
+                android:label="Views/ImageView" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2200,7 +2201,7 @@
         </activity>
 
         <activity android:name=".inputmethod.ShowInputMethodAndSubtypeEnabler"
-                  android:label="Views/Input Method/ShowInputMethodAndSubtypeEnabler">
+                  android:label="Views/Input Method/ShowInputMethodAndSubtypeEnabler" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2208,7 +2209,7 @@
         </activity>
 
         <activity android:name=".inputmethod.HintLocales"
-                  android:label="Views/Input Method/HintLocales">
+                  android:label="Views/Input Method/HintLocales" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2216,7 +2217,7 @@
         </activity>
 
         <activity android:name=".view.EditTextDemo"
-                  android:label="Views/Text/EditText">
+                  android:label="Views/Text/EditText" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2224,7 +2225,7 @@
         </activity>
 
         <activity android:name=".text.Link"
-                  android:label="Views/Text/Linkify">
+                  android:label="Views/Text/Linkify" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2232,7 +2233,7 @@
         </activity>
 
         <activity android:name=".text.LogTextBox1"
-                  android:label="Views/Text/LogTextBox">
+                  android:label="Views/Text/LogTextBox" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2240,7 +2241,7 @@
         </activity>
 
         <activity android:name=".text.Marquee"
-                  android:label="Views/Text/Marquee">
+                  android:label="Views/Text/Marquee" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2248,7 +2249,7 @@
         </activity>
 
         <activity android:name=".view.TextClockDemo"
-                  android:label="Views/Text/TextClock">
+                  android:label="Views/Text/TextClock" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2256,7 +2257,7 @@
         </activity>
 
         <activity android:name=".view.TextSwitcher1"
-                android:label="Views/Text/TextSwitcher">
+                android:label="Views/Text/TextSwitcher" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2264,7 +2265,7 @@
         </activity>
 
         <activity android:name=".view.TextViewDemo"
-                  android:label="Views/Text/TextView">
+                  android:label="Views/Text/TextView" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2272,77 +2273,77 @@
         </activity>
 
         <activity android:name=".view.ImageButton1"
-                android:label="Views/ImageButton">
+                android:label="Views/ImageButton" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Animation1" android:label="Views/Animation/Shake">
+        <activity android:name=".view.Animation1" android:label="Views/Animation/Shake" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Animation2" android:label="Views/Animation/Push">
+        <activity android:name=".view.Animation2" android:label="Views/Animation/Push" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Animation3" android:label="Views/Animation/Interpolators">
+        <activity android:name=".view.Animation3" android:label="Views/Animation/Interpolators" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation1" android:label="Views/Layout Animation/1. Grid Fade">
+        <activity android:name=".view.LayoutAnimation1" android:label="Views/Layout Animation/1. Grid Fade" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation2" android:label="Views/Layout Animation/2. List Cascade">
+        <activity android:name=".view.LayoutAnimation2" android:label="Views/Layout Animation/2. List Cascade" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation3" android:label="Views/Layout Animation/3. Reverse Order">
+        <activity android:name=".view.LayoutAnimation3" android:label="Views/Layout Animation/3. Reverse Order" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation4" android:label="Views/Layout Animation/4. Randomize">
+        <activity android:name=".view.LayoutAnimation4" android:label="Views/Layout Animation/4. Randomize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation5" android:label="Views/Layout Animation/5. Grid Direction">
+        <activity android:name=".view.LayoutAnimation5" android:label="Views/Layout Animation/5. Grid Direction" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation6" android:label="Views/Layout Animation/6. Wave Scale">
+        <activity android:name=".view.LayoutAnimation6" android:label="Views/Layout Animation/6. Wave Scale" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.LayoutAnimation7" android:label="Views/Layout Animation/7. Nested Animations">
+        <activity android:name=".view.LayoutAnimation7" android:label="Views/Layout Animation/7. Nested Animations" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2351,7 +2352,7 @@
 
         <activity android:name=".view.Controls1"
                   android:label="Views/Controls/1. Light Theme"
-                  android:theme="@android:style/Theme.Light">
+                  android:theme="@android:style/Theme.Light" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2360,7 +2361,7 @@
 
         <activity android:name=".view.Controls2"
                   android:label="Views/Controls/2. Dark Theme"
-                  android:theme="@android:style/Theme">
+                  android:theme="@android:style/Theme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2370,7 +2371,7 @@
         <activity android:name=".view.Controls3"
                   android:label="Views/Controls/3. Holo Light Theme"
                   android:theme="@android:style/Theme.Holo.Light"
-                  android:enabled="@bool/atLeastHoneycomb">
+                  android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2380,7 +2381,7 @@
         <activity android:name=".view.Controls4"
                   android:label="Views/Controls/4. Holo Dark Theme"
                   android:theme="@android:style/Theme.Holo"
-                  android:enabled="@bool/atLeastHoneycomb">
+                  android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2390,7 +2391,7 @@
         <activity android:name=".view.ControlsMaterialLight"
                   android:label="Views/Controls/5. Material Light Theme"
                   android:theme="@android:style/Theme.Material.Light"
-                  android:enabled="@bool/atLeastLRelease">
+                  android:enabled="@bool/atLeastLRelease" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2400,7 +2401,7 @@
         <activity android:name=".view.ControlsMaterialDark"
                   android:label="Views/Controls/6. Material Dark Theme"
                   android:theme="@android:style/Theme.Material"
-                  android:enabled="@bool/atLeastLRelease">
+                  android:enabled="@bool/atLeastLRelease" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2409,7 +2410,7 @@
 
         <activity android:name=".view.Controls7"
                   android:label="Views/Controls/7. Custom Theme"
-                  android:theme="@style/CustomTheme">
+                  android:theme="@style/CustomTheme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2418,7 +2419,7 @@
 
         <activity android:name=".view.Controls8"
                   android:label="Views/Controls/8. Current or Old Theme"
-                  android:theme="@style/ThemeCurrent">
+                  android:theme="@style/ThemeCurrent" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2426,7 +2427,7 @@
         </activity>
 
         <activity android:name=".view.Controls9"
-                  android:label="Views/Controls/9. Default Theme">
+                  android:label="Views/Controls/9. Default Theme" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2434,133 +2435,133 @@
         </activity>
 
         <activity android:name=".view.Buttons1"
-                android:label="Views/Buttons">
+                android:label="Views/Buttons" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete1" android:label="Views/Auto Complete/1. Screen Top">
+        <activity android:name=".view.AutoComplete1" android:label="Views/Auto Complete/1. Screen Top" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete2" android:label="Views/Auto Complete/2. Screen Bottom">
+        <activity android:name=".view.AutoComplete2" android:label="Views/Auto Complete/2. Screen Bottom" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete3" android:label="Views/Auto Complete/3. Scroll">
+        <activity android:name=".view.AutoComplete3" android:label="Views/Auto Complete/3. Scroll" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete4" android:label="Views/Auto Complete/4. Contacts">
+        <activity android:name=".view.AutoComplete4" android:label="Views/Auto Complete/4. Contacts" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete5" android:label="Views/Auto Complete/5. Contacts with Hint">
+        <activity android:name=".view.AutoComplete5" android:label="Views/Auto Complete/5. Contacts with Hint" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.AutoComplete6" android:label="Views/Auto Complete/6. Multiple items">
+        <activity android:name=".view.AutoComplete6" android:label="Views/Auto Complete/6. Multiple items" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ProgressBar1" android:label="Views/Progress Bar/1. Incremental">
+        <activity android:name=".view.ProgressBar1" android:label="Views/Progress Bar/1. Incremental" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ProgressBar2" android:label="Views/Progress Bar/2. Smooth">
+        <activity android:name=".view.ProgressBar2" android:label="Views/Progress Bar/2. Smooth" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.ProgressBar3" android:label="Views/Progress Bar/3. Dialogs">
+        <activity android:name=".view.ProgressBar3" android:label="Views/Progress Bar/3. Dialogs" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.SeekBar1" android:label="Views/Seek Bar">
+        <activity android:name=".view.SeekBar1" android:label="Views/Seek Bar" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.NumberPickerActivity" android:label="Views/Number Picker">
+        <activity android:name=".view.NumberPickerActivity" android:label="Views/Number Picker" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.OverlayWindowActivity" android:label="Views/Overlay Window">
+        <activity android:name=".view.OverlayWindowActivity" android:label="Views/Overlay Window" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.RatingBar1" android:label="Views/Rating Bar">
+        <activity android:name=".view.RatingBar1" android:label="Views/Rating Bar" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Focus1" android:label="Views/Focus/1. Vertical">
+        <activity android:name=".view.Focus1" android:label="Views/Focus/1. Vertical" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Focus2" android:label="Views/Focus/2. Horizontal">
+        <activity android:name=".view.Focus2" android:label="Views/Focus/2. Horizontal" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Focus3" android:label="Views/Focus/3. Circular">
+        <activity android:name=".view.Focus3" android:label="Views/Focus/3. Circular" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.InternalSelectionFocus" android:label="Views/Focus/4. Internal Selection">
+        <activity android:name=".view.InternalSelectionFocus" android:label="Views/Focus/4. Internal Selection" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Focus5" android:label="Views/Focus/5. Sequential (Tab Order)">
+        <activity android:name=".view.Focus5" android:label="Views/Focus/5. Sequential (Tab Order)" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2568,28 +2569,28 @@
         </activity>
 
         <activity android:name=".view.WindowFocusObserver"
-                  android:label="Views/Focus/6. Window Focus Observer">
+                  android:label="Views/Focus/6. Window Focus Observer" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.DateWidgets1" android:label="Views/Date Widgets/1. Dialog">
+        <activity android:name=".view.DateWidgets1" android:label="Views/Date Widgets/1. Dialog" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.DateWidgets2" android:label="Views/Date Widgets/2. Inline">
+        <activity android:name=".view.DateWidgets2" android:label="Views/Date Widgets/2. Inline" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.PopupMenu1" android:label="Views/Popup Menu">
+        <activity android:name=".view.PopupMenu1" android:label="Views/Popup Menu" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2597,7 +2598,7 @@
         </activity>
 
         <activity android:name=".view.SearchViewActionBar" android:label="Views/Search View/Action Bar"
-                android:theme="@android:style/Theme.Holo">
+                android:theme="@android:style/Theme.Holo" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2607,7 +2608,7 @@
         </activity>
 
         <activity android:name=".view.SearchViewAlwaysVisible" android:label="Views/Search View/Always Expanded"
-                android:theme="@android:style/Theme.Holo">
+                android:theme="@android:style/Theme.Holo" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2617,28 +2618,28 @@
         </activity>
 
         <activity android:name=".view.SearchViewFilterMode" android:label="Views/Search View/Filter"
-                android:theme="@android:style/Theme.Holo">
+                android:theme="@android:style/Theme.Holo" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.RotatingButton" android:label="Views/Rotating Button">
+        <activity android:name=".view.RotatingButton" android:label="Views/Rotating Button" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.SecureView" android:label="Views/Secure View">
+        <activity android:name=".view.SecureView" android:label="Views/Secure View" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.SplitTouchView" android:label="Views/Splitting Touches across Views">
+        <activity android:name=".view.SplitTouchView" android:label="Views/Splitting Touches across Views" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2648,21 +2649,21 @@
         <activity android:name=".view.DragAndDropDemo"
                 android:label="Views/Drag and Drop"
                 android:hardwareAccelerated="false"
-                android:enabled="@bool/atLeastHoneycomb">
+                android:enabled="@bool/atLeastHoneycomb" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.GameControllerInput" android:label="Views/Game Controller Input">
+        <activity android:name=".view.GameControllerInput" android:label="Views/Game Controller Input" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Hover" android:label="Views/Hover Events">
+        <activity android:name=".view.Hover" android:label="Views/Hover Events" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2670,7 +2671,7 @@
         </activity>
 
         <activity android:name=".view.ViewFrameRateActivity"
-            android:label="Views/Requested Frame Rate">
+            android:label="Views/Requested Frame Rate" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2680,7 +2681,7 @@
         <activity android:name=".view.SystemUIModes"
                 android:label="Views/System UI Visibility/System UI Modes"
                 android:uiOptions="splitActionBarWhenNarrow"
-                android:enabled="@bool/atLeastJellyBeanMR2">
+                android:enabled="@bool/atLeastJellyBeanMR2" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2690,7 +2691,7 @@
         <activity android:name=".view.SystemUIModesOverlay"
                 android:label="Views/System UI Visibility/System UI Modes Overlay"
                 android:uiOptions="splitActionBarWhenNarrow"
-                android:enabled="@bool/atLeastJellyBean">
+                android:enabled="@bool/atLeastJellyBean" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2701,7 +2702,7 @@
                 android:label="Views/System UI Visibility/Content Browser"
                 android:theme="@android:style/Theme.Holo.Light.DarkActionBar"
                 android:uiOptions="splitActionBarWhenNarrow"
-                android:enabled="@bool/atLeastJellyBean">
+                android:enabled="@bool/atLeastJellyBean" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2712,7 +2713,7 @@
                 android:label="Views/System UI Visibility/Content Browser Nav Bar"
                 android:theme="@android:style/Theme.Holo.Light.DarkActionBar"
                 android:uiOptions="splitActionBarWhenNarrow"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2723,7 +2724,7 @@
                 android:label="Views/System UI Visibility/Video Player"
                 android:theme="@android:style/Theme.Holo"
                 android:uiOptions="splitActionBarWhenNarrow"
-                android:enabled="@bool/atLeastJellyBean">
+                android:enabled="@bool/atLeastJellyBean" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2733,7 +2734,7 @@
         <activity android:name=".view.TranslucentBarsActivity"
                 android:label="Views/System UI Visibility/Translucent Bars"
                 android:theme="@android:style/Theme.Holo.NoActionBar.TranslucentDecor"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2743,28 +2744,28 @@
         <activity android:name=".view.GameActivity"
                 android:label="Views/System UI Visibility/Game"
                 android:theme="@android:style/Theme.Holo.NoActionBar"
-                android:enabled="@bool/atLeastKitKat">
+                android:enabled="@bool/atLeastKitKat" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Switches" android:label="Views/Switches">
+        <activity android:name=".view.Switches" android:label="Views/Switches" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.PointerShapes" android:label="Views/Pointer shapes">
+        <activity android:name=".view.PointerShapes" android:label="Views/Pointer shapes" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".view.Tooltips" android:label="Views/Tooltips">
+        <activity android:name=".view.Tooltips" android:label="Views/Tooltips" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2776,21 +2777,21 @@
         <!-- ************************************* -->
 
         <activity android:name=".graphics.kube.Kube" android:label="Graphics/OpenGL ES/Kube"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.Compass" android:label="Graphics/Compass">
+        <activity android:name=".graphics.Compass" android:label="Graphics/Compass" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.CameraPreview" android:label="Graphics/CameraPreview" android:screenOrientation="landscape">
+        <activity android:name=".graphics.CameraPreview" android:label="Graphics/CameraPreview" android:screenOrientation="landscape" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2800,7 +2801,7 @@
         <activity android:name=".graphics.CompressedTextureActivity"
                 android:label="Graphics/OpenGL ES/Compressed Texture"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2810,7 +2811,7 @@
         <activity android:name=".graphics.CubeMapActivity"
                 android:label="Graphics/OpenGL ES/Cube Map"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2821,7 +2822,7 @@
         <activity android:name=".graphics.FrameBufferObjectActivity"
                 android:label="Graphics/OpenGL ES/Frame Buffer Object"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2831,7 +2832,7 @@
         <activity android:name=".graphics.GLSurfaceViewActivity"
                 android:label="Graphics/OpenGL ES/GLSurfaceView"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2841,7 +2842,7 @@
         <activity android:name=".graphics.GLES20Activity"
                 android:label="Graphics/OpenGL ES/OpenGL ES 2.0"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2850,7 +2851,7 @@
 
         <activity android:name=".graphics.MatrixPaletteActivity"
                 android:label="Graphics/OpenGL ES/Matrix Palette Skinning"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2860,7 +2861,7 @@
         <activity android:name=".graphics.TranslucentGLSurfaceViewActivity"
                 android:label="Graphics/OpenGL ES/Translucent GLSurfaceView"
                 android:theme="@style/Theme.Translucent"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2870,7 +2871,7 @@
         <activity android:name=".graphics.TriangleActivity"
                 android:label="Graphics/OpenGL ES/Textured Triangle"
                 android:theme="@style/ThemeCurrentDialog"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2880,7 +2881,7 @@
         <activity android:name=".graphics.spritetext.SpriteTextActivity"
                 android:label="Graphics/OpenGL ES/Sprite Text"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2890,35 +2891,35 @@
         <activity android:name=".graphics.TouchRotateActivity"
                 android:label="Graphics/OpenGL ES/Touch Rotate"
                 android:theme="@android:style/Theme.NoTitleBar"
-                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.PolyToPoly" android:label="Graphics/PolyToPoly">
+        <activity android:name=".graphics.PolyToPoly" android:label="Graphics/PolyToPoly" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.ScaleToFit" android:label="Graphics/ScaleToFit">
+        <activity android:name=".graphics.ScaleToFit" android:label="Graphics/ScaleToFit" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.RoundRects" android:label="Graphics/RoundRects">
+        <activity android:name=".graphics.RoundRects" android:label="Graphics/RoundRects" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.ShapeDrawable1" android:label="Graphics/Drawable/ShapeDrawable">
+        <activity android:name=".graphics.ShapeDrawable1" android:label="Graphics/Drawable/ShapeDrawable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2926,7 +2927,7 @@
         </activity>
 
         <activity android:name=".graphics.SurfaceViewOverlay"
-                android:label="Graphics/SurfaceView Overlay">
+                android:label="Graphics/SurfaceView Overlay" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2935,7 +2936,7 @@
 
         <activity android:name=".graphics.ShadowCardStack"
                   android:label="Graphics/Shadow Card Stack"
-                  android:theme="@android:style/Theme.Material.Light">
+                  android:theme="@android:style/Theme.Material.Light" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2944,7 +2945,7 @@
 
         <activity android:name=".graphics.ShadowCardDrag"
                   android:label="Graphics/Shadow Card Drag"
-                  android:theme="@android:style/Theme.Material.Light">
+                  android:theme="@android:style/Theme.Material.Light" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2952,7 +2953,7 @@
         </activity>
 
         <activity android:name=".graphics.WindowSurface"
-                android:label="Graphics/Surface Window">
+                android:label="Graphics/Surface Window" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2960,36 +2961,21 @@
         </activity>
 
         <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.TextAlign" android:label="Graphics/Text Align">
+                  android:name=".graphics.TextAlign" android:label="Graphics/Text Align" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.Arcs" android:label="Graphics/Arcs">
+        <activity android:name=".graphics.Arcs" android:label="Graphics/Arcs" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.Patterns" android:label="Graphics/Patterns">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.Clipping" android:label="Graphics/Clipping">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.Layers" android:label="Graphics/Layers">
+        <activity android:name=".graphics.Patterns" android:label="Graphics/Patterns" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -2997,22 +2983,14 @@
         </activity>
 
         <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.UnicodeChart" android:label="Graphics/UnicodeChart">
+                  android:name=".graphics.Clipping" android:label="Graphics/Clipping" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.PathFillTypes" android:label="Graphics/PathFillTypes">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.Pictures" android:label="Graphics/Pictures">
+        <activity android:name=".graphics.Layers" android:label="Graphics/Layers" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3020,77 +2998,14 @@
         </activity>
 
         <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.Vertices" android:label="Graphics/Vertices">
+                  android:name=".graphics.UnicodeChart" android:label="Graphics/UnicodeChart" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.AnimateDrawables" android:label="Graphics/AnimateDrawables">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.SensorTest" android:label="Graphics/SensorTest">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.AlphaBitmap" android:label="Graphics/AlphaBitmap">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.Regions" android:label="Graphics/Regions">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.Sweep" android:label="Graphics/Sweep">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.BitmapMesh" android:label="Graphics/BitmapMesh">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.MeasureText" android:label="Graphics/MeasureText">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.Typefaces" android:label="Graphics/Typefaces">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.FingerPaint" android:label="Graphics/FingerPaint">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.ColorMatrixSample" android:label="Graphics/ColorMatrix">
+        <activity android:name=".graphics.PathFillTypes" android:label="Graphics/PathFillTypes" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3098,21 +3013,7 @@
         </activity>
 
         <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.BitmapDecode" android:label="Graphics/BitmapDecode">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.ColorFilters" android:label="Graphics/ColorFilters">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.SAMPLE_CODE" />
-            </intent-filter>
-        </activity>
-
-        <activity android:name=".graphics.CreateBitmap" android:label="Graphics/CreateBitmap">
+                  android:name=".graphics.Pictures" android:label="Graphics/Pictures" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3120,7 +3021,107 @@
         </activity>
 
         <activity android:hardwareAccelerated="false"
-                  android:name=".graphics.DrawPoints" android:label="Graphics/Points">
+                  android:name=".graphics.Vertices" android:label="Graphics/Vertices" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.AnimateDrawables" android:label="Graphics/AnimateDrawables" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.SensorTest" android:label="Graphics/SensorTest" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.AlphaBitmap" android:label="Graphics/AlphaBitmap" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.Regions" android:label="Graphics/Regions" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.Sweep" android:label="Graphics/Sweep" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.BitmapMesh" android:label="Graphics/BitmapMesh" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.MeasureText" android:label="Graphics/MeasureText" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.Typefaces" android:label="Graphics/Typefaces" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.FingerPaint" android:label="Graphics/FingerPaint" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.ColorMatrixSample" android:label="Graphics/ColorMatrix" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:hardwareAccelerated="false"
+                  android:name=".graphics.BitmapDecode" android:label="Graphics/BitmapDecode" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.ColorFilters" android:label="Graphics/ColorFilters" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".graphics.CreateBitmap" android:label="Graphics/CreateBitmap" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:hardwareAccelerated="false"
+                  android:name=".graphics.DrawPoints" android:label="Graphics/Points" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3129,56 +3130,56 @@
 
         <activity android:name=".graphics.TouchPaint" android:label="Graphics/Touch Paint"
                 android:theme="@style/Theme.Black"
-                android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize">
+                android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.BitmapPixels" android:label="Graphics/BitmapPixels">
+        <activity android:name=".graphics.BitmapPixels" android:label="Graphics/BitmapPixels" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.Xfermodes" android:label="Graphics/Xfermodes">
+        <activity android:name=".graphics.Xfermodes" android:label="Graphics/Xfermodes" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.PathEffects" android:label="Graphics/PathEffects">
+        <activity android:name=".graphics.PathEffects" android:label="Graphics/PathEffects" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.GradientDrawable1" android:label="Graphics/Drawable/GradientDrawable">
+        <activity android:name=".graphics.GradientDrawable1" android:label="Graphics/Drawable/GradientDrawable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".graphics.PurgeableBitmap" android:label="Graphics/PurgeableBitmap/NonPurgeable">
+        <activity android:name=".graphics.PurgeableBitmap" android:label="Graphics/PurgeableBitmap/NonPurgeable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-       <activity-alias android:targetActivity=".graphics.PurgeableBitmap" android:name="Purgeable" android:label="Graphics/PurgeableBitmap/Purgeable">
+       <activity-alias android:targetActivity=".graphics.PurgeableBitmap" android:name="Purgeable" android:label="Graphics/PurgeableBitmap/Purgeable" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".graphics.DensityActivity" android:label="Graphics/Density">
+        <activity android:name=".graphics.DensityActivity" android:label="Graphics/Density" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3189,33 +3190,33 @@
         <!--             MEDIA SAMPLES             -->
         <!-- ************************************* -->
 
-        <activity android:name=".media.MediaPlayerDemo" android:label="Media/MediaPlayer">
+        <activity android:name=".media.MediaPlayerDemo" android:label="Media/MediaPlayer" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".media.MediaPlayerDemo_Audio" android:label="Media/MediaPlayer">
+        <activity android:name=".media.MediaPlayerDemo_Audio" android:label="Media/MediaPlayer" android:exported="true">
             <intent-filter>
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".media.MediaPlayerDemo_Video" android:label="Media/MediaPlayer">
+        <activity android:name=".media.MediaPlayerDemo_Video" android:label="Media/MediaPlayer" android:exported="true">
             <intent-filter>
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".media.VideoViewDemo" android:label="Media/VideoView">
+        <activity android:name=".media.VideoViewDemo" android:label="Media/VideoView" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".media.AudioFxDemo" android:label="Media/AudioFx">
+        <activity android:name=".media.AudioFxDemo" android:label="Media/AudioFx" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3223,7 +3224,7 @@
         </activity>
 
         <activity android:name=".media.projection.MediaProjectionDemo"
-                android:label="Media/MediaProjection">
+                android:label="Media/MediaProjection" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3234,7 +3235,7 @@
         <!--      APPWIDGET PACKAGE SAMPLES           -->
         <!-- ************************************* -->
 
-        <receiver android:name=".appwidget.ExampleAppWidgetProvider">
+        <receiver android:name=".appwidget.ExampleAppWidgetProvider" android:exported="true">
             <meta-data android:name="android.appwidget.provider"
                     android:resource="@xml/appwidget_provider" />
             <intent-filter>
@@ -3242,13 +3243,13 @@
             </intent-filter>
         </receiver>
 
-        <activity android:name=".appwidget.ExampleAppWidgetConfigure">
+        <activity android:name=".appwidget.ExampleAppWidgetConfigure" android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
 
-        <receiver android:name=".appwidget.ExampleBroadcastReceiver" android:enabled="false">
+        <receiver android:name=".appwidget.ExampleBroadcastReceiver" android:enabled="false" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.ACTION_TIMEZONE_CHANGED" />
                 <action android:name="android.intent.ACTION_TIME" />
@@ -3259,14 +3260,14 @@
         <!--             OTHER SAMPLES             -->
         <!-- ************************************* -->
 
-        <activity android:name=".nfc.ForegroundDispatch" android:label="NFC/ForegroundDispatch">
+        <activity android:name=".nfc.ForegroundDispatch" android:label="NFC/ForegroundDispatch" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".nfc.TechFilter" android:label="NFC/TechFilter">
+        <activity android:name=".nfc.TechFilter" android:label="NFC/TechFilter" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
@@ -3283,7 +3284,7 @@
         </activity>
 
         <activity android:name=".security.KeyStoreUsage" android:label="Security/KeyStore"
-            android:windowSoftInputMode="adjustPan">
+            android:windowSoftInputMode="adjustPan" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />

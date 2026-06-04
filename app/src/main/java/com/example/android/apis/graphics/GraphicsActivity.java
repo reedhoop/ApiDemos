@@ -16,6 +16,8 @@
 
 package com.example.android.apis.graphics;
 
+import com.example.android.apis.EdgeToEdgeHelper;
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
@@ -39,5 +41,8 @@ class GraphicsActivity extends Activity {
         }
 
         super.setContentView(view);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

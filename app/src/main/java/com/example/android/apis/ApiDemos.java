@@ -38,7 +38,10 @@ public class ApiDemos extends ListActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
+        // Enable edge-to-edge display: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
+
         Intent intent = getIntent();
         String path = intent.getStringExtra("com.example.android.apis.Path");
         

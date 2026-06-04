@@ -16,9 +16,11 @@
 
 package com.example.android.apis.view;
 
+import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
+
 import android.app.Activity;
 import android.os.Bundle;
-import com.example.android.apis.R;
 
 /**
  * This activity demonstrates a simple implementation of displaying
@@ -32,5 +34,8 @@ public class TranslucentBarsActivity extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.translucent_bars);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }
