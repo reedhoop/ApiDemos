@@ -64,6 +64,7 @@ import java.io.FileOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Random;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MmsMessagingDemo extends Activity {
     private static final String TAG = "MmsMessagingDemo";
@@ -112,6 +113,9 @@ public class MmsMessagingDemo extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.mms_demo);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Enable or disable the broadcast receiver depending on the checked
         // state of the checkbox.

@@ -30,6 +30,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ContextMenu.ContextMenuInfo;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstration of displaying a context menu from a fragment.
@@ -39,6 +40,9 @@ public class FragmentContextMenu extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Create the list fragment and add it as our sole content.
         ContextMenuFragment content = new ContextMenuFragment();

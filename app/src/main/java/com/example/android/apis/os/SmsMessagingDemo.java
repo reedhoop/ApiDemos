@@ -42,6 +42,7 @@ import android.widget.Toast;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class SmsMessagingDemo extends Activity {
     /** Tag string for our debug logs */
@@ -56,6 +57,9 @@ public class SmsMessagingDemo extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.sms_demo);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         if (getIntent().hasExtra(SMS_RECIPIENT_EXTRA)) {
             ((TextView) findViewById(R.id.sms_recipient)).setText(getIntent().getExtras()

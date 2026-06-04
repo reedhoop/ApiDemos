@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Focus5 extends Activity {
     @Override
@@ -27,5 +28,8 @@ public class Focus5 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.focus_5);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

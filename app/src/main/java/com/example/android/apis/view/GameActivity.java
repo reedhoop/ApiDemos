@@ -43,6 +43,7 @@ import android.widget.SearchView.OnQueryTextListener;
 
 import com.example.android.apis.R;
 import com.example.android.apis.graphics.TouchPaint;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This activity demonstrates how to use the system UI flags to
@@ -170,6 +171,9 @@ public class GameActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.game);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mContent = (Content)findViewById(R.id.content);
         mContent.init(this, (Button)findViewById(R.id.play));
     }

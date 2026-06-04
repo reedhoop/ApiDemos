@@ -22,6 +22,7 @@ import android.app.Activity;
 import android.app.NotificationManager;
 import android.os.Bundle;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This activity is run as the click activity for {@link IncomingMessage}.
@@ -42,6 +43,9 @@ public class IncomingMessageView extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.incoming_message_view);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Fill in the message content.
         ((TextView)findViewById(R.id.from)).setText(

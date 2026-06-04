@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.ImageButton;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /** Starts up the task list that will interact with the AccessibilityService sample. */
 public class TaskListActivity extends ListActivity {
@@ -37,6 +38,9 @@ public class TaskListActivity extends ListActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.tasklist_main);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Hard-coded hand-waving here.
         boolean[] checkboxes = {true, true, false, true, false, false, false};

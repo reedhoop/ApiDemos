@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ResourcesSmallestWidth extends Activity {
     @Override
@@ -29,5 +30,8 @@ public class ResourcesSmallestWidth extends Activity {
         // This layout uses different configurations to adjust
         // what is shown based on the smallest width that will occur.
         setContentView(R.layout.resources_smallest_width);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

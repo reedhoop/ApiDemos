@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * {@link android.view.View#requestFocus(int, android.graphics.Rect)}
@@ -68,6 +69,9 @@ public class InternalSelectionFocus extends Activity {
         layout.addView(rightColumn);
 
         setContentView(layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
 

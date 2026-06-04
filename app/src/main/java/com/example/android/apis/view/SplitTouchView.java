@@ -27,6 +27,7 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 import android.widget.AdapterView.OnItemClickListener;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -38,6 +39,9 @@ public class SplitTouchView extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.split_touch_view);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         ListView list1 = (ListView) findViewById(R.id.list1);
         ListView list2 = (ListView) findViewById(R.id.list2);
         ListAdapter adapter = new ArrayAdapter<String>(this,

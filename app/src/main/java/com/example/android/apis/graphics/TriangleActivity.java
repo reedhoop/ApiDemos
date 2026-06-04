@@ -19,6 +19,7 @@ package com.example.android.apis.graphics;
 import android.app.Activity;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class TriangleActivity extends Activity {
 
@@ -30,6 +31,9 @@ public class TriangleActivity extends Activity {
         /*ImageView imageView = new ImageView(this);
         imageView.setImageResource(R.raw.robot);
         setContentView(imageView);*/
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         setContentView(mGLView);
     }
 

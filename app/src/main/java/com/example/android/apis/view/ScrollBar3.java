@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class ScrollBar3 extends Activity {
@@ -29,6 +30,9 @@ public class ScrollBar3 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.scrollbar3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         findViewById(R.id.view3).setScrollBarStyle(View.SCROLLBARS_INSIDE_INSET);
     }

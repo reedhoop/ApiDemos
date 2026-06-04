@@ -29,6 +29,7 @@ import android.widget.GridView;
 import android.widget.ImageView;
 
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class LayoutAnimation1 extends Activity {
     @Override
@@ -38,6 +39,9 @@ public class LayoutAnimation1 extends Activity {
         loadApps();
 
         setContentView(R.layout.layout_animation_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         GridView grid = (GridView) findViewById(R.id.grid);
         grid.setAdapter(new LayoutAnimation1.AppsAdapter());
     }

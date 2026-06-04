@@ -26,6 +26,7 @@ import android.widget.TextView;
 
 import java.io.IOException;
 import java.io.InputStream;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -41,6 +42,9 @@ public class ReadAsset extends Activity
         // See assets/res/any/layout/styled_text.xml for this
         // view layout definition.
         setContentView(R.layout.read_asset);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Programmatically load text from an asset and place it into the
         // text view.  Note that the text we are loading is ASCII, so we

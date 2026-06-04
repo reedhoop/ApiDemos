@@ -27,6 +27,7 @@ import com.example.android.apis.R;
 
 import java.util.Locale;
 import java.util.Random;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <p>Demonstrates text-to-speech (TTS). Please note the following steps:</p>
@@ -55,6 +56,9 @@ public class TextToSpeechActivity extends Activity implements TextToSpeech.OnIni
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.text_to_speech);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Initialize text-to-speech. This is an asynchronous operation.
         // The OnInitListener (second argument) is called after initialization completes.

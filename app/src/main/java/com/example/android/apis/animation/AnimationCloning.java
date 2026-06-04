@@ -37,6 +37,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.LinearLayout;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class AnimationCloning extends Activity {
@@ -45,6 +46,9 @@ public class AnimationCloning extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.animation_cloning);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         LinearLayout container = (LinearLayout) findViewById(R.id.container);
         final MyAnimationView animView = new MyAnimationView(this);
         container.addView(animView);

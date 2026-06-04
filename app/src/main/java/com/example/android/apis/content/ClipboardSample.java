@@ -33,6 +33,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.AdapterView.OnItemSelectedListener;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ClipboardSample extends Activity {
     ClipboardManager mClipboard;
@@ -61,6 +62,9 @@ public class ClipboardSample extends Activity {
 
         // See res/any/layout/resources.xml for this view layout definition.
         setContentView(R.layout.clipboard);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         TextView tv;
 

@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates wrapping a layout in a ScrollView.
@@ -33,6 +34,9 @@ public class ScrollView2 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.scroll_view_2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         LinearLayout layout = (LinearLayout) findViewById(R.id.layout);
         for (int i = 2; i < 64; i++) {

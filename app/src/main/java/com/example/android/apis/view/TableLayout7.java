@@ -26,6 +26,7 @@ import android.widget.Button;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class TableLayout7 extends Activity {
@@ -37,6 +38,9 @@ public class TableLayout7 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.table_layout_7);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         final TableLayout table = (TableLayout) findViewById(R.id.menu);
         Button button = (Button) findViewById(R.id.toggle1);

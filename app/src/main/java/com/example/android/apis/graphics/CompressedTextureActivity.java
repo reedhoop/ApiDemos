@@ -34,6 +34,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrate how to use ETC1 format compressed textures.
@@ -68,6 +69,9 @@ public class CompressedTextureActivity extends Activity {
         }
         mGLView.setRenderer(new StaticTriangleRenderer(this, loader));
         setContentView(mGLView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

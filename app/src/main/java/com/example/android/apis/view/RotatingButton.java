@@ -24,6 +24,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.SeekBar;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This application demonstrates the ability to transform views in 2D and 3D, scaling them,
@@ -37,6 +38,9 @@ public class RotatingButton extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.rotating_view);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         final Button rotatingButton = (Button) findViewById(R.id.rotatingButton);
         SeekBar seekBar;
         seekBar = (SeekBar) findViewById(R.id.translationX);

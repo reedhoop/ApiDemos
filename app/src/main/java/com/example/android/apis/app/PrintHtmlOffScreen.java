@@ -31,6 +31,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This class demonstrates how to implement HTML content printing
@@ -52,6 +53,9 @@ public class PrintHtmlOffScreen extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.print_html_off_screen);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

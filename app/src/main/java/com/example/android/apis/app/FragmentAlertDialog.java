@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how to show an AlertDialog that is managed by a Fragment.
@@ -39,6 +40,9 @@ public class FragmentAlertDialog extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_dialog);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         View tv = findViewById(R.id.text);
         ((TextView)tv).setText("Example of displaying an alert dialog with a DialogFragment");

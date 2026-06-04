@@ -36,6 +36,7 @@ import android.widget.TextView;
 // Need the following import to get access to the app resources, since this
 // class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This is an example if implementing a Service that uses android:isolatedProcess.
@@ -189,6 +190,9 @@ public class IsolatedService extends Service {
             super.onCreate(savedInstanceState);
 
             setContentView(R.layout.isolated_service_controller);
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
 
             mService1 = new ServiceInfo(this, IsolatedService.class, R.id.start1, R.id.stop1,
                     R.id.bind1, R.id.status1);

@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class HorizontalScrollView1 extends Activity {
@@ -29,5 +30,8 @@ public class HorizontalScrollView1 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.horizontal_scroll_view1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

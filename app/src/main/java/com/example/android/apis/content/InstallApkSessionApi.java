@@ -35,6 +35,7 @@ import android.widget.Toast;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -52,6 +53,9 @@ public class InstallApkSessionApi extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.install_apk_session_api);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button) findViewById(R.id.install);

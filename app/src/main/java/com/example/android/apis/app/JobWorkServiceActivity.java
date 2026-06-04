@@ -28,6 +28,7 @@ import android.view.View;
 import android.widget.Button;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example of interacting with {@link JobWorkService}.
@@ -47,6 +48,9 @@ public class JobWorkServiceActivity extends Activity {
                 .build();
 
         setContentView(R.layout.job_work_service_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = findViewById(R.id.enqueue1);

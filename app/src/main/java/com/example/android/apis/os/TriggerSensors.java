@@ -26,6 +26,7 @@ import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.widget.TextView;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>Application showing the Trigger Sensor API for the Significant Motion sensor. </h3>
@@ -96,6 +97,9 @@ public class TriggerSensors extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trigger_sensors);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mSensorManager = (SensorManager)getSystemService(SENSOR_SERVICE);
         mSigMotion = mSensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION);
         mTextView = (TextView)findViewById(R.id.text);

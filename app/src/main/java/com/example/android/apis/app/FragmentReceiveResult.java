@@ -31,6 +31,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class FragmentReceiveResult extends Activity {
 
@@ -43,6 +44,9 @@ public class FragmentReceiveResult extends Activity {
         FrameLayout frame = new FrameLayout(this);
         frame.setId(R.id.simple_fragment);
         setContentView(frame, lp);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         if (savedInstanceState == null) {
             // Do first time initialization -- add fragment. 

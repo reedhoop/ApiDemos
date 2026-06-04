@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ReorderThree extends Activity {
     @Override
@@ -31,6 +32,9 @@ public class ReorderThree extends Activity {
         super.onCreate(savedState);
         
         setContentView(R.layout.reorder_three);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         Button twoButton = (Button) findViewById(R.id.reorder_launch_four);
         twoButton.setOnClickListener(mClickListener);

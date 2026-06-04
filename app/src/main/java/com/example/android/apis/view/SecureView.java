@@ -28,6 +28,7 @@ import android.view.View.OnClickListener;
 import android.view.View.OnTouchListener;
 import android.widget.Button;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -74,6 +75,9 @@ public class SecureView extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.secure_view);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button toastButton = (Button) findViewById(R.id.secure_view_toast_button);
         toastButton.setOnClickListener(new OnClickListener() {

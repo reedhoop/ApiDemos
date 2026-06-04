@@ -26,6 +26,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.MediaController;
 import android.widget.VideoView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class VideoViewDemo extends Activity {
 
@@ -35,6 +36,9 @@ public class VideoViewDemo extends Activity {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         setContentView(R.layout.videoview);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mVideoView = (VideoView) findViewById(R.id.surface_view);
 
         initPlayer(Uri.parse("android.resource://" + getPackageName() +

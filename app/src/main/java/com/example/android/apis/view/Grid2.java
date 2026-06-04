@@ -26,6 +26,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.GridView;
 import android.widget.ImageView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * A grid that displays a set of framed photos.
@@ -38,6 +39,9 @@ public class Grid2 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.grid_2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         GridView g = (GridView) findViewById(R.id.myGrid);
         g.setAdapter(new ImageAdapter(this));

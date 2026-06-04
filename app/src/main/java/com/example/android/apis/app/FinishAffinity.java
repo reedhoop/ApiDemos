@@ -26,6 +26,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class FinishAffinity extends Activity {
     int mNesting;
@@ -35,6 +36,9 @@ public class FinishAffinity extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_finish_affinity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mNesting = getIntent().getIntExtra("nesting", 1);
         ((TextView)findViewById(R.id.seq)).setText("Current nesting: " + mNesting);

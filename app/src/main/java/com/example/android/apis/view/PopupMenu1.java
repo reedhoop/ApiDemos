@@ -24,6 +24,7 @@ import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demonstrates the use of the PopupMenu class. Clicking the button will inflate and
@@ -34,6 +35,9 @@ public class PopupMenu1 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.popup_menu_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     public void onPopupButtonClick(View button) {

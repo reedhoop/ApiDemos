@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the use of custom animations in a FragmentTransaction when
@@ -40,6 +41,9 @@ public class FragmentCustomAnimations extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_stack);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.new_fragment);

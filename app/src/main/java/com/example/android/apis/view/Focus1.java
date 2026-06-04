@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.widget.ListView;
 import android.widget.ArrayAdapter;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the use of non-focusable views.
@@ -33,6 +34,9 @@ public class Focus1 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.focus_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         WebView webView = (WebView) findViewById(R.id.rssWebView);
         webView.loadData(

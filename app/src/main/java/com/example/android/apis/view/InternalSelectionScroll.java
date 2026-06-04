@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how a well behaved view with internal selection
@@ -60,5 +61,8 @@ public class InternalSelectionScroll extends Activity {
         ll.addView(isv);
         
         setContentView(sv);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

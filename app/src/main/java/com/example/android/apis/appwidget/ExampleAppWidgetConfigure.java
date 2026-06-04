@@ -30,6 +30,7 @@ import java.util.ArrayList;
 // Need the following import to get access to the app resources, since this
 // class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * The configuration screen for the ExampleAppWidgetProvider widget sample.
@@ -58,6 +59,9 @@ public class ExampleAppWidgetConfigure extends Activity {
 
         // Set the view layout resource to use.
         setContentView(R.layout.appwidget_configure);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Find the EditText
         mAppWidgetPrefix = (EditText)findViewById(R.id.appwidget_prefix);

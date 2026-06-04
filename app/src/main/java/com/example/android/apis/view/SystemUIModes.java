@@ -43,6 +43,7 @@ import android.widget.Toast;
 import android.widget.SearchView.OnQueryTextListener;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This activity demonstrates some of the available ways to reduce the size or visual contrast of
@@ -192,6 +193,9 @@ public class SystemUIModes extends Activity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.system_ui_modes);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mImage = (IV) findViewById(R.id.image);
         mImage.setActivity(this);
 

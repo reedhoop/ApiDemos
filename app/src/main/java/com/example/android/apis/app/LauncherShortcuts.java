@@ -23,6 +23,7 @@ import android.os.Parcelable;
 import android.widget.TextView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This Activity actually handles two stages of a launcher shortcut's life cycle.
@@ -76,6 +77,9 @@ public class LauncherShortcuts extends Activity {
         // Inflate our UI from its XML layout description.
 
         setContentView(R.layout.launcher_shortcuts);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Provide a lightweight view of the Intent that launched us
 

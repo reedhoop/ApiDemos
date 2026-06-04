@@ -24,6 +24,7 @@ import android.widget.ProgressBar;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -38,6 +39,9 @@ public class ProgressBar1 extends Activity {
         // Request the progress bar to be shown in the title
         requestWindowFeature(Window.FEATURE_PROGRESS);
         setContentView(R.layout.progressbar_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         setProgressBarVisibility(true);
         
         final ProgressBar progressHorizontal = (ProgressBar) findViewById(R.id.progress_horizontal);

@@ -23,6 +23,7 @@ import com.example.android.apis.R;
 import android.app.Activity;
 import android.os.Bundle;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -38,6 +39,9 @@ public class StyledText extends Activity
         // See assets/res/any/layout/styled_text.xml for this
         // view layout definition.
         setContentView(R.layout.styled_text);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Programmatically retrieve a string resource with style
         // information and apply it to the second text view.  Note the

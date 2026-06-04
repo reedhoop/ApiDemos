@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.pm.ConfigurationInfo;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This sample shows how to check for OpenGL ES 2.0 support at runtime, and then
@@ -43,6 +44,9 @@ public class GLES20Activity extends Activity {
             mGLSurfaceView.setRenderer(new TriangleRenderer(this));
         }
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     private boolean detectOpenGLES20() {

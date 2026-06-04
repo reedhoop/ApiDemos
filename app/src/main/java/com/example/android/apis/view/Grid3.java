@@ -34,6 +34,7 @@ import android.widget.GridView;
 import android.widget.ImageView;
 
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demo illustrates the use of CHOICE_MODE_MULTIPLE_MODAL, a.k.a. selection mode on GridView.
@@ -49,6 +50,9 @@ public class Grid3 extends Activity {
         loadApps();
 
         setContentView(R.layout.grid_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mGrid = (GridView) findViewById(R.id.myGrid);
         mGrid.setAdapter(new AppsAdapter());
         mGrid.setChoiceMode(GridView.CHOICE_MODE_MULTIPLE_MODAL);

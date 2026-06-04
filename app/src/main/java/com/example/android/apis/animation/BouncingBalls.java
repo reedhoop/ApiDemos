@@ -38,6 +38,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.LinearLayout;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class BouncingBalls extends Activity {
@@ -46,6 +47,9 @@ public class BouncingBalls extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.bouncing_balls);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         LinearLayout container = (LinearLayout) findViewById(R.id.container);
         container.addView(new MyAnimationView(this));
     }

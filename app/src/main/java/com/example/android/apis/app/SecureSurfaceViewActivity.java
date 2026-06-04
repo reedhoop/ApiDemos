@@ -24,6 +24,7 @@ import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.view.SurfaceView;
 import android.view.WindowManager;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>Secure Window Activity</h3>
@@ -67,6 +68,9 @@ public class SecureSurfaceViewActivity extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.secure_surface_view_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set up the surface view.
         // We use a GLSurfaceView in this demonstration but ordinary

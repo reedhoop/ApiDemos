@@ -42,6 +42,7 @@ import android.widget.Toast;
 // Need the following import to get access to the app resources, since this
 // class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This is an example of implementing an application service that runs in a
@@ -226,6 +227,9 @@ public class RemoteService extends Service {
             super.onCreate(savedInstanceState);
 
             setContentView(R.layout.remote_service_controller);
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
 
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.start);

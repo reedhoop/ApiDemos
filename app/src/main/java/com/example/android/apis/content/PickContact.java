@@ -36,6 +36,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import java.util.Calendar;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates launching the contacts app to pick a contact.  Does not
@@ -68,6 +69,9 @@ public class PickContact extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.pick_contact);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         ((Button)findViewById(R.id.pick_contact)).setOnClickListener(

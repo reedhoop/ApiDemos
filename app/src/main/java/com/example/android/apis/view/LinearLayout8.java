@@ -26,6 +26,7 @@ import android.view.Menu;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.widget.LinearLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -51,6 +52,9 @@ public class LinearLayout8 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.linear_layout_8);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mLinearLayout = (LinearLayout)findViewById(R.id.layout);
     }
 

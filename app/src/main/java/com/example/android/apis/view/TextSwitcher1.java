@@ -28,6 +28,7 @@ import android.widget.Button;
 import android.widget.TextSwitcher;
 import android.widget.TextView;
 import android.widget.ViewSwitcher;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Uses a TextSwitcher.
@@ -44,6 +45,9 @@ public class TextSwitcher1 extends Activity implements ViewSwitcher.ViewFactory,
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.text_switcher_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mSwitcher = (TextSwitcher) findViewById(R.id.switcher);
         mSwitcher.setFactory(this);

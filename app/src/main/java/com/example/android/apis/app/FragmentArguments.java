@@ -28,6 +28,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates a fragment that can be configured through both Bundle arguments
@@ -38,6 +39,9 @@ public class FragmentArguments extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_arguments);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         if (savedInstanceState == null) {
             // First-time init; create fragment to embed in activity.

@@ -24,6 +24,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.NumberPicker;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -37,6 +38,9 @@ public class NumberPickerActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.number_picker);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mNumberPicker = (NumberPicker) findViewById(R.id.number_picker);
         mNumberPicker.setMaxValue(30);

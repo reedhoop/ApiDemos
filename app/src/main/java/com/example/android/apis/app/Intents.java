@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Intents extends Activity {
     @Override
@@ -31,6 +32,9 @@ public class Intents extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.intents);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     public void onGetMusic(View view) {

@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Focus3 extends Activity {
     private Button mTopButton;
@@ -30,6 +31,9 @@ public class Focus3 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.focus_3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mTopButton = (Button) findViewById(R.id.top);
         mBottomButton = (Button) findViewById(R.id.bottom);

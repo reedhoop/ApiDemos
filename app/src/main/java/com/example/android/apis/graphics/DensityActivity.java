@@ -35,6 +35,7 @@ import android.view.View;
 import android.content.Context;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This activity demonstrates various ways density can cause the scaling of
@@ -110,6 +111,9 @@ public class DensityActivity extends Activity {
         addChildToRoot(root, layout);
 
         setContentView(scrollWrap(root));
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     private View scrollWrap(View view) {

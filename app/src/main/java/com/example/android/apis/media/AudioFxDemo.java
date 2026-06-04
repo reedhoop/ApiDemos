@@ -40,6 +40,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import java.io.IOException;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class AudioFxDemo extends Activity {
     private static final String TAG = "AudioFxDemo";
@@ -67,6 +68,9 @@ public class AudioFxDemo extends Activity {
         mLinearLayout.addView(mStatusTextView);
 
         setContentView(mLinearLayout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Create the MediaPlayer
         mMediaPlayer = MediaPlayer.create(this, R.raw.test_cbr);

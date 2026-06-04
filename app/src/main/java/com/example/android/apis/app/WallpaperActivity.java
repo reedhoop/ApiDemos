@@ -22,6 +22,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>Wallpaper Activity</h3>
@@ -44,5 +45,8 @@ public class WallpaperActivity extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.translucent_background);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

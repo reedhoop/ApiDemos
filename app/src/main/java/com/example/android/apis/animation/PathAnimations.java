@@ -38,6 +38,7 @@ import android.widget.FrameLayout;
 import android.widget.RadioGroup;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /** This application demonstrates the use of Path animation. */
 public class PathAnimations extends Activity implements
@@ -93,6 +94,9 @@ public class PathAnimations extends Activity implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.path_animations);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mCanvasView = (CanvasView) findViewById(R.id.canvas);
         mCanvasView.addOnLayoutChangeListener(this);
         ((RadioGroup) findViewById(R.id.path_animation_type)).setOnCheckedChangeListener(this);

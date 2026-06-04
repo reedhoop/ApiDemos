@@ -27,6 +27,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.AdapterView.OnItemSelectedListener;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ScreenOrientation extends Activity {
     Spinner mOrientation;
@@ -56,6 +57,9 @@ public class ScreenOrientation extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_orientation);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mOrientation = (Spinner)findViewById(R.id.orientation);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(

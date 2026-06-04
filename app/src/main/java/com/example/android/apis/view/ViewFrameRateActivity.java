@@ -32,6 +32,7 @@ import com.example.android.apis.R;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ViewFrameRateActivity extends Activity {
     private float mFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE;
@@ -64,6 +65,9 @@ public class ViewFrameRateActivity extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.view_frame_rate);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         final SeekBar frameRateSeekBar = findViewById(R.id.frameRateSeekBar);
         assert frameRateSeekBar != null;
         frameRateSeekBar.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);

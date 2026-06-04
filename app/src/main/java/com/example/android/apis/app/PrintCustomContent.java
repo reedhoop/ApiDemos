@@ -48,6 +48,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This class demonstrates how to implement custom printing support.
@@ -90,6 +91,9 @@ public class PrintCustomContent extends ListActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         getMenuInflater().inflate(R.menu.print_custom_content, menu);
         return true;
     }

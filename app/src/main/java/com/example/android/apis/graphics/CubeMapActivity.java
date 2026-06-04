@@ -40,6 +40,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrate how to use the OES_texture_cube_map extension, available on some
@@ -396,6 +397,9 @@ public class CubeMapActivity extends Activity {
         mGLSurfaceView = new GLSurfaceView(this);
         mGLSurfaceView.setRenderer(new Renderer());
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

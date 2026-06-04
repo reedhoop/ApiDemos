@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class FragmentStack extends Activity {
     int mStackLevel = 1;
@@ -36,6 +37,9 @@ public class FragmentStack extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_stack);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.new_fragment);

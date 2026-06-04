@@ -24,6 +24,7 @@ import android.app.ProgressDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the use of progress dialogs.  Uses {@link Activity#onCreateDialog}
@@ -44,6 +45,9 @@ public class ProgressBar3 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.progressbar_3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button = (Button) findViewById(R.id.showIndeterminate);
         button.setOnClickListener(new View.OnClickListener() {

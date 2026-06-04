@@ -40,6 +40,7 @@ import android.widget.CompoundButton;
 import com.example.android.apis.R;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ShadowCardDrag extends Activity {
     private static final float MAX_Z_DP = 10;
@@ -150,6 +151,9 @@ public class ShadowCardDrag extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.shadow_card_drag);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mDensity = getResources().getDisplayMetrics().density;
         mShapes.add(new RectShape());

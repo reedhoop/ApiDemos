@@ -42,6 +42,7 @@ import android.widget.ToggleButton;
 
 import java.util.Arrays;
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MediaProjectionDemo extends Activity {
     private static final String TAG = "MediaProjectionDemo";
@@ -69,6 +70,9 @@ public class MediaProjectionDemo extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.media_projection);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         DisplayMetrics metrics = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getMetrics(metrics);

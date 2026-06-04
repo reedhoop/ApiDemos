@@ -22,6 +22,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.ArrayAdapter;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how the layout_weight attribute can shrink an element too big
@@ -33,6 +34,9 @@ public class LinearLayout9 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.linear_layout_9);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         ListView list = (ListView) findViewById(R.id.list);
         list.setAdapter(new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1, AutoComplete1.COUNTRIES));

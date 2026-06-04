@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>Secure Dialog Activity</h3>
@@ -66,6 +67,9 @@ public class SecureDialogActivity extends Activity
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.secure_dialog_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Handle click events on the button to show the dialog.
         Button button = (Button)findViewById(R.id.show);

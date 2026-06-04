@@ -24,6 +24,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This is an activity that provides an interstitial UI for the notification
@@ -36,6 +37,9 @@ public class IncomingMessageInterstitial extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.incoming_message_interstitial);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button = (Button) findViewById(R.id.notify_app);
         button.setOnClickListener(new Button.OnClickListener() {

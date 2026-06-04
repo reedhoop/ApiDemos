@@ -24,6 +24,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <p>Demonstrates required behavior of saving and restoring dynamic activity
@@ -76,6 +77,9 @@ public class SaveRestoreState extends Activity
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.save_restore_state);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set message to be appropriate for this screen.
         ((TextView)findViewById(R.id.msg)).setText(R.string.save_restore_msg);

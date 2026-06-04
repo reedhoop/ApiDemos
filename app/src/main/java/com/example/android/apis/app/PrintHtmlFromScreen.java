@@ -26,6 +26,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This class demonstrates how to implement HTML content printing
@@ -49,6 +50,9 @@ public class PrintHtmlFromScreen extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.print_html_from_screen);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mWebView = (WebView) findViewById(R.id.web_view);
 
         // Important: Only enable the print option after the page is loaded.

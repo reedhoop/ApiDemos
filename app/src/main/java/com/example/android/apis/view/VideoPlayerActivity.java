@@ -42,6 +42,7 @@ import android.widget.Toast;
 import android.widget.SearchView.OnQueryTextListener;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This activity demonstrates how to use system UI flags to implement
@@ -193,6 +194,9 @@ public class VideoPlayerActivity extends Activity
         getWindow().requestFeature(Window.FEATURE_ACTION_BAR_OVERLAY);
 
         setContentView(R.layout.video_player);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mContent = (Content)findViewById(R.id.content);
         mContent.init(this, (TextView)findViewById(R.id.title),
                 (Button)findViewById(R.id.play),

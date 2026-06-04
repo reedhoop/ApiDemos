@@ -27,6 +27,7 @@ import android.webkit.WebView;
 import android.widget.ImageView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This class demonstrates how to implement bitmap printing.
@@ -47,6 +48,9 @@ public class PrintBitmap extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.print_bitmap);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mImageView = (ImageView) findViewById(R.id.image);
     }
 

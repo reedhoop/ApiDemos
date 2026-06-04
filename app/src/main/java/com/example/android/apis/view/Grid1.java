@@ -31,6 +31,7 @@ import java.util.List;
 //Need the following import to get access to the app resources, since this
 //class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class Grid1 extends Activity {
@@ -44,6 +45,9 @@ public class Grid1 extends Activity {
         loadApps(); // do this in onresume?
 
         setContentView(R.layout.grid_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mGrid = (GridView) findViewById(R.id.myGrid);
         mGrid.setAdapter(new AppsAdapter());
     }

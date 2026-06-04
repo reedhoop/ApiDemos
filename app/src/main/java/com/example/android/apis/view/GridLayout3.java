@@ -27,6 +27,7 @@ import android.widget.*;
 import static android.text.InputType.*;
 import static android.widget.GridLayout.*;
 import static android.widget.GridLayout.LayoutParams;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * A form, showing use of the GridLayout API. Here we demonstrate use of the row/column order
@@ -112,6 +113,9 @@ public class GridLayout3 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(create(this));
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
 }

@@ -25,6 +25,7 @@ import android.view.Window;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.SearchView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -46,6 +47,9 @@ public class SearchViewFilterMode extends Activity implements SearchView.OnQuery
         getWindow().requestFeature(Window.FEATURE_ACTION_BAR);
 
         setContentView(R.layout.searchview_filter);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mSearchView = (SearchView) findViewById(R.id.search_view);
         mListView = (ListView) findViewById(R.id.list_view);

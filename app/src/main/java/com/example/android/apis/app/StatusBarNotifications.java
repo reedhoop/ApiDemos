@@ -28,6 +28,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.RemoteViews;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates adding notifications to the status bar
@@ -44,6 +45,9 @@ public class StatusBarNotifications extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.status_bar_notifications);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button;
 

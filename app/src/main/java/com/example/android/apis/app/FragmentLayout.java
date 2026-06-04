@@ -34,6 +34,7 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstration of using fragments to implement different activity layouts.
@@ -48,6 +49,9 @@ public class FragmentLayout extends Activity {
         super.onCreate(savedInstanceState);
         
         setContentView(R.layout.fragment_layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 //END_INCLUDE(main)
 

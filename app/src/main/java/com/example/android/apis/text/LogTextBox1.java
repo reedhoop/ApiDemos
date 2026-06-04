@@ -22,6 +22,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Using a LogTextBox to display a scrollable text area
@@ -37,6 +38,9 @@ public class LogTextBox1 extends Activity {
         super.onCreate(savedInstanceState);
         
         setContentView(R.layout.log_text_box_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mText = (LogTextBox) findViewById(R.id.text);
         

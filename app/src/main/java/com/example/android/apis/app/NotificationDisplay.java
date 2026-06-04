@@ -28,6 +28,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.RelativeLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Activity used by StatusBarNotification to show the notification to the user.
@@ -61,6 +62,9 @@ public class NotificationDisplay extends Activity implements View.OnClickListene
         container.addView(button, lp);
         
         setContentView(container);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     public void onClick(View v) {

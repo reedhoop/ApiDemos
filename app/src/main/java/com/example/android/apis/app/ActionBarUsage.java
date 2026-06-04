@@ -27,6 +27,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demonstrates idiomatic usage of the Action Bar. The default Honeycomb theme
@@ -43,6 +44,9 @@ public class ActionBarUsage extends Activity implements OnQueryTextListener {
         super.onCreate(savedInstanceState);
         mSearchText = new TextView(this);
         setContentView(mSearchText);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

@@ -26,6 +26,7 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Front-end for launching {@link LocalSampleInstrumentation} example
@@ -37,6 +38,9 @@ public class LocalSample extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.local_sample);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.go);

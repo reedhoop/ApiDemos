@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.view.animation.Animation;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This sample application shows how to use layout animation and various
@@ -55,6 +56,9 @@ public class Transition3d extends Activity implements
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.animations_main_screen);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mPhotosList = (ListView) findViewById(android.R.id.list);
         mImageView = (ImageView) findViewById(R.id.picture);

@@ -34,6 +34,7 @@ import android.widget.SearchView;
 import android.widget.TextView;
 
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demonstrates the usage of SearchView in an ActionBar as a menu item.
@@ -50,6 +51,9 @@ public class SearchViewActionBar extends Activity implements SearchView.OnQueryT
         getWindow().requestFeature(Window.FEATURE_ACTION_BAR);
 
         setContentView(R.layout.searchview_actionbar);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mStatusView = (TextView) findViewById(R.id.status_text);
     }

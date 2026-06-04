@@ -28,6 +28,7 @@ import android.widget.EditText;
 import com.example.android.apis.R;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the using a list view in transcript mode
@@ -46,6 +47,9 @@ public class List12 extends ListActivity implements OnClickListener, OnKeyListen
         super.onCreate(savedInstanceState);
         
         setContentView(R.layout.list_12);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, mStrings);
         

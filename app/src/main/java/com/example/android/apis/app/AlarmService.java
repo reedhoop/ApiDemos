@@ -30,6 +30,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -50,6 +51,9 @@ public class AlarmService extends Activity {
                 0, new Intent(AlarmService.this, AlarmService_Service.class), 0);
         
         setContentView(R.layout.alarm_service);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.start_alarm);

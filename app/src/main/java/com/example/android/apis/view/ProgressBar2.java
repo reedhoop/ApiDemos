@@ -21,6 +21,7 @@ import com.example.android.apis.R;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.Window;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -34,5 +35,8 @@ public class ProgressBar2 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.progressbar_2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

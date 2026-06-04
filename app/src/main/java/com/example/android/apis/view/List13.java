@@ -29,6 +29,7 @@ import android.widget.TextView;
 import android.widget.AbsListView.OnScrollListener;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -119,6 +120,9 @@ public class List13 extends ListActivity implements ListView.OnScrollListener {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.list_13);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mStatus = (TextView) findViewById(R.id.status);
         mStatus.setText("Idle");
         

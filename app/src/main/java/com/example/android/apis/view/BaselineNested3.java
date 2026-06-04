@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Baseline alignment includes a {@link android.widget.LinearLayout}
@@ -32,5 +33,8 @@ public class BaselineNested3 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.baseline_nested_3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

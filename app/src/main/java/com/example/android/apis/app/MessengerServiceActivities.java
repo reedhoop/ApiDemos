@@ -19,6 +19,7 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MessengerServiceActivities {
 
@@ -153,6 +154,9 @@ public class MessengerServiceActivities {
             super.onCreate(savedInstanceState);
 
             setContentView(R.layout.messenger_service_binding);
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
 
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.bind);

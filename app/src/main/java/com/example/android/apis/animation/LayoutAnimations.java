@@ -34,6 +34,7 @@ import android.widget.CompoundButton;
 import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This application demonstrates how to use LayoutTransition to automate transition animations
@@ -55,6 +56,9 @@ public class LayoutAnimations extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.layout_animations);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         container = new FixedGridLayout(this);
         container.setClipChildren(false);

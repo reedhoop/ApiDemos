@@ -29,6 +29,7 @@ import android.view.animation.TranslateAnimation;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Animation3 extends Activity implements AdapterView.OnItemSelectedListener {
     private static final String[] INTERPOLATORS = {
@@ -41,6 +42,9 @@ public class Animation3 extends Activity implements AdapterView.OnItemSelectedLi
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.animation_3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Spinner s = (Spinner) findViewById(R.id.spinner);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,

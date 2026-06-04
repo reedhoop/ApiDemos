@@ -26,6 +26,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.GridLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This application demonstrates how to use the animateLayoutChanges tag in XML to automate
@@ -40,6 +41,9 @@ public class LayoutAnimationsByDefault extends Activity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.layout_animations_by_default);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         final GridLayout gridContainer = (GridLayout) findViewById(R.id.gridContainer);
 

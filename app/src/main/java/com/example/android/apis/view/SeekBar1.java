@@ -25,6 +25,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -41,6 +42,9 @@ public class SeekBar1 extends Activity implements SeekBar.OnSeekBarChangeListene
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.seekbar_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mSeekBar = (SeekBar) findViewById(R.id.seek);
         mSeekBar.setOnSeekBarChangeListener(this);

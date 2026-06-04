@@ -26,6 +26,7 @@ import android.view.MotionEvent;
 
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Wrapper activity demonstrating the use of {@link GLSurfaceView}, a view
@@ -46,6 +47,9 @@ public class TouchRotateActivity extends Activity {
         // Activity
         mGLSurfaceView = new TouchSurfaceView(this);
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mGLSurfaceView.requestFocus();
         mGLSurfaceView.setFocusableInTouchMode(true);
     }

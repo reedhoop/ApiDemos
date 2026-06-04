@@ -25,6 +25,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -39,6 +40,9 @@ public class Visibility1 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.visibility_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Find the view whose visibility will change
         mVictim = findViewById(R.id.victim);

@@ -25,6 +25,7 @@ import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example of sharing content from a private content provider.
@@ -35,6 +36,9 @@ public class ShareContent extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.share_content);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         ((Button)findViewById(R.id.share_image)).setOnClickListener(new View.OnClickListener() {

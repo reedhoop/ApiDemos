@@ -22,6 +22,7 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ContentPictureInPicture extends Activity {
     private ResultReceiver mOnStopReceiver;
@@ -30,6 +31,9 @@ public class ContentPictureInPicture extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.picture_in_picture_content);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mOnStopReceiver = getIntent().getParcelableExtra(PictureInPicture.KEY_ON_STOP_RECEIVER);
     }
 

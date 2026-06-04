@@ -26,6 +26,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -62,6 +63,9 @@ public class Forwarding extends Activity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.forwarding);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button goButton = (Button)findViewById(R.id.go);

@@ -36,6 +36,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 //BEGIN_INCLUDE(activity)
 /**
@@ -90,6 +91,9 @@ public class PresentationWithMediaRouterActivity extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.presentation_with_media_router_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set up the surface view for visual interest.
         mSurfaceView = (GLSurfaceView)findViewById(R.id.surface_view);

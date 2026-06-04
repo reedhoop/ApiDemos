@@ -33,12 +33,16 @@ import android.widget.CursorAdapter;
 import android.widget.FilterQueryProvider;
 import android.widget.Filterable;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class AutoComplete4 extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.autocomplete_4);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         ContentResolver content = getContentResolver();
         Cursor cursor = content.query(Contacts.CONTENT_URI,

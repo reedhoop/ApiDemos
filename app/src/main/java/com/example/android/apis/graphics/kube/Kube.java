@@ -23,6 +23,7 @@ import android.view.Window;
 import android.opengl.GLSurfaceView;
 
 import java.util.Random;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Kube extends Activity implements KubeRenderer.AnimationCallback {
 
@@ -224,6 +225,9 @@ public class Kube extends Activity implements KubeRenderer.AnimationCallback {
         mRenderer = new KubeRenderer(makeGLWorld(), this);
         mView.setRenderer(mRenderer);
         setContentView(mView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

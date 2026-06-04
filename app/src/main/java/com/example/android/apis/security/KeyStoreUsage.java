@@ -60,6 +60,7 @@ import java.util.Enumeration;
 import java.util.List;
 
 import javax.security.auth.x500.X500Principal;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class KeyStoreUsage extends Activity {
     private static final String TAG = "AndroidKeyStoreUsage";
@@ -120,6 +121,9 @@ public class KeyStoreUsage extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.keystore_usage);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         /*
          * Set up our {@code ListView} with an adapter that allows

@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Marquee extends Activity {
     @Override
@@ -27,5 +28,8 @@ public class Marquee extends Activity {
         super.onCreate(savedInstanceState);
         
         setContentView(R.layout.marquee);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

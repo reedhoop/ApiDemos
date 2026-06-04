@@ -24,12 +24,16 @@ import android.database.Cursor;
 import android.os.Bundle;
 import android.provider.ContactsContract.Contacts;
 import android.widget.AutoCompleteTextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class AutoComplete5 extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.autocomplete_5);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         ContentResolver content = getContentResolver();
         Cursor cursor = content.query(Contacts.CONTENT_URI,

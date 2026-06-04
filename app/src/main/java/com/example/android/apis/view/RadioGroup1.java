@@ -26,6 +26,7 @@ import android.widget.RadioGroup;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.LinearLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class RadioGroup1 extends Activity implements RadioGroup.OnCheckedChangeListener,
@@ -39,6 +40,9 @@ public class RadioGroup1 extends Activity implements RadioGroup.OnCheckedChangeL
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.radio_group_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mRadioGroup = (RadioGroup) findViewById(R.id.menu);
 
         // test adding a radio button programmatically

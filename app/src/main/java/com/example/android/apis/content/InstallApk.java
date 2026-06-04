@@ -37,6 +37,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -54,6 +55,9 @@ public class InstallApk extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.install_apk);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.unknown_source);

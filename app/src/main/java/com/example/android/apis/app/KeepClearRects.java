@@ -32,6 +32,7 @@ import com.example.android.apis.R;
 
 import java.util.Arrays;
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class KeepClearRects extends Activity {
     private static final String EXTRA_SET_PREFER_KEEP_CLEAR = "prefer_keep_clear";
@@ -46,6 +47,9 @@ public class KeepClearRects extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.keep_clear_rects_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Find views
         mRootView = findViewById(R.id.container);

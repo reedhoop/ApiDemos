@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.webkit.WebView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -33,6 +34,9 @@ public class WebView1 extends Activity {
         super.onCreate(icicle);
         
         setContentView(R.layout.webview_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         final String mimeType = "text/html";
         

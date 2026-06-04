@@ -24,6 +24,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MediaPlayerDemo_Audio extends Activity {
 
@@ -44,6 +45,9 @@ public class MediaPlayerDemo_Audio extends Activity {
         super.onCreate(icicle);
         tx = new TextView(this);
         setContentView(tx);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         Bundle extras = getIntent().getExtras();
         playAudio(extras.getInt(MEDIA));
     }

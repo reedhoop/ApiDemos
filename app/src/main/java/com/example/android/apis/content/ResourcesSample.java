@@ -25,6 +25,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -45,6 +46,9 @@ public class ResourcesSample extends Activity {
 
         // See res/any/layout/resources.xml for this view layout definition.
         setContentView(R.layout.resources);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         TextView tv;
         CharSequence cs;

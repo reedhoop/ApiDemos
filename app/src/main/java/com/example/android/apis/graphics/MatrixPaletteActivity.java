@@ -19,6 +19,7 @@ package com.example.android.apis.graphics;
 import android.app.Activity;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This sample shows how to implement a Matrix Palette
@@ -30,6 +31,9 @@ public class MatrixPaletteActivity extends Activity {
         mGLSurfaceView = new GLSurfaceView(this);
         mGLSurfaceView.setRenderer(new MatrixPaletteRenderer(this));
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

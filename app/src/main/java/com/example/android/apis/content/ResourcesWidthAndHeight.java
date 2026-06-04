@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ResourcesWidthAndHeight extends Activity {
     @Override
@@ -29,5 +30,8 @@ public class ResourcesWidthAndHeight extends Activity {
         // This layout uses different configurations to adjust
         // what is shown based on the current screen width and height.
         setContentView(R.layout.resources_width_and_height);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

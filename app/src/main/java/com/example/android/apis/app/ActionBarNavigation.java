@@ -26,6 +26,7 @@ import android.view.Window;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demonstrates implementing common navigation flows with the action bar.
@@ -40,6 +41,9 @@ public class ActionBarNavigation extends Activity {
         bar.setDisplayOptions(ActionBar.DISPLAY_HOME_AS_UP, ActionBar.DISPLAY_HOME_AS_UP);
 
         setContentView(R.layout.action_bar_navigation);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         TextView text = (TextView)findViewById(R.id.launchedfrom);
         if (getIntent().hasCategory(Intent.CATEGORY_SAMPLE_CODE)) {
             text.setText("This was launched from ApiDemos");

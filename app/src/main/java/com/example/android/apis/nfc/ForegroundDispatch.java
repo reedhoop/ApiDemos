@@ -28,6 +28,7 @@ import android.nfc.tech.NfcF;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * An example of how to use the NFC foreground dispatch APIs. This will intercept any MIME data
@@ -46,6 +47,9 @@ public class ForegroundDispatch extends Activity {
         super.onCreate(savedState);
 
         setContentView(R.layout.foreground_dispatch);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mText = (TextView) findViewById(R.id.text);
         mText.setText("Scan a tag");
 

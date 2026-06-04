@@ -30,6 +30,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -43,6 +44,9 @@ public class Animation extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_animation);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.fade_animation);

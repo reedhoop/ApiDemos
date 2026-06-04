@@ -41,6 +41,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -64,6 +65,9 @@ public class ExternalStorage extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.external_storage);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mLayout = (ViewGroup)findViewById(R.id.layout);
         mExternalStoragePublicPicture = createStorageControls(
                 "Picture: getExternalStoragePublicDirectory",

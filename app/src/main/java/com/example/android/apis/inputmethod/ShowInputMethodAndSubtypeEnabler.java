@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static android.widget.LinearLayout.VERTICAL;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how to show the input method subtype enabler without relying on
@@ -72,6 +73,9 @@ public class ShowInputMethodAndSubtypeEnabler extends Activity {
             layout.addView(button);
         }
         setContentView(layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
 //BEGIN_INCLUDE(showInputMethodAndSubtypeEnabler)

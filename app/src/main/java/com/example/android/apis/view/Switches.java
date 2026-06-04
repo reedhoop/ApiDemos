@@ -23,6 +23,7 @@ import android.widget.Switch;
 import android.widget.Toast;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the use of the toggle switch widget.
@@ -33,6 +34,9 @@ public class Switches extends Activity implements CompoundButton.OnCheckedChange
         super.onCreate(savedInstanceState);
         
         setContentView(R.layout.switches);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         Switch s = (Switch) findViewById(R.id.monitored_switch);
         if (s != null) {

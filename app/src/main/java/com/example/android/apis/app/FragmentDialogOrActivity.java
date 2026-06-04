@@ -29,12 +29,16 @@ import android.view.ViewGroup;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class FragmentDialogOrActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_dialog_or_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         if (savedInstanceState == null) {
             // First-time init; create fragment to embed in activity.

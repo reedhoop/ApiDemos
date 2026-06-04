@@ -29,6 +29,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.CheckBox;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how fragments can participate in the options menu.
@@ -50,6 +51,9 @@ public class FragmentMenu extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_menu);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         // Make sure the two menu fragments are created.
         FragmentManager fm = getFragmentManager();

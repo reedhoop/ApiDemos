@@ -28,6 +28,7 @@ import android.widget.TextView;
 import android.util.Log;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * App that transmit an IR code
@@ -71,6 +72,9 @@ public class ConsumerIr extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.consumer_ir);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set the OnClickListener for the button so we see when it's pressed.
         findViewById(R.id.send_button).setOnClickListener(mSendClickListener);

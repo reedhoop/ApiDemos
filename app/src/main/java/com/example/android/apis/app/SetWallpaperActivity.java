@@ -32,6 +32,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.ImageView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>SetWallpaper Activity</h3>
@@ -57,6 +58,9 @@ public class SetWallpaperActivity extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.wallpaper_2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         final WallpaperManager wallpaperManager = WallpaperManager.getInstance(this);
         final Drawable wallpaperDrawable = wallpaperManager.getDrawable();
         final ImageView imageView = (ImageView) findViewById(R.id.imageview);

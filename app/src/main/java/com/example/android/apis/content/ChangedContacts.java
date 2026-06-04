@@ -37,6 +37,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates selecting contacts that have changed since a certain time.
@@ -113,6 +114,9 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
         main.addView(mList);
 
         setContentView(main);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

@@ -33,6 +33,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.SeekBar;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This application demonstrates the seeking capability of ValueAnimator. The SeekBar in the
@@ -69,6 +70,9 @@ public class ListFlipper extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.rotating_list);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         //FrameLayout container = (LinearLayout) findViewById(R.id.container);
         mEnglishList = (ListView) findViewById(R.id.list_en);
         mFrenchList = (ListView) findViewById(R.id.list_fr);

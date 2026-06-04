@@ -26,6 +26,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Simple example of using persistent preferences to retain a screen's state.
@@ -80,6 +81,9 @@ public class PersistentState extends Activity
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.save_restore_state);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set message to be appropriate for this screen.
         ((TextView)findViewById(R.id.msg)).setText(R.string.persistent_msg);

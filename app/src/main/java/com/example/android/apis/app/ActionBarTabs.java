@@ -28,6 +28,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demonstrates the use of action bar tabs and how they interact
@@ -39,6 +40,9 @@ public class ActionBarTabs extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.action_bar_tabs);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     public void onAddTab(View v) {

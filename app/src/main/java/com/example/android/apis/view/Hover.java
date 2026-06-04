@@ -34,6 +34,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -66,6 +67,9 @@ public class Hover extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.hover);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mMessageTextView = (TextView) findViewById(R.id.message);
         mInterceptCheckBox = (CheckBox) findViewById(R.id.intercept_checkbox);

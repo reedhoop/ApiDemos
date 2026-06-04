@@ -33,6 +33,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.AdapterView.OnItemSelectedListener;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class SearchInvoke extends Activity
 {  
@@ -61,6 +62,9 @@ public class SearchInvoke extends Activity
         
         // Inflate our UI from its XML layout description.
         setContentView(R.layout.search_invoke);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         // Get display items for later interaction
         mStartSearch = (Button) findViewById(R.id.btn_start_search);

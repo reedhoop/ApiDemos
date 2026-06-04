@@ -21,6 +21,7 @@ import com.example.android.apis.R;
 import android.app.ListActivity;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class LayoutAnimation3 extends ListActivity {
     @Override
@@ -28,6 +29,9 @@ public class LayoutAnimation3 extends ListActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.layout_animation_3);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         setListAdapter(new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1, mStrings));
     }

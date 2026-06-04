@@ -26,6 +26,7 @@ import android.opengl.GLSurfaceView;
 import android.opengl.GLU;
 import android.os.Bundle;
 import android.os.SystemClock;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrate the Frame Buffer Object OpenGL ES extension.
@@ -262,6 +263,9 @@ public class FrameBufferObjectActivity extends Activity {
         mGLSurfaceView = new GLSurfaceView(this);
         mGLSurfaceView.setRenderer(new Renderer());
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

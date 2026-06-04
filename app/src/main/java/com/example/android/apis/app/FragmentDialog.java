@@ -29,6 +29,7 @@ import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class FragmentDialog extends Activity {
     int mStackLevel = 0;
@@ -37,6 +38,9 @@ public class FragmentDialog extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_dialog);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         View tv = findViewById(R.id.text);
         ((TextView)tv).setText("Example of displaying dialogs with a DialogFragment.  "

@@ -28,6 +28,7 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>Dialog Activity</h3>
@@ -53,6 +54,9 @@ public class DialogActivity extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.dialog_activity);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         getWindow().setTitle("This is just a test");
 
         getWindow().setFeatureDrawableResource(Window.FEATURE_LEFT_ICON,

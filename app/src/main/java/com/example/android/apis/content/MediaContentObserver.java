@@ -28,6 +28,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MediaContentObserver extends Activity {
     public static final int REQ_PHOTOS_PERM = 1;
@@ -54,6 +55,9 @@ public class MediaContentObserver extends Activity {
 
         // See res/any/layout/resources.xml for this view layout definition.
         setContentView(R.layout.media_content_observer);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mScheduleMediaJob = findViewById(R.id.schedule_media_job);
         mCancelMediaJob = findViewById(R.id.cancel_media_job);

@@ -21,6 +21,7 @@ import javax.microedition.khronos.opengles.GL;
 import android.app.Activity;
 import android.opengl.GLSurfaceView;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class SpriteTextActivity extends Activity {
 
@@ -34,6 +35,9 @@ public class SpriteTextActivity extends Activity {
             }});
         mGLSurfaceView.setRenderer(new SpriteTextRenderer(this));
         setContentView(mGLSurfaceView);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

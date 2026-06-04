@@ -30,6 +30,7 @@ import android.widget.ShareActionProvider;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class WindowFocusObserver extends Activity implements SearchView.OnQueryTextListener {
     TextView mState;
@@ -52,6 +53,9 @@ public class WindowFocusObserver extends Activity implements SearchView.OnQueryT
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.window_focus_observer);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mState = (TextView)findViewById(R.id.focus_state);
     }
 

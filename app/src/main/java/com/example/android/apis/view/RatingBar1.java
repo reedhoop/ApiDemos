@@ -22,6 +22,7 @@ import android.widget.RatingBar;
 import android.widget.TextView;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how to use a rating bar
@@ -36,6 +37,9 @@ public class RatingBar1 extends Activity implements RatingBar.OnRatingBarChangeL
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.ratingbar_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mRatingText = (TextView) findViewById(R.id.rating);
 

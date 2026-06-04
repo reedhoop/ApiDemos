@@ -23,6 +23,7 @@ import android.widget.Button;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * When you push the button on this Activity, it creates a {@link Toast} object and
@@ -39,6 +40,9 @@ public class NotifyWithText extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.notify_with_text);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button;
 

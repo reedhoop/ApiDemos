@@ -7,6 +7,7 @@ import android.view.Menu;
 //Need the following import to get access to the app resources, since this
 //class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ProcessTextLauncher extends Activity {
 
@@ -14,6 +15,9 @@ public class ProcessTextLauncher extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.process_text_send);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

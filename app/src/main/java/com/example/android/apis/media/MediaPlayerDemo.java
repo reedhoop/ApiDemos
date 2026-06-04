@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class MediaPlayerDemo extends Activity {
     private Button mlocalvideo;
@@ -44,6 +45,9 @@ public class MediaPlayerDemo extends Activity {
         // TODO Auto-generated method stub
         super.onCreate(icicle);
         setContentView(R.layout.mediaplayer_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mlocalaudio = (Button) findViewById(R.id.localaudio);
         mlocalaudio.setOnClickListener(mLocalAudioListener);
         mresourcesaudio = (Button) findViewById(R.id.resourcesaudio);

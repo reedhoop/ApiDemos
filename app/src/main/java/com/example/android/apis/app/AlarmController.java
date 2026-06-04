@@ -32,6 +32,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import java.util.Calendar;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example of scheduling one-shot and repeating alarms.  See
@@ -73,6 +74,9 @@ public class AlarmController extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.alarm_controller);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.one_shot);

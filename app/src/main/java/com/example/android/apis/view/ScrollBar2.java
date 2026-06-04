@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class ScrollBar2 extends Activity {
@@ -28,5 +29,8 @@ public class ScrollBar2 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.scrollbar2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

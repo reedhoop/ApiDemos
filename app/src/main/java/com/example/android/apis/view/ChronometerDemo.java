@@ -27,6 +27,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.Chronometer;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ChronometerDemo extends Activity {
     Chronometer mChronometer;
@@ -36,6 +37,9 @@ public class ChronometerDemo extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.chronometer);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button;
 

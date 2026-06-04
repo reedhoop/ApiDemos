@@ -23,6 +23,7 @@ import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.os.Bundle;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class TechFilter extends Activity {
     private TextView mText;
@@ -33,6 +34,9 @@ public class TechFilter extends Activity {
         super.onCreate(savedState);
 
         setContentView(R.layout.foreground_dispatch);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         mText = (TextView) findViewById(R.id.text);
 
         Intent intent = getIntent();

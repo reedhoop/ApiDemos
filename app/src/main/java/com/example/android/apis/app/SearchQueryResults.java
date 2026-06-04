@@ -24,6 +24,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.provider.SearchRecentSuggestions;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class SearchQueryResults extends Activity
 {  
@@ -43,6 +44,9 @@ public class SearchQueryResults extends Activity
         
         // Inflate our UI from its XML layout description.
         setContentView(R.layout.search_query_results);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         // Get active display items for later updates
         mQueryText = (TextView) findViewById(R.id.txt_query);

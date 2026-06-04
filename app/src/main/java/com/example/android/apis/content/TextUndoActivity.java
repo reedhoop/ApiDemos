@@ -29,6 +29,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Simple example of using an UndoManager for editing text in a TextView.
@@ -46,6 +47,9 @@ public class TextUndoActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.text_undo);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mDefaultText = (EditText) findViewById(R.id.default_text);
         ((Button) findViewById(R.id.set_text)).setOnClickListener(new View.OnClickListener() {

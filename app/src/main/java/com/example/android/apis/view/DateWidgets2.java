@@ -22,6 +22,7 @@ import android.app.Activity;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class DateWidgets2 extends Activity {
 
@@ -34,6 +35,9 @@ public class DateWidgets2 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.date_widgets_example_2);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         TimePicker timePicker = (TimePicker) findViewById(R.id.timePicker);
         timePicker.setCurrentHour(12);

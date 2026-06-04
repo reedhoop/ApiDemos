@@ -29,6 +29,7 @@ import android.view.ViewGroup.LayoutParams;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This demo shows how various action bar display option flags can be combined
@@ -42,6 +43,9 @@ public class ActionBarDisplayOptions extends Activity implements View.OnClickLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.action_bar_display_options);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         findViewById(R.id.toggle_home_as_up).setOnClickListener(this);
         findViewById(R.id.toggle_show_home).setOnClickListener(this);

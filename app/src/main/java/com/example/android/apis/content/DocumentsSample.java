@@ -41,6 +41,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example that exercises client side of {@link DocumentsContract}.
@@ -270,6 +271,9 @@ public class DocumentsSample extends Activity {
         scroll.addView(view);
 
         setContentView(scroll);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

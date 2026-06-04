@@ -25,6 +25,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  *
@@ -44,6 +45,9 @@ public class ActivityTransitionDetails extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().setBackgroundDrawable(new ColorDrawable(randomColor()));
         setContentView(R.layout.image_details);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         ImageView titleImage = (ImageView) findViewById(R.id.titleImage);
         titleImage.setImageDrawable(getHeroDrawable());
     }

@@ -25,6 +25,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Sub-activity that is executed by the redirection example when input is needed
@@ -41,6 +42,9 @@ public class RedirectGetter extends Activity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.redirect_getter);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button applyButton = (Button)findViewById(R.id.apply);

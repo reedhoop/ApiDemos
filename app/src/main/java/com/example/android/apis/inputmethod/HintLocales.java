@@ -26,6 +26,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import static android.widget.LinearLayout.VERTICAL;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Provide some {@link EditText} with specifying
@@ -97,5 +98,8 @@ public class HintLocales extends Activity {
                 LocaleList.forLanguageTags("ryu-Kana-JP-x-android")));
 
         setContentView(layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

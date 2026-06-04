@@ -34,6 +34,7 @@ import android.database.Cursor;
 import android.provider.ContactsContract;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example of how to use an {@link android.app.AlertDialog}.
@@ -339,6 +340,9 @@ public class AlertDialogSamples extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.alert_dialog);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
                 
         /* Display a text message with yes/no buttons and handle each message as well as the cancel action */
         Button twoButtonsTitle = (Button) findViewById(R.id.two_buttons);

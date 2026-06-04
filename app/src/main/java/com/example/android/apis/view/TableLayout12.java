@@ -20,6 +20,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <p>This example shows how to use cell spanning in a table layout.</p>
@@ -30,5 +31,8 @@ public class TableLayout12 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.table_layout_12);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

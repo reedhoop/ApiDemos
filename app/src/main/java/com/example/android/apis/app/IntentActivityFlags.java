@@ -13,6 +13,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Example of various Intent flags to modify the activity stack.
@@ -23,6 +24,9 @@ public class IntentActivityFlags extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.intent_activity_flags);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.flag_activity_clear_task);

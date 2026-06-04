@@ -33,6 +33,7 @@ import android.view.WindowManager;
 import android.view.WindowManager.LayoutParams;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates the display of overlay windows, i.e. windows that are drawn on top of other apps.
@@ -47,6 +48,9 @@ public class OverlayWindowActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.overlay_window);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button = (Button)findViewById(R.id.show_overlay);
         button.setOnClickListener(mShowOverlayListener);

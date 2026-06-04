@@ -28,6 +28,7 @@ import android.widget.ImageView;
 
 import java.util.List;
 import java.util.Map;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  *
@@ -96,6 +97,9 @@ public class ActivityTransition extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().setBackgroundDrawable(new ColorDrawable(randomColor()));
         setContentView(R.layout.image_block);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         setupHero();
     }
 

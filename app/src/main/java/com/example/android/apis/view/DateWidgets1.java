@@ -30,6 +30,7 @@ import android.widget.TimePicker;
 import android.view.View;
 
 import java.util.Calendar;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Basic example of using date and time widgets, including
@@ -60,6 +61,9 @@ public class DateWidgets1 extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.date_widgets_example_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mDateDisplay = (TextView) findViewById(R.id.dateDisplay);
 

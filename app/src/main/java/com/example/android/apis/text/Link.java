@@ -28,6 +28,7 @@ import android.text.method.LinkMovementMethod;
 import android.text.style.StyleSpan;
 import android.text.style.URLSpan;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Link extends Activity {
     @Override
@@ -35,6 +36,9 @@ public class Link extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.link);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // text1 shows the android:autoLink property, which
         // automatically linkifies things like URLs and phone numbers

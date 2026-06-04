@@ -40,6 +40,7 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Sample code that invokes the speech recognition intent API.
@@ -66,6 +67,9 @@ public class VoiceRecognition extends Activity implements OnClickListener {
 
         // Inflate our UI from its XML layout description.
         setContentView(R.layout.voice_recognition);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Get display items for later interaction
         Button speakButton = (Button) findViewById(R.id.btn_speak);

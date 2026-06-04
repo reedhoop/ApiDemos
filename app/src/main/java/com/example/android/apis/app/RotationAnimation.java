@@ -26,6 +26,7 @@ import android.view.WindowManager.LayoutParams;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.RadioGroup;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 public class RotationAnimation extends Activity {
@@ -39,6 +40,9 @@ public class RotationAnimation extends Activity {
         setRotationAnimation(mRotationAnimation);
 
         setContentView(R.layout.rotation_animation);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         ((CheckBox)findViewById(R.id.windowFullscreen)).setOnCheckedChangeListener(
             new CompoundButton.OnCheckedChangeListener() {

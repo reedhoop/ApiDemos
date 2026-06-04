@@ -23,6 +23,7 @@ import android.transition.Scene;
 import android.transition.TransitionInflater;
 import android.transition.TransitionManager;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This application demonstrates some of the capabilities and uses of the
@@ -40,6 +41,9 @@ public class Transitions extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.transition);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mSceneRoot = (ViewGroup) findViewById(R.id.sceneRoot);
 

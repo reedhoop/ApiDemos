@@ -27,6 +27,7 @@ import android.widget.TextView;
 import com.example.android.apis.R;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class ShadowCardStack extends Activity {
 
@@ -46,6 +47,9 @@ public class ShadowCardStack extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.shadow_card_stack);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         float density = getResources().getDisplayMetrics().density;
 

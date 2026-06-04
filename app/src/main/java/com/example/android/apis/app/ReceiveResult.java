@@ -28,6 +28,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Shows how an activity can send data to its launching activity when done.y.
@@ -83,6 +84,9 @@ public class ReceiveResult extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.receive_result);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Retrieve the TextView widget that will display results.
         mResults = (TextView)findViewById(R.id.results);

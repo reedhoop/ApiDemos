@@ -26,6 +26,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Controller to start and stop a service. The serivce will update a status bar
@@ -37,6 +38,9 @@ public class NotifyingController extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.notifying_controller);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         Button button = (Button) findViewById(R.id.notifyStart);
         button.setOnClickListener(mStartListener);

@@ -30,6 +30,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates inflating menus from XML. There are different menu XML resources
@@ -118,6 +119,9 @@ public class MenuInflateFromXml extends Activity {
         
         // Set the layout as our content view
         setContentView(layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 
     @Override

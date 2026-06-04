@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.view.DragEvent;
 import android.view.View;
 import android.widget.TextView;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class DragAndDropDemo extends Activity {
     TextView mResultText;
@@ -32,6 +33,9 @@ public class DragAndDropDemo extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.drag_layout);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         TextView text = (TextView) findViewById(R.id.drag_text);
         DraggableDot dot = (DraggableDot) findViewById(R.id.drag_dot_1);

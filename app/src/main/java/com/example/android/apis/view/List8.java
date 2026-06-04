@@ -30,6 +30,7 @@ import android.widget.ImageView;
 import android.widget.AbsListView;
 
 import java.util.ArrayList;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -46,6 +47,9 @@ public class List8 extends ListActivity {
 
         // Use a custom layout file
         setContentView(R.layout.list_8);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         // Tell the list view which view to display when the list is empty
         getListView().setEmptyView(findViewById(R.id.empty));

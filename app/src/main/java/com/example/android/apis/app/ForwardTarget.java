@@ -22,6 +22,7 @@ import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Bundle;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -36,6 +37,9 @@ public class ForwardTarget extends Activity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.forward_target);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }
 

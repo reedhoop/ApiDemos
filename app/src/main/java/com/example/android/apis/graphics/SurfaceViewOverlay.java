@@ -26,6 +26,7 @@ import android.widget.Button;
 //Need the following import to get access to the app resources, since this
 //class is in a sub-package.
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstration of overlays placed on top of a SurfaceView.
@@ -40,6 +41,9 @@ public class SurfaceViewOverlay extends Activity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.surface_view_overlay);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         GLSurfaceView glSurfaceView =
             (GLSurfaceView) findViewById(R.id.glsurfaceview);

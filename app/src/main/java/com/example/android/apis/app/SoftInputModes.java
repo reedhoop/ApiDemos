@@ -14,6 +14,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.AdapterView.OnItemSelectedListener;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates how the various soft input modes impact window resizing.
@@ -45,6 +46,9 @@ public class SoftInputModes extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.soft_input_modes);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
         
         mResizeMode = (Spinner)findViewById(R.id.resize_mode);
         ArrayAdapter<CharSequence> adapter = new ArrayAdapter<CharSequence>(this,

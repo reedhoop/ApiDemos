@@ -19,6 +19,7 @@ package com.example.android.apis.view;
 import android.app.Activity;
 import android.os.Bundle;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Demonstrates using GridLayout to build the same "Simple Form" as in the
@@ -28,5 +29,8 @@ public class GridLayout1 extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.grid_layout_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
     }
 }

@@ -36,6 +36,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * This is an example of implementing an application service that runs locally
@@ -213,6 +214,9 @@ public class ServiceStartArguments extends Service {
             super.onCreate(savedInstanceState);
 
             setContentView(R.layout.service_start_arguments_controller);
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
 
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.start1);

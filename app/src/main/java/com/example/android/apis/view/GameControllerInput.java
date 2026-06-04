@@ -41,6 +41,7 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 
 /**
@@ -73,6 +74,9 @@ public class GameControllerInput extends Activity
         mSummaryAdapter = new SummaryAdapter(this, getResources());
 
         setContentView(R.layout.game_controller_input);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         mGame = (GameView) findViewById(R.id.game);
 

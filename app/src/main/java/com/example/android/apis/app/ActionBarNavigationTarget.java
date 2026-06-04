@@ -23,6 +23,7 @@ import android.view.MenuItem;
 import android.view.Window;
 import android.widget.Toast;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * Target launch activity for demonstrations from {@link ActionBarNavigation}.
@@ -32,6 +33,9 @@ public class ActionBarNavigationTarget extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.action_bar_navigation_target);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Turn on the up affordance.
         final ActionBar bar = getActionBar();

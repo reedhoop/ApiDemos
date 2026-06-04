@@ -25,6 +25,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Animation1 extends Activity implements View.OnClickListener {
 
@@ -32,6 +33,9 @@ public class Animation1 extends Activity implements View.OnClickListener {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.animation_1);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         View loginButton = findViewById(R.id.login);
         loginButton.setOnClickListener(this);

@@ -26,6 +26,7 @@ import android.os.Vibrator;
 import android.view.View;
 import android.widget.TextView;
 import com.example.android.apis.R;
+import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
  * <h3>App that vibrates the vibrator with the Morse Code for a string.</h3>
@@ -67,6 +68,9 @@ public class MorseCode extends Activity
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.morse_code);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
         // Set the OnClickListener for the button so we see when it's pressed.
         findViewById(R.id.button).setOnClickListener(mClickListener);
