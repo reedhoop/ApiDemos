@@ -296,6 +296,64 @@
             </intent-filter>
         </activity>
 
+        <!-- Android 14+ API Demos -->
+        <activity android:name=".app.ScreenshotDetectionDemo"
+                  android:label="App/Screenshot Detection" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.CredentialManagerDemo"
+                  android:label="App/Credential Manager" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.PredictiveBackDemo"
+                  android:label="App/Predictive Back" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.PerAppLocaleDemo"
+                  android:label="App/Per-App Locale" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 15+ API Demos -->
+        <activity android:name=".app.ScreenRecordingDetectionDemo"
+                  android:label="App/Screen Recording Detection" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.ApplicationStartInfoDemo"
+                  android:label="App/Application Start Info" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.ProgressNotificationDemo"
+                  android:label="App/Progress Notification" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
         <activity android:name=".app.PictureInPicture"
                   android:label="@string/activity_picture_in_picture"
                   android:resizeableActivity="true"
@@ -2240,6 +2298,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Android 15+ Text API Demo -->
+        <activity android:name=".text.VariableFontDemo"
+                  android:label="Text/Variable Font" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
         <activity android:name=".text.Marquee"
                   android:label="Views/Text/Marquee" android:exported="true">
             <intent-filter>
@@ -3131,6 +3198,15 @@
         <activity android:name=".graphics.TouchPaint" android:label="Graphics/Touch Paint"
                 android:theme="@style/Theme.Black"
                 android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 14+ Graphics API Demo -->
+        <activity android:name=".graphics.PathInterpolationDemo"
+                  android:label="Graphics/Path Interpolation" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
