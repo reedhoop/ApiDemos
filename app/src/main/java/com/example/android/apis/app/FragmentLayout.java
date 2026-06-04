@@ -80,6 +80,9 @@ public class FragmentLayout extends Activity {
                 details.setArguments(getIntent().getExtras());
                 getFragmentManager().beginTransaction().add(android.R.id.content, details).commit();
             }
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
         }
     }
 //END_INCLUDE(details_activity)

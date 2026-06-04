@@ -73,8 +73,11 @@ public class MediaPlayerDemo_Audio extends Activity {
                     }
                     mMediaPlayer = new MediaPlayer();
                     mMediaPlayer.setDataSource(path);
-                    mMediaPlayer.prepare();
-                    mMediaPlayer.start();
+                    mMediaPlayer.setOnPreparedListener(mp -> {
+                        mp.start();
+                        tx.setText("Playing audio...");
+                    });
+                    mMediaPlayer.prepareAsync();
                     break;
                 case RESOURCES_AUDIO:
                     /**
@@ -83,9 +86,10 @@ public class MediaPlayerDemo_Audio extends Activity {
                      */
                     mMediaPlayer = MediaPlayer.create(this, R.raw.test_cbr);
                     mMediaPlayer.start();
+                    tx.setText("Playing audio...");
+                    break;
 
             }
-            tx.setText("Playing audio...");
 
         } catch (Exception e) {
             Log.e(TAG, "error: " + e.getMessage(), e);

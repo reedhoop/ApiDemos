@@ -176,6 +176,9 @@ public class LocalServiceActivities {
 
             setContentView(R.layout.local_service_binding);
 
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
+
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.bind);
             button.setOnClickListener(mBindListener);

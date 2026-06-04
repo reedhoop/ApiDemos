@@ -190,9 +190,33 @@ public class AudioFxDemo extends Activity {
     protected void onPause() {
         super.onPause();
 
-        if (isFinishing() && mMediaPlayer != null) {
+        if (mMediaPlayer != null) {
+            mMediaPlayer.pause();
+        }
+        if (mVisualizer != null) {
             mVisualizer.release();
+            mVisualizer = null;
+        }
+        if (mEqualizer != null) {
             mEqualizer.release();
+            mEqualizer = null;
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (mMediaPlayer != null && !mMediaPlayer.isPlaying()) {
+            mMediaPlayer.start();
+            mStatusTextView.setText("Playing audio...");
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mMediaPlayer != null) {
             mMediaPlayer.release();
             mMediaPlayer = null;
         }

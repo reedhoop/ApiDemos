@@ -32,6 +32,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 
+import java.lang.ref.WeakReference;
 import java.util.Random;
 
 /**
@@ -194,23 +195,38 @@ public class TouchPaint extends GraphicsActivity {
         mHandler.sendMessageDelayed(mHandler.obtainMessage(MSG_FADE), FADE_DELAY);
     }
 
-    private Handler mHandler = new Handler() {
+    private final FadeHandler mHandler = new FadeHandler(this);
+
+    /**
+     * Static Handler using WeakReference to avoid Activity memory leak.
+     * Non-static inner Handler classes hold implicit references to their
+     * enclosing Activity, which can prevent garbage collection when
+     * delayed messages are still in the queue after the Activity is destroyed.
+     */
+    private static class FadeHandler extends Handler {
+        private final WeakReference<TouchPaint> mRef;
+
+        FadeHandler(TouchPaint activity) {
+            mRef = new WeakReference<>(activity);
+        }
+
         @Override
         public void handleMessage(Message msg) {
+            TouchPaint activity = mRef.get();
+            if (activity == null) {
+                return;
+            }
             switch (msg.what) {
-                // Upon receiving the fade pulse, we have the view perform a
-                // fade and then enqueue a new message to pulse at the desired
-                // next time.
                 case MSG_FADE: {
-                    mView.fade();
-                    scheduleFade();
+                    activity.mView.fade();
+                    activity.scheduleFade();
                     break;
                 }
                 default:
                     super.handleMessage(msg);
             }
         }
-    };
+    }
 
     enum PaintMode {
         Draw,

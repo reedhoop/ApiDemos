@@ -45,4 +45,12 @@ class GraphicsActivity extends Activity {
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
     }
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
+    }
 }

@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'com.example.android.apis'
-    compileSdk 36
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.example.android.apis"

@@ -291,6 +291,9 @@ public class RemoteService extends Service {
 
             setContentView(R.layout.remote_service_binding);
 
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
+
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.bind);
             button.setOnClickListener(mBindListener);
@@ -531,6 +534,9 @@ public class RemoteService extends Service {
             super.onCreate(savedInstanceState);
 
             setContentView(R.layout.remote_binding_options);
+
+            // Enable edge-to-edge: content draws behind system bars
+            EdgeToEdgeHelper.enable(this);
 
             // Watch for button clicks.
             Button button = (Button)findViewById(R.id.bind_normal);

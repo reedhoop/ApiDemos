@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app;
 
+import com.example.android.apis.EdgeToEdgeHelper;
 import com.example.android.apis.R;
 
 import android.app.ListActivity;
@@ -64,6 +65,9 @@ public class QuickContactsDemo extends ListActivity {
         startManagingCursor(c);
         ContactListItemAdapter adapter = new ContactListItemAdapter(this, R.layout.quick_contacts, c);
         setListAdapter(adapter);
+
+        // Enable edge-to-edge: content draws behind system bars
+        EdgeToEdgeHelper.enable(this);
 
     }
 

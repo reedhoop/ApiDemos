@@ -32,9 +32,9 @@ public class TriangleActivity extends Activity {
         imageView.setImageResource(R.raw.robot);
         setContentView(imageView);*/
 
+        setContentView(mGLView);
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
-        setContentView(mGLView);
     }
 
     @Override

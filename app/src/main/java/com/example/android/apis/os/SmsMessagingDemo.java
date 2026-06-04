@@ -52,6 +52,9 @@ public class SmsMessagingDemo extends Activity {
 
     public static final String ACTION_SMS_SENT = "com.example.android.apis.os.SMS_SENT_ACTION";
 
+    /** Registered BroadcastReceiver that must be unregistered in onDestroy */
+    private BroadcastReceiver mSmsSentReceiver;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -127,7 +130,7 @@ public class SmsMessagingDemo extends Activity {
         });
 
         // Register broadcast receivers for SMS sent and delivered intents
-        registerReceiver(new BroadcastReceiver() {
+        mSmsSentReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
                 String message = null;
@@ -158,6 +161,17 @@ public class SmsMessagingDemo extends Activity {
                 statusView.setText(message);
                 statusView.setTextColor(error ? Color.RED : Color.GREEN);
             }
-        }, new IntentFilter(ACTION_SMS_SENT));
+        };
+        registerReceiver(mSmsSentReceiver, new IntentFilter(ACTION_SMS_SENT));
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Unregister the BroadcastReceiver to prevent memory leak
+        if (mSmsSentReceiver != null) {
+            unregisterReceiver(mSmsSentReceiver);
+            mSmsSentReceiver = null;
+        }
     }
 }
