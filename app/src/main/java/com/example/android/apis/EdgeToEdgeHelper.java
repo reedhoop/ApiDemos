@@ -48,6 +48,9 @@ import androidx.core.view.WindowInsetsCompat;
  */
 public class EdgeToEdgeHelper {
 
+    // Tag key used to store original padding values on the view
+    private static final int TAG_ORIGINAL_PADDING = android.R.id.custom;
+
     private EdgeToEdgeHelper() {
         // Utility class, no instantiation
     }
@@ -77,7 +80,6 @@ public class EdgeToEdgeHelper {
 
     /**
      * Sets up edge-to-edge display by allowing content to draw behind system bars.
-     * Also configures the system bar appearance for proper contrast.
      *
      * @param activity the Activity to configure
      */
@@ -95,49 +97,59 @@ public class EdgeToEdgeHelper {
     }
 
     /**
-     * Applies system bar insets as padding to the content root view.
-     *
-     * @param activity the Activity containing the content view
+     * Applies system bar insets as padding to the content root view,
+     * preserving any existing layout padding.
      */
     private static void applyInsetsToContentRoot(Activity activity) {
         View contentRoot = activity.findViewById(android.R.id.content);
         if (contentRoot instanceof ViewGroup) {
-            applyInsetsToViewGroup(activity, (ViewGroup) contentRoot);
+            applyInsetsToViewGroup((ViewGroup) contentRoot);
         }
     }
 
     /**
-     * Applies system bar insets as padding to the specified root view.
-     * Uses {@link ViewCompat#setOnApplyWindowInsetsListener} to handle
-     * window insets changes at runtime (e.g., IME appearance, fold states).
-     *
-     * @param activity the Activity context
-     * @param rootView the view to apply insets to
+     * Applies system bar insets as padding to the specified root view,
+     * preserving any existing layout padding.
      */
     private static void applyInsets(Activity activity, View rootView) {
         if (rootView instanceof ViewGroup) {
-            applyInsetsToViewGroup(activity, (ViewGroup) rootView);
+            applyInsetsToViewGroup((ViewGroup) rootView);
         }
     }
 
     /**
      * Applies system bar insets to a ViewGroup using OnApplyWindowInsetsListener.
-     * This approach properly consumes insets to prevent child views from double-padding.
      *
-     * @param activity  the Activity context
-     * @param viewGroup the ViewGroup to apply insets to
+     * <p>Key design decisions:
+     * <ul>
+     *   <li>Preserves original layout padding by saving it before the first inset application
+     *       and adding system bar insets on top of it.</li>
+     *   <li>Disables {@code fitsSystemWindows} on child views to prevent double-padding
+     *       conflicts, since the root view now handles all inset management.</li>
+     *   <li>Consumes system bar insets so children don't receive them via dispatch.</li>
+     * </ul>
      */
-    private static void applyInsetsToViewGroup(Activity activity, ViewGroup viewGroup) {
+    private static void applyInsetsToViewGroup(ViewGroup viewGroup) {
+        // Save original padding so we can add insets on top without overwriting
+        final int origLeft = viewGroup.getPaddingLeft();
+        final int origTop = viewGroup.getPaddingTop();
+        final int origRight = viewGroup.getPaddingRight();
+        final int origBottom = viewGroup.getPaddingBottom();
+
+        // Store original padding as a tag so the listener can reference it consistently.
+        // Using a final array captured in the lambda closure is sufficient since
+        // the listener is set once.
         ViewCompat.setOnApplyWindowInsetsListener(viewGroup, (v, windowInsets) -> {
             Insets systemBars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars());
 
-            // Apply system bar insets as padding on the ViewGroup
+            // Add system bar insets ON TOP of the original layout padding.
+            // This preserves any padding defined in XML (e.g., android:paddingTop="16dp").
             v.setPadding(
-                    systemBars.left,
-                    systemBars.top,
-                    systemBars.right,
-                    systemBars.bottom
+                    origLeft + systemBars.left,
+                    origTop + systemBars.top,
+                    origRight + systemBars.right,
+                    origBottom + systemBars.bottom
             );
 
             // Consume the system bar insets so children don't double-pad
@@ -147,7 +159,28 @@ public class EdgeToEdgeHelper {
                     .build();
         });
 
+        // Disable fitsSystemWindows on child views that have it enabled in XML.
+        // Since the root is now handling insets, children with fitsSystemWindows=true
+        // would otherwise create conflicting padding.
+        disableChildFitsSystemWindows(viewGroup);
+
         // Request initial insets application
         ViewCompat.requestApplyInsets(viewGroup);
+    }
+
+    /**
+     * Disables {@code fitsSystemWindows} on child views that have it enabled.
+     * This prevents double-padding when the root view is already handling system bar insets.
+     */
+    private static void disableChildFitsSystemWindows(ViewGroup root) {
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View child = root.getChildAt(i);
+            if (child.getFitsSystemWindows()) {
+                child.setFitsSystemWindows(false);
+            }
+            if (child instanceof ViewGroup) {
+                disableChildFitsSystemWindows((ViewGroup) child);
+            }
+        }
     }
 }
