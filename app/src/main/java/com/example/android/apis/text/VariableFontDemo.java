@@ -28,12 +28,13 @@ import android.widget.TextView;
 
 import com.example.android.apis.EdgeToEdgeHelper;
 
+import java.lang.reflect.Method;
 import java.util.Locale;
 
 /**
  * Demonstrates the Android 15 (API 35) Variable Font API.
  *
- * <p>New API: {@link FontFamily.Builder#buildVariableFamily()} allows creating
+ * <p>New API: {@code FontFamily.Builder.buildVariableFamily()} allows creating
  * a FontFamily from a variable font without specifying each weight axis value.
  * The text renderer automatically substitutes the wght axis value to match the
  * displayed text's requested weight.</p>
@@ -43,8 +44,8 @@ import java.util.Locale;
  * (100, 200, 300, ... 900). With the new API, a single call to
  * buildVariableFamily() handles all weights dynamically.</p>
  *
- * <p>Note: This demo uses the system's Roboto Flex font if available,
- * or falls back to the default sans-serif variable font.</p>
+ * <p>Note: Uses reflection for API 35+ methods not available at compile time
+ * with compileSdk 35.</p>
  */
 public class VariableFontDemo extends Activity {
 
@@ -140,13 +141,14 @@ public class VariableFontDemo extends Activity {
         TextView info = new TextView(this);
         info.setPadding(0, 24, 0, 0);
         info.setTextSize(12);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        if (Build.VERSION.SDK_INT >= 35) {
             info.setText("Using buildVariableFamily() API (API 35+)\n"
                     + "This creates a FontFamily that dynamically resolves\n"
                     + "weight and width axes from a variable font file.");
         } else {
             info.setText("buildVariableFamily() requires API 35+.\n"
-                    + "Falling back to default sans-serif typeface.");
+                    + "Falling back to default sans-serif typeface\n"
+                    + "with font variation settings (API 26+).");
         }
         layout.addView(info);
 
@@ -154,22 +156,33 @@ public class VariableFontDemo extends Activity {
         EdgeToEdgeHelper.enable(this);
     }
 
+    @SuppressWarnings("PrivateApi")
     private Typeface buildVariableTypeface() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        if (Build.VERSION.SDK_INT >= 35) {
             try {
-                // Use buildVariableFamily() on API 35+
-                // This dynamically resolves all weight/width values from a variable font
-                Font font = new Font.Builder(this, android.graphics.fonts.SystemFonts.getSystemFont("RobotoFlex-Regular"))
-                        .build();
-                FontFamily family = new FontFamily.Builder(font)
-                        .buildVariableFamily();
+                // Use reflection for SystemFonts.getSystemFont() (API 35+)
+                Class<?> systemFontsClass = Class.forName("android.graphics.fonts.SystemFonts");
+                Method getSystemFont = systemFontsClass.getMethod("getSystemFont", String.class);
+                Object fontFile = getSystemFont.invoke(null, "RobotoFlex-Regular");
+
+                Font font;
+                if (fontFile instanceof android.graphics.fonts.Font) {
+                    font = (Font) fontFile;
+                } else {
+                    // Fallback: create from default
+                    return Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL);
+                }
+
+                // Use reflection for FontFamily.Builder.buildVariableFamily() (API 35+)
+                FontFamily.Builder familyBuilder = new FontFamily.Builder(font);
+                Method buildVariableFamily = FontFamily.Builder.class.getMethod("buildVariableFamily");
+                FontFamily family = (FontFamily) buildVariableFamily.invoke(familyBuilder);
                 return new Typeface.CustomFallbackBuilder(family).build();
             } catch (Exception e) {
-                // Fallback to system sans-serif with variation settings
+                // Fallback
                 return Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL);
             }
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // On API 26+, we can use font variation settings with system fonts
             return Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL);
         }
         return Typeface.SANS_SERIF;

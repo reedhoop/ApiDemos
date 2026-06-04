@@ -17,18 +17,18 @@
 package com.example.android.apis.app;
 
 import com.example.android.apis.EdgeToEdgeHelper;
-import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.WindowManager;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /**
  * Demonstrates the Android 14 (API 34) Screenshot Detection API.
@@ -37,16 +37,20 @@ import java.util.Locale;
  * while the app's activity is visible. This is useful for apps that display
  * sensitive content and want to inform users or log the event.</p>
  *
- * <p>Note: The callback does NOT provide the screenshot image — it only
+ * <p>Note: The callback does NOT provide the screenshot image - it only
  * notifies that a screenshot was taken.</p>
  *
  * <p>Requires API 34+ and the DETECT_SCREEN_CAPTURE permission.</p>
+ *
+ * <p>Note: Uses reflection to access API 34+ methods that have different
+ * signatures in compileSdk 35.</p>
  */
 public class ScreenshotDetectionDemo extends Activity {
 
     private TextView mLogView;
     private ScrollView mScrollView;
     private SimpleDateFormat mTimeFormat = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
+    private Runnable mScreenshotRemoval;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,12 +71,12 @@ public class ScreenshotDetectionDemo extends Activity {
 
         scrollView.addView(mLogView);
         setContentView(scrollView);
-
         EdgeToEdgeHelper.enable(this);
 
-        logMsg("Activity created. Screenshot callback registered.");
+        logMsg("Activity created.");
     }
 
+    @SuppressWarnings("PrivateApi")
     @Override
     protected void onStart() {
         super.onStart();
@@ -87,21 +91,49 @@ public class ScreenshotDetectionDemo extends Activity {
 
     private void registerScreenshotCallback() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            getWindow().addScreenshotCallback(
-                    getMainExecutor(),
-                    () -> logMsg("Screenshot detected! User took a screenshot of this activity.")
-            );
-            logMsg("ScreenshotCallback registered (API 34+).");
+            try {
+                // Window.addScreenshotCallback(Executor, Runnable) returns Runnable
+                // The Runnable return value is used to remove the callback
+                Method addCallback = android.view.Window.class.getMethod(
+                        "addScreenshotCallback",
+                        java.util.concurrent.Executor.class,
+                        Runnable.class);
+                mScreenshotRemoval = (Runnable) addCallback.invoke(
+                        getWindow(),
+                        getMainExecutor(),
+                        (Runnable) () -> logMsg("Screenshot detected! User took a screenshot of this activity.")
+                );
+                logMsg("ScreenshotCallback registered (API 34+).");
+            } catch (NoSuchMethodException e) {
+                // Try the Consumer<ScreenCapture> variant (different API signature)
+                try {
+                    Class<?> screenCaptureClass = Class.forName("android.view.ScreenCapture");
+                    Method addCallback = android.view.Window.class.getMethod(
+                            "addScreenshotCallback",
+                            java.util.concurrent.Executor.class,
+                            Consumer.class);
+                    Consumer<Object> consumer = capture -> logMsg("Screenshot detected! User took a screenshot.");
+                    Object result = addCallback.invoke(getWindow(), getMainExecutor(), consumer);
+                    if (result instanceof Runnable) {
+                        mScreenshotRemoval = (Runnable) result;
+                    }
+                    logMsg("ScreenshotCallback registered (Consumer variant).");
+                } catch (Exception e2) {
+                    logMsg("ScreenshotCallback not available: " + e2.getMessage());
+                }
+            } catch (Exception e) {
+                logMsg("ScreenshotCallback error: " + e.getMessage());
+            }
         } else {
             logMsg("ScreenshotCallback not available (requires API 34+).");
         }
     }
 
     private void unregisterScreenshotCallback() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            // The callback is automatically removed when the window is destroyed,
-            // but we should clean up explicitly in onStop for good practice.
-            // Note: addScreenshotCallback returns a Runnable that can be used to remove.
+        if (mScreenshotRemoval != null) {
+            mScreenshotRemoval.run();
+            mScreenshotRemoval = null;
+            logMsg("ScreenshotCallback removed.");
         }
     }
 

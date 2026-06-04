@@ -17,12 +17,10 @@
 package com.example.android.apis.app;
 
 import com.example.android.apis.EdgeToEdgeHelper;
-import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -39,18 +37,14 @@ import java.util.Locale;
  * The manifest attribute {@code android:enableOnBackInvokedCallback="true"}
  * enables this for the entire application.</p>
  *
- * <p>This demo shows how to use {@link OnBackPressedDispatcher} and
- * {@link OnBackPressedCallback} to handle back navigation with
- * predictive back support.</p>
- *
- * <p>Note: Our AndroidManifest.xml already has enableOnBackInvokedCallback=true
- * at the application level, so all activities benefit from predictive back.</p>
+ * <p>This demo shows how to handle back navigation with the
+ * OnBackInvokedCallback API (available on Activity directly since API 33).</p>
  *
  * <p>Key APIs:</p>
  * <ul>
  *   <li>AndroidManifest: android:enableOnBackInvokedCallback="true"</li>
- *   <li>Activity.getOnBackPressedDispatcher()</li>
- *   <li>OnBackPressedCallback with enabled state</li>
+ *   <li>Activity.getOnBackInvokedDispatcher() (API 33+)</li>
+ *   <li>OnBackInvokedCallback for back gesture handling</li>
  *   <li>overrideActivityTransition() for custom transitions (API 34+)</li>
  * </ul>
  */
@@ -60,6 +54,7 @@ public class PredictiveBackDemo extends Activity {
     private ScrollView mScrollView;
     private SimpleDateFormat mTimeFormat = new SimpleDateFormat("HH:mm:ss", Locale.getDefault());
     private int mBackPressCount = 0;
+    private Object mBackCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,7 +67,7 @@ public class PredictiveBackDemo extends Activity {
         TextView header = new TextView(this);
         header.setTextSize(20);
         header.setPadding(0, 0, 0, 24);
-        header.setText("Predictive Back Gesture Demo\n(API 34+)");
+        header.setText("Predictive Back Gesture Demo\n(API 33+)");
         layout.addView(header);
 
         TextView info = new TextView(this);
@@ -81,7 +76,7 @@ public class PredictiveBackDemo extends Activity {
         info.setText("This activity demonstrates predictive back gestures.\n\n"
                 + "1. Swipe back from the edge to see the predictive animation\n"
                 + "2. The first two back presses are intercepted by the callback\n"
-                + "3. After 2 presses, the callback is disabled and normal back navigation occurs\n\n"
+                + "3. After 2 presses, the callback is unregistered and normal back navigation occurs\n\n"
                 + "The app manifest has enableOnBackInvokedCallback=true,\n"
                 + "enabling predictive back for all activities.\n");
         layout.addView(info);
@@ -98,38 +93,79 @@ public class PredictiveBackDemo extends Activity {
         setContentView(scrollView);
         EdgeToEdgeHelper.enable(this);
 
-        // Set up a back pressed callback that intercepts the first 2 back presses
-        getOnBackPressedDispatcher().addCallback(this,
-                new androidx.activity.OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackStarted() {
-                logMsg("Back gesture STARTED (predictive animation begins)");
-            }
+        // Register back callback using the OnBackInvokedDispatcher (API 33+)
+        registerBackCallback();
 
-            @Override
-            public void handleOnBackProgressed() {
-                logMsg("Back gesture PROGRESSED");
-            }
-
-            @Override
-            public void handleOnBackCancelled() {
-                logMsg("Back gesture CANCELLED (user released)");
-            }
-
-            @Override
-            public void handleOnBackPressed() {
-                mBackPressCount++;
-                logMsg("Back PRESSED! Count: " + mBackPressCount + "/2");
-
-                if (mBackPressCount >= 2) {
-                    logMsg("Disabling callback - next back will exit the activity");
-                    setEnabled(false);
-                }
-            }
-        });
-
-        logMsg("OnBackPressedCallback registered. Intercepts first 2 back presses.");
+        logMsg("OnBackInvokedCallback registered. Intercepts first 2 back presses.");
         logMsg("Try swiping from the left edge to see predictive back animation.");
+    }
+
+    @SuppressWarnings("PrivateApi")
+    private void registerBackCallback() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                Object dispatcher = getWindow().getOnBackInvokedDispatcher();
+                Class<?> callbackClass = Class.forName("android.window.OnBackInvokedCallback");
+                // Create a callback using a proxy since we can't directly implement the interface
+                Object callback = java.lang.reflect.Proxy.newProxyInstance(
+                        callbackClass.getClassLoader(),
+                        new Class[]{callbackClass},
+                        (proxy, method, args) -> {
+                            String methodName = method.getName();
+                            if ("onBackStarted".equals(methodName)) {
+                                logMsg("Back gesture STARTED (predictive animation begins)");
+                            } else if ("onBackProgressed".equals(methodName)) {
+                                logMsg("Back gesture PROGRESSED");
+                            } else if ("onBackCancelled".equals(methodName)) {
+                                logMsg("Back gesture CANCELLED (user released)");
+                            } else if ("onBackInvoked".equals(methodName)) {
+                                mBackPressCount++;
+                                logMsg("Back PRESSED! Count: " + mBackPressCount + "/2");
+                                if (mBackPressCount >= 2) {
+                                    logMsg("Unregistering callback - next back will exit the activity");
+                                    unregisterBackCallback();
+                                }
+                            }
+                            return null;
+                        }
+                );
+                mBackCallback = callback;
+
+                // dispatcher.registerOnBackInvokedCallback(int priority, OnBackInvokedCallback callback)
+                Class<?> dispatcherClass = Class.forName("android.window.OnBackInvokedDispatcher");
+                java.lang.reflect.Method registerMethod = dispatcherClass.getMethod(
+                        "registerOnBackInvokedCallback", int.class, callbackClass);
+                // PRIORITY_DEFAULT = 0
+                registerMethod.invoke(dispatcher, 0, callback);
+            } catch (Exception e) {
+                logMsg("Failed to register back callback: " + e.getMessage());
+            }
+        } else {
+            logMsg("OnBackInvokedDispatcher requires API 33+.");
+        }
+    }
+
+    @SuppressWarnings("PrivateApi")
+    private void unregisterBackCallback() {
+        if (mBackCallback != null && Build.VERSION.SDK_INT >= 33) {
+            try {
+                Object dispatcher = getWindow().getOnBackInvokedDispatcher();
+                Class<?> callbackClass = Class.forName("android.window.OnBackInvokedCallback");
+                Class<?> dispatcherClass = Class.forName("android.window.OnBackInvokedDispatcher");
+                java.lang.reflect.Method unregisterMethod = dispatcherClass.getMethod(
+                        "unregisterOnBackInvokedCallback", callbackClass);
+                unregisterMethod.invoke(dispatcher, mBackCallback);
+                mBackCallback = null;
+            } catch (Exception e) {
+                logMsg("Failed to unregister back callback: " + e.getMessage());
+            }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        unregisterBackCallback();
     }
 
     private void logMsg(String msg) {

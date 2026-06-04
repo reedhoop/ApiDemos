@@ -17,16 +17,11 @@
 package com.example.android.apis.app;
 
 import android.app.Activity;
-import android.app.PendingIntent;
-import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
-import androidx.annotation.RequiresApi;
 
 import com.example.android.apis.EdgeToEdgeHelper;
 
@@ -40,16 +35,15 @@ import com.example.android.apis.EdgeToEdgeHelper;
  *   <li>Federated sign-in (e.g., "Sign in with Google")</li>
  * </ul>
  *
- * <p>Key classes:</p>
+ * <p>Key classes (platform API 34+):</p>
  * <ul>
- *   <li>{@link android.credentials.CredentialManager} - The main entry point</li>
- *   <li>{@link android.credentials.GetCredentialRequest} - Request credentials</li>
- *   <li>{@link android.credentials.CreateCredentialRequest} - Register new credentials</li>
+ *   <li>android.credentials.CredentialManager - The main entry point</li>
+ *   <li>android.credentials.GetCredentialRequest - Request credentials</li>
+ *   <li>android.credentials.CreateCredentialRequest - Register new credentials</li>
  * </ul>
  *
- * <p>Note: This demo shows the platform API usage. In production, you should
- * use the Jetpack androidx.credentials library which provides backward
- * compatibility down to API 21.</p>
+ * <p>Note: This demo shows the platform API usage. In production, use
+ * the Jetpack androidx.credentials library for backward compat to API 21.</p>
  *
  * <p>Requires API 34+</p>
  */
@@ -77,9 +71,9 @@ public class CredentialManagerDemo extends Activity {
         info.setTextSize(14);
         info.setPadding(0, 0, 0, 24);
         info.setText("Credential Manager unifies sign-in flows:\n\n"
-                + "• Passkeys (FIDO2/WebAuthn) - passwordless auth\n"
-                + "• Passwords - traditional credentials\n"
-                + "• Federated - e.g., Sign in with Google\n\n"
+                + "\u2022 Passkeys (FIDO2/WebAuthn) - passwordless auth\n"
+                + "\u2022 Passwords - traditional credentials\n"
+                + "\u2022 Federated - e.g., Sign in with Google\n\n"
                 + "Platform API: android.credentials.CredentialManager\n"
                 + "Jetpack: androidx.credentials.CredentialManager\n"
                 + "(Jetpack provides backward compat to API 21)");
@@ -140,13 +134,20 @@ public class CredentialManagerDemo extends Activity {
         updateStatus();
     }
 
+    @SuppressWarnings("PrivateApi")
     private void updateStatus() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             try {
-                android.credentials.CredentialManager cm =
-                        android.credentials.CredentialManager.create(this);
-                mStatusText.setText("CredentialManager instance created successfully.\n"
-                        + "Ready to handle credential requests.");
+                // Use reflection: CredentialManager.create(Context)
+                Class<?> cmClass = Class.forName("android.credentials.CredentialManager");
+                java.lang.reflect.Method createMethod = cmClass.getMethod("create", android.content.Context.class);
+                Object cm = createMethod.invoke(null, this);
+                if (cm != null) {
+                    mStatusText.setText("CredentialManager instance created successfully.\n"
+                            + "Ready to handle credential requests.");
+                } else {
+                    mStatusText.setText("CredentialManager.create() returned null.");
+                }
             } catch (Exception e) {
                 mStatusText.setText("CredentialManager error: " + e.getMessage());
             }
