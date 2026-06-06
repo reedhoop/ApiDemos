@@ -539,6 +539,27 @@
                 android:label="App/Per-App Locale Advanced" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
+        <activity android:name=".app.LiveUpdatesDemo" android:label="App/Live Updates" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.EmbeddedPhotoPickerDemo" android:label="App/Embedded Photo Picker" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.SdkMinorVersionDemo" android:label="App/SDK Minor Version" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.PrivacySandboxDemo" android:label="App/Privacy Sandbox" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.HealthConnectFhirDemo" android:label="App/Health Connect FHIR" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.MediaProcessingFgsDemo" android:label="App/Media Processing FGS" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.AppArchivingDemo" android:label="App/App Archiving" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
 
         <activity android:name=".app.PictureInPicture"
                   android:label="@string/activity_picture_in_picture"
@@ -3551,6 +3572,37 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
+        </activity>
+
+        <activity android:name=".app.WorkManagerDemo" android:label="App/WorkManager" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.DataStoreDemo" android:label="App/DataStore" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.CameraXDemo" android:label="App/CameraX" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.BiometricDemo" android:label="App/Biometric" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.WindowManagerFoldableDemo" android:label="App/Window Manager Foldable" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.DynamicShortcutsDemo" android:label="App/Dynamic Shortcuts" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.NotificationChannelsDemo" android:label="App/Notification Channels" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.BubbleNotificationDemo" android:label="App/Bubble Notification" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.PlayIntegrityDemo" android:label="App/Play Integrity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.BaselineProfilesDemo" android:label="App/Baseline Profiles" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
     </application>
 
