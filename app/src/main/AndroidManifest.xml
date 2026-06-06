@@ -77,6 +77,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Navigation 3 Compose-based demo browser -->
+        <activity android:name=".nav3.Nav3DemoActivity"
+                android:label="API Demos (Nav3)"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- ************************************* -->
         <!--      APPLICATION PACKAGE SAMPLES      -->
         <!-- ************************************* -->
