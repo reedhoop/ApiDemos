@@ -246,6 +246,9 @@ fun remapLabel(label: String): String {
     // --- App/Per-App Locale -> System/Modern APIs/Per-App Locale ---
     if (clean == "App/Per-App Locale") return "System/Modern APIs/Per-App Locale"
 
+    // --- App/Per-App Locale Advanced -> System/Modern APIs/Per-App Locale Advanced ---
+    if (clean == "App/Per-App Locale Advanced") return "System/Modern APIs/Per-App Locale Advanced"
+
     // --- App/Credential Manager -> System/Modern APIs/Credential Manager ---
     if (clean == "App/Credential Manager") return "System/Modern APIs/Credential Manager"
 
@@ -260,6 +263,99 @@ fun remapLabel(label: String): String {
 
     // --- App/Progress Notification -> Notification/Progress ---
     if (clean == "App/Progress Notification") return "Notification/Progress"
+
+    // --- App/Splash Screen -> Modern APIs/Splash Screen ---
+    if (clean.startsWith("App/Splash Screen")) return "Modern APIs/" + clean.removePrefix("App/")
+
+    // --- App/Notification Permission -> Permission/Notification ---
+    if (clean == "App/Notification Permission") return "Permission/Notification"
+
+    // --- App/Media Permission -> Permission/Media ---
+    if (clean == "App/Media Permission") return "Permission/Media"
+
+    // --- App/Partial Photo Access -> Permission/Partial Photo Access ---
+    if (clean == "App/Partial Photo Access") return "Permission/Partial Photo Access"
+
+    // --- App/Bluetooth Permission -> Permission/Bluetooth ---
+    if (clean == "App/Bluetooth Permission") return "Permission/Bluetooth"
+
+    // --- App/Nearby Wi-Fi Devices -> Permission/Nearby Wi-Fi Devices ---
+    if (clean == "App/Nearby Wi-Fi Devices") return "Permission/Nearby Wi-Fi Devices"
+
+    // --- App/Approximate Location -> Permission/Location ---
+    if (clean == "App/Approximate Location") return "Permission/Location"
+
+    // --- App/Exact Alarm Permission -> Permission/Exact Alarm ---
+    if (clean == "App/Exact Alarm Permission") return "Permission/Exact Alarm"
+
+    // --- App/Photo Picker -> Media/Photo Picker ---
+    if (clean == "App/Photo Picker") return "Media/Photo Picker"
+
+    // --- App/Embedded Photo Picker -> Media/Embedded Photo Picker ---
+    if (clean == "App/Embedded Photo Picker") return "Media/Embedded Photo Picker"
+
+    // --- App/Edge-to-Edge -> Modern APIs/Edge-to-Edge ---
+    if (clean == "App/Edge-to-Edge") return "Modern APIs/Edge-to-Edge"
+
+    // --- App/Foreground Service Types -> Service/Foreground Service Types ---
+    if (clean == "App/Foreground Service Types") return "Service/Foreground Service Types"
+
+    // --- App/Media Processing FGS -> Service/Media Processing FGS ---
+    if (clean == "App/Media Processing FGS") return "Service/Media Processing FGS"
+
+    // --- App/Predictive Back Advanced -> Modern APIs/Predictive Back Advanced ---
+    if (clean == "App/Predictive Back Advanced") return "Modern APIs/Predictive Back Advanced"
+
+    // --- App/Full Screen Intent -> Notification/Full Screen Intent ---
+    if (clean == "App/Full Screen Intent") return "Notification/Full Screen Intent"
+
+    // --- App/Health Connect -> Health/Health Connect ---
+    if (clean == "App/Health Connect") return "Health/Health Connect"
+
+    // --- App/Health Connect FHIR -> Health/Health Connect FHIR ---
+    if (clean == "App/Health Connect FHIR") return "Health/Health Connect FHIR"
+
+    // --- App/Live Updates -> Notification/Live Updates ---
+    if (clean == "App/Live Updates") return "Notification/Live Updates"
+
+    // --- App/SDK Minor Version -> Modern APIs/SDK Minor Version ---
+    if (clean == "App/SDK Minor Version") return "Modern APIs/SDK Minor Version"
+
+    // --- App/Privacy Sandbox -> Modern APIs/Privacy Sandbox ---
+    if (clean == "App/Privacy Sandbox") return "Modern APIs/Privacy Sandbox"
+
+    // --- App/App Archiving -> Modern APIs/App Archiving ---
+    if (clean == "App/App Archiving") return "Modern APIs/App Archiving"
+
+    // --- App/WorkManager -> Background/WorkManager ---
+    if (clean == "App/WorkManager") return "Background/WorkManager"
+
+    // --- App/DataStore -> Storage/DataStore ---
+    if (clean == "App/DataStore") return "Storage/DataStore"
+
+    // --- App/CameraX -> Media/CameraX ---
+    if (clean == "App/CameraX") return "Media/CameraX"
+
+    // --- App/Biometric -> Security/Biometric ---
+    if (clean == "App/Biometric") return "Security/Biometric"
+
+    // --- App/Window Manager Foldable -> Modern APIs/Window Manager Foldable ---
+    if (clean == "App/Window Manager Foldable") return "Modern APIs/Window Manager Foldable"
+
+    // --- App/Dynamic Shortcuts -> Modern APIs/Dynamic Shortcuts ---
+    if (clean == "App/Dynamic Shortcuts") return "Modern APIs/Dynamic Shortcuts"
+
+    // --- App/Notification Channels -> Notification/Channels ---
+    if (clean == "App/Notification Channels") return "Notification/Channels"
+
+    // --- App/Bubble Notification -> Notification/Bubble ---
+    if (clean == "App/Bubble Notification") return "Notification/Bubble"
+
+    // --- App/Play Integrity -> Security/Play Integrity ---
+    if (clean == "App/Play Integrity") return "Security/Play Integrity"
+
+    // --- App/Baseline Profiles -> Modern APIs/Baseline Profiles ---
+    if (clean == "App/Baseline Profiles") return "Modern APIs/Baseline Profiles"
 
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
