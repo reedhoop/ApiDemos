@@ -390,6 +390,15 @@ fun remapLabel(label: String): String {
     // --- App/Dynamic Color -> Modern APIs/Dynamic Color ---
     if (clean == "App/Dynamic Color") return "Modern APIs/Dynamic Color"
 
+    // --- App/Compose Animation -> Modern APIs/Compose Animation ---
+    if (clean == "App/Compose Animation") return "Modern APIs/Compose Animation"
+
+    // --- App/Glance Widget -> Modern APIs/Glance Widget ---
+    if (clean == "App/Glance Widget") return "Modern APIs/Glance Widget"
+
+    // --- App/Kotlin Flow -> Modern APIs/Kotlin Flow ---
+    if (clean == "App/Kotlin Flow") return "Modern APIs/Kotlin Flow"
+
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
 

@@ -3647,6 +3647,15 @@
         <activity android:name=".app.AgslShaderDemo" android:label="App/AGSL Shader" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
+        <activity android:name=".app.ComposeAnimationDemo" android:label="App/Compose Animation" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.GlanceWidgetDemo" android:label="App/Glance Widget" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.KotlinFlowDemo" android:label="App/Kotlin Flow" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
     </application>
 
     <instrumentation android:name=".app.LocalSampleInstrumentation"
