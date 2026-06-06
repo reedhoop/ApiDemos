@@ -375,6 +375,21 @@ fun remapLabel(label: String): String {
     // --- App/AGSL Shader -> Graphics/AGSL Shader ---
     if (clean == "App/AGSL Shader") return "Graphics/AGSL Shader"
 
+    // --- App/Room Database -> Storage/Room Database ---
+    if (clean == "App/Room Database") return "Storage/Room Database"
+
+    // --- App/Paging 3 -> Modern APIs/Paging 3 ---
+    if (clean == "App/Paging 3") return "Modern APIs/Paging 3"
+
+    // --- App/Hilt DI -> Modern APIs/Hilt DI ---
+    if (clean == "App/Hilt DI") return "Modern APIs/Hilt DI"
+
+    // --- App/Media3 -> Media/Media3 ---
+    if (clean == "App/Media3") return "Media/Media3"
+
+    // --- App/Dynamic Color -> Modern APIs/Dynamic Color ---
+    if (clean == "App/Dynamic Color") return "Modern APIs/Dynamic Color"
+
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
 

@@ -3586,6 +3586,21 @@
         <activity android:name=".app.BiometricDemo" android:label="App/Biometric" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
+        <activity android:name=".app.RoomDatabaseDemo" android:label="App/Room Database" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.PagingDemo" android:label="App/Paging 3" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.HiltDemo" android:label="App/Hilt DI" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.Media3Demo" android:label="App/Media3" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.DynamicColorDemo" android:label="App/Dynamic Color" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
         <activity android:name=".app.WindowManagerFoldableDemo" android:label="App/Window Manager Foldable" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
