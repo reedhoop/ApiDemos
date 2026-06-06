@@ -399,6 +399,24 @@ fun remapLabel(label: String): String {
     // --- App/Kotlin Flow -> Modern APIs/Kotlin Flow ---
     if (clean == "App/Kotlin Flow") return "Modern APIs/Kotlin Flow"
 
+    // --- App/Compose Navigation -> Modern APIs/Compose Navigation ---
+    if (clean == "App/Compose Navigation") return "Modern APIs/Compose Navigation"
+
+    // --- App/MVVM StateFlow -> Modern APIs/MVVM StateFlow ---
+    if (clean == "App/MVVM StateFlow") return "Modern APIs/MVVM StateFlow"
+
+    // --- App/KMP -> Modern APIs/KMP ---
+    if (clean == "App/KMP") return "Modern APIs/KMP"
+
+    // --- App/Vulkan -> Graphics/Vulkan ---
+    if (clean == "App/Vulkan") return "Graphics/Vulkan"
+
+    // --- App/Sensor Discovery -> Hardware/Sensor Discovery ---
+    if (clean == "App/Sensor Discovery") return "Hardware/Sensor Discovery"
+
+    // --- App/USB Host -> Hardware/USB Host ---
+    if (clean == "App/USB Host") return "Hardware/USB Host"
+
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
 

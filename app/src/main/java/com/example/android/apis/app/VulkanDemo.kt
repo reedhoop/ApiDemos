@@ -1,0 +1,662 @@
+/*
+ * Copyright 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.example.android.apis.app
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Demonstrates Vulkan Graphics API concepts.
+ *
+ * This is an INFORMATIONAL demo since actual Vulkan rendering requires native C/C++ code with JNI.
+ *
+ * Key concepts explained:
+ * - Vulkan API overview and comparison with OpenGL ES
+ * - Vulkan rendering pipeline stages
+ * - Code complexity comparison (triangle example)
+ * - Best practices for choosing between Vulkan and OpenGL ES
+ */
+class VulkanDemo : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+
+        setContent {
+            VulkanDemoScreen(onBack = { finish() })
+        }
+    }
+}
+
+// ── Pipeline Stages ────────────────────────────────────────────────────
+
+data class PipelineStage(
+    val name: String,
+    val description: String,
+    val color: Color,
+)
+
+val vulkanPipelineStages = listOf(
+    PipelineStage("1. VkInstance", "Create Vulkan instance (connection to Vulkan library)", Color(0xFF6750A4)),
+    PipelineStage("2. Physical Device", "Select GPU with required capabilities", Color(0xFF7E57C2)),
+    PipelineStage("3. Logical Device", "Create device + queues for command submission", Color(0xFF5C6BC0)),
+    PipelineStage("4. Swapchain", "Configure image buffers for presentation", Color(0xFF42A5F5)),
+    PipelineStage("5. Render Pass", "Define attachments, subpasses, dependencies", Color(0xFF26A69A)),
+    PipelineStage("6. Pipeline", "Configure shaders, vertex input, rasterization, blending", Color(0xFF66BB6A)),
+    PipelineStage("7. Command Buffer", "Record drawing commands", Color(0xFFFFCA28)),
+    PipelineStage("8. Sync & Present", "Fences, semaphores, submit & present", Color(0xFFFF7043)),
+)
+
+// ── Main Screen ────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun VulkanDemoScreen(onBack: () -> Unit) {
+    var selectedTab by remember { mutableIntStateOf(0) }
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            TopAppBar(
+                title = { Text("Vulkan") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+        ) {
+            TabRow(selectedTabIndex = selectedTab) {
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Overview") })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Pipeline") })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Comparison") })
+            }
+
+            when (selectedTab) {
+                0 -> VulkanOverviewTab()
+                1 -> VulkanPipelineTab()
+                2 -> VulkanComparisonTab()
+            }
+        }
+    }
+}
+
+// ── Overview Tab ───────────────────────────────────────────────────────
+
+@Composable
+fun VulkanOverviewTab() {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text("What is Vulkan?", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                "Vulkan is a low-level graphics and compute API that provides\n" +
+                "explicit control over GPU operations. It is the successor to\n" +
+                "OpenGL ES, designed for high-performance applications.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Key Characteristics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    CharacteristicRow("Low-level", "Explicit control over GPU — no hidden driver work")
+                    CharacteristicRow("Multi-threaded", "Record commands from multiple threads simultaneously")
+                    CharacteristicRow("Predictable", "No driver surprises — you control everything")
+                    CharacteristicRow("Cross-platform", "Windows, Linux, Android, Nintendo Switch")
+                    CharacteristicRow("Available", "Since Android 7.0 (API 24)")
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Vulkan vs OpenGL ES at a Glance", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    GlanceComparisonRow("Control", "Implicit (driver manages)", "Explicit (you manage)")
+                    GlanceComparisonRow("State", "Global state machine", "Stateless — pipeline objects")
+                    GlanceComparisonRow("Threading", "Single-threaded", "Multi-threaded command recording")
+                    GlanceComparisonRow("Error Checking", "Always on (runtime)", "Validation layers (debug only)")
+                    GlanceComparisonRow("Code for Triangle", "~50 lines", "~700 lines")
+                    GlanceComparisonRow("Driver Overhead", "Higher (hidden work)", "Lower (explicit control)")
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("When to Use Vulkan?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    UseCaseRow("Complex 3D games with many draw calls", true)
+                    UseCaseRow("Applications needing multi-threaded rendering", true)
+                    UseCaseRow("Scenarios requiring predictable performance", true)
+                    UseCaseRow("Simple 2D games or UI rendering", false)
+                    UseCaseRow("Quick prototypes or demos", false)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        "Consider using game engines (Unity, Unreal, Godot) instead\n" +
+                        "of raw Vulkan — they handle the complexity for you.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CharacteristicRow(label: String, description: String) {
+    Row(modifier = Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.Top) {
+        Card(
+            shape = RoundedCornerShape(4.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        ) {
+            Text(
+                label,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(description, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+fun GlanceComparisonRow(aspect: String, opengl: String, vulkan: String) {
+    Row(modifier = Modifier.padding(vertical = 3.dp).fillMaxWidth()) {
+        Text(aspect, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+        Text(opengl, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(vulkan, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable
+fun UseCaseRow(description: String, recommended: Boolean) {
+    Row(modifier = Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            if (recommended) Icons.Filled.CheckCircle else Icons.Filled.Close,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = if (recommended) Color(0xFF4CAF50) else Color(0xFF9E9E9E),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(description, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+// ── Pipeline Tab ───────────────────────────────────────────────────────
+
+@Composable
+fun VulkanPipelineTab() {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text("Vulkan Rendering Pipeline", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                "The Vulkan pipeline requires explicit setup of each stage.\n" +
+                "This is the initialization sequence for a typical Vulkan app.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        items(vulkanPipelineStages.size) { index ->
+            val stage = vulkanPipelineStages[index]
+            PipelineStageCard(stage, isLast = index == vulkanPipelineStages.lastIndex)
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Frame Rendering Loop", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Card(
+                        shape = RoundedCornerShape(8.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
+                    ) {
+                        Text(
+                            """// Every frame:
+1. Acquire next swapchain image
+2. Reset & record command buffer
+3. Begin render pass
+4. Bind pipeline & descriptors
+5. Draw calls (vkCmdDraw)
+6. End render pass
+7. Submit queue (with sync)
+8. Present swapchain image""",
+                            modifier = Modifier.padding(12.dp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                            color = Color(0xFFD4D4D4),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun PipelineStageCard(stage: PipelineStage, isLast: Boolean) {
+    Column {
+        Card(
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = stage.color.copy(alpha = 0.1f)),
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(stage.color),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        stage.name.substringBefore(".").trim(),
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stage.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(stage.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        if (!isLast) {
+            Box(
+                modifier = Modifier.fillMaxWidth().padding(start = 36.dp),
+                contentAlignment = Alignment.TopStart,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .height(16.dp)
+                        .background(stage.color.copy(alpha = 0.5f)),
+                )
+            }
+        }
+    }
+}
+
+// ── Comparison Tab ─────────────────────────────────────────────────────
+
+@Composable
+fun VulkanComparisonTab() {
+    var selectedApi by remember { mutableIntStateOf(0) } // 0 = OpenGL ES, 1 = Vulkan
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text("API Complexity Comparison", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                "Toggle between APIs to see the difference in code complexity\n" +
+                "for rendering a simple triangle.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        item {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = selectedApi == 0,
+                    onClick = { selectedApi = 0 },
+                    shape = SegmentedButtonDefaults.itemShape(0, 2),
+                ) {
+                    Text("OpenGL ES")
+                }
+                SegmentedButton(
+                    selected = selectedApi == 1,
+                    onClick = { selectedApi = 1 },
+                    shape = SegmentedButtonDefaults.itemShape(1, 2),
+                ) {
+                    Text("Vulkan")
+                }
+            }
+        }
+
+        item {
+            AnimatedContent(targetState = selectedApi, label = "api_comparison") { api ->
+                when (api) {
+                    0 -> OpenGLESCodeCard()
+                    1 -> VulkanCodeCard()
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Lines of Code for a Triangle", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Visual bar comparison
+                    CodeBarRow("OpenGL ES", 50, 700, Color(0xFF4CAF50))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    CodeBarRow("Vulkan", 700, 700, Color(0xFFF44336))
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        "Vulkan requires ~14× more code for the simplest example.\n" +
+                        "However, this overhead is amortized in complex applications\n" +
+                        "where Vulkan's explicit control provides significant performance gains.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Detailed Feature Comparison", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    DetailComparisonRow("Shader Compilation", "Runtime compile", "Pre-compiled SPIR-V")
+                    DetailComparisonRow("Memory Management", "Driver-managed", "Explicit allocation")
+                    DetailComparisonRow("Synchronization", "Implicit (driver)", "Explicit (fences, semaphores)")
+                    DetailComparisonRow("Command Recording", "Immediate mode", "Deferred (command buffers)")
+                    DetailComparisonRow("Error Detection", "Always active", "Validation layers (opt-in)")
+                    DetailComparisonRow("Debugging", "glGetError()", "Debug utils + validation layers")
+                    DetailComparisonRow("Compute Shaders", "Separate API", "Integrated in Vulkan")
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Best Practices", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("• Use Vulkan for complex 3D applications with many draw calls")
+                    Text("• Use OpenGL ES for simpler graphics and rapid prototyping")
+                    Text("• Consider game engines (Unity, Unreal, Godot) for production games")
+                    Text("• Use Vulkan validation layers during development")
+                    Text("• Profile before optimizing — driver overhead varies by device")
+                    Text("• On Android, check vkEnumeratePhysicalDevices() availability")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun OpenGLESCodeCard() {
+    Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Card(
+                    shape = RoundedCornerShape(4.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF4CAF50).copy(alpha = 0.2f)),
+                ) {
+                    Text(
+                        "OpenGL ES — ~50 lines for a triangle",
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFF4CAF50),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Card(
+                shape = RoundedCornerShape(8.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
+            ) {
+                Text(
+                    """// Setup (simplified)
+val vertexShader = glCreateShader(GL_VERTEX_SHADER)
+glShaderSource(vertexShader, vertexCode)
+glCompileShader(vertexShader)
+
+val program = glCreateProgram()
+glAttachShader(program, vertexShader)
+glAttachShader(program, fragmentShader)
+glLinkProgram(program)
+
+// Draw
+glUseProgram(program)
+glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, vertexBuffer)
+glEnableVertexAttribArray(0)
+glDrawArrays(GL_TRIANGLES, 0, 3)""",
+                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                    color = Color(0xFFD4D4D4),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun VulkanCodeCard() {
+    Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Card(
+                    shape = RoundedCornerShape(4.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF44336).copy(alpha = 0.2f)),
+                ) {
+                    Text(
+                        "Vulkan — ~700 lines for a triangle",
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFFF44336),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Card(
+                shape = RoundedCornerShape(8.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
+            ) {
+                Text(
+                    """// 1. Create Instance
+val createInfo = VkInstanceCreateInfo(...)
+vkCreateInstance(createInfo, null, &instance)
+
+// 2. Select Physical Device
+vkEnumeratePhysicalDevices(instance, &count, devices)
+
+// 3. Create Logical Device + Queues
+val queueCreateInfo = VkDeviceQueueCreateInfo(...)
+val deviceCreateInfo = VkDeviceCreateInfo(...)
+vkCreateDevice(physicalDevice, deviceCreateInfo, null, &device)
+
+// 4. Create Swapchain
+val swapchainCreateInfo = VkSwapchainCreateInfoKHR(
+    surface = surface,
+    minImageCount = 2,
+    imageFormat = format,
+    imageExtent = extent,
+    ...
+)
+vkCreateSwapchainKHR(device, swapchainCreateInfo, null, &swapchain)
+
+// 5. Create Render Pass
+val attachmentDesc = VkAttachmentDescription(...)
+val subpassDesc = VkSubpassDescription(...)
+val renderPassCreateInfo = VkRenderPassCreateInfo(...)
+vkCreateRenderPass(device, renderPassCreateInfo, null, &renderPass)
+
+// 6. Create Pipeline (shaders, vertex input,
+//    input assembly, rasterizer, multisampling,
+//    color blend, pipeline layout...)
+val pipelineCreateInfo = VkGraphicsPipelineCreateInfo(
+    stageCount = 2,
+    pStages = shaderStages,  // vertex + fragment
+    pVertexInputState = &vertexInput,
+    pInputAssemblyState = &inputAssembly,
+    pViewportState = &viewportState,
+    pRasterizationState = &rasterizer,
+    pMultisampleState = &multisampling,
+    pColorBlendState = &colorBlending,
+    layout = pipelineLayout,
+    renderPass = renderPass,
+    ...
+)
+vkCreateGraphicsPipelines(device, VK_NULL_HANDLE,
+    1, &pipelineCreateInfo, null, &pipeline)
+
+// 7. Record Command Buffer
+vkBeginCommandBuffer(cmdBuffer, &beginInfo)
+vkCmdBeginRenderPass(cmdBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE)
+vkCmdBindPipeline(cmdBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+vkCmdDraw(cmdBuffer, 3, 1, 0, 0)
+vkCmdEndRenderPass(cmdBuffer)
+vkEndCommandBuffer(cmdBuffer)
+
+// 8. Submit & Present (with synchronization)
+vkQueueSubmit(graphicsQueue, 1, &submitInfo, fence)
+vkQueuePresentKHR(presentQueue, &presentInfo)""",
+                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                    color = Color(0xFFD4D4D4),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun CodeBarRow(label: String, lines: Int, maxLines: Int, color: Color) {
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+            Text("$lines lines", style = MaterialTheme.typography.bodySmall, color = color, fontWeight = FontWeight.SemiBold)
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(24.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(Color(0xFFE0E0E0)),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(lines.toFloat() / maxLines)
+                    .height(24.dp)
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(color, color.copy(alpha = 0.7f))
+                        )
+                    ),
+            )
+        }
+    }
+}
+
+@Composable
+fun DetailComparisonRow(aspect: String, opengl: String, vulkan: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(aspect, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+        Text(opengl, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(vulkan, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+    }
+}

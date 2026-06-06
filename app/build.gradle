@@ -67,6 +67,9 @@ dependencies {
     // Kotlin Serialization
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1"
 
+    // Navigation 2 (Compose Navigation)
+    implementation "androidx.navigation:navigation-compose:2.9.0"
+
     // Navigation 3
     implementation "androidx.navigation3:navigation3-runtime:$nav3_version"
     implementation "androidx.navigation3:navigation3-ui:$nav3_version"
