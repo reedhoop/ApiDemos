@@ -417,6 +417,9 @@ fun remapLabel(label: String): String {
     // --- App/USB Host -> Hardware/USB Host ---
     if (clean == "App/USB Host") return "Hardware/USB Host"
 
+    // --- App/Quick Settings Tile -> System/Quick Settings Tile ---
+    if (clean == "App/Quick Settings Tile") return "System/Quick Settings Tile"
+
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
 

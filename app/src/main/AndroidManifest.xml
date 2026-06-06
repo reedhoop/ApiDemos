@@ -560,6 +560,24 @@
         <activity android:name=".app.AppArchivingDemo" android:label="App/App Archiving" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
+        <activity android:name=".app.QuickSettingsTileDemo"
+                android:label="App/Quick Settings Tile"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".app.DemoTileService"
+            android:label="Smart Light"
+            android:icon="@drawable/ic_qs_demo_tile"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <activity android:name=".app.PictureInPicture"
                   android:label="@string/activity_picture_in_picture"
