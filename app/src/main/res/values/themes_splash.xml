@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<!-- Base splash screen themes for all API levels.
+     The branding image attribute (windowSplashScreenBrandingImage) is only
+     available on Android 12+ (API 31), so it is defined in values-v31/themes_splash.xml. -->
+<resources>
+    <!-- Default splash screen theme - shows the app icon on a colored background -->
+    <style name="Theme.SplashScreenDemo.Default" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_bg_default</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.SplashScreenDemo.PostSplash</item>
+    </style>
+
+    <!-- Animated splash screen theme - with animated icon and keep-on condition -->
+    <style name="Theme.SplashScreenDemo.Animated" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_bg_animated</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_icon</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <item name="postSplashScreenTheme">@style/Theme.SplashScreenDemo.PostSplash</item>
+    </style>
+
+    <!-- Branding splash screen theme (base) - without branding image for pre-31.
+         On API 31+, values-v31/themes_splash.xml adds the branding image. -->
+    <style name="Theme.SplashScreenDemo.Branding" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_bg_branding</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Theme.SplashScreenDemo.PostSplash</item>
+    </style>
+
+    <!-- Post-splash theme for all splash demo activities -->
+    <style name="Theme.SplashScreenDemo.PostSplash" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+    </style>
+
+    <!-- Colors for splash screen backgrounds -->
+    <color name="splash_bg_default">#1B1B1F</color>
+    <color name="splash_bg_animated">#1A237E</color>
+    <color name="splash_bg_branding">#004D40</color>
+</resources>

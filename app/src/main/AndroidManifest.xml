@@ -45,6 +45,35 @@
     <!-- Required for drawing overlay windows (TYPE_SYSTEM_ALERT, TYPE_APPLICATION_OVERLAY) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 
+    <!-- Android 13+ notification permission -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- Android 13+ granular media permissions -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <!-- Android 14+ partial photo access -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+
+    <!-- Android 12+ exact alarm permissions -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+
+    <!-- Android 12+ Bluetooth permissions -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+
+    <!-- Android 13+ Nearby Wi-Fi Devices permission -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation"/>
+
+    <!-- Android 14+ Full Screen Intent permission -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+
+    <!-- Android 12+ approximate location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+
     <!-- For android.media.audiofx.Visualizer -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
@@ -363,6 +392,152 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
+        </activity>
+
+        <!-- SplashScreen API Demos (Android 12+ with backward compatibility) -->
+        <activity android:name=".app.SplashScreenDemo"
+                android:label="App/Splash Screen"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.SplashScreenDefaultActivity"
+                android:theme="@style/Theme.SplashScreenDemo.Default"
+                android:label="App/Splash Screen/Default"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.SplashScreenAnimatedActivity"
+                android:theme="@style/Theme.SplashScreenDemo.Animated"
+                android:label="App/Splash Screen/Keep-On"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".app.SplashScreenBrandingActivity"
+                android:theme="@style/Theme.SplashScreenDemo.Branding"
+                android:label="App/Splash Screen/Branding"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Notification Permission Demo (Android 13+ POST_NOTIFICATIONS) -->
+        <activity android:name=".app.NotificationPermissionDemo"
+                android:label="App/Notification Permission"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Media Permission Demo (Android 13+ granular media permissions) -->
+        <activity android:name=".app.MediaPermissionDemo"
+                android:label="App/Media Permission"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Photo Picker Demo (Android 13+ Photo Picker API) -->
+        <activity android:name=".app.PhotoPickerDemo"
+                android:label="App/Photo Picker"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Edge-to-Edge Demo (Android 15+ E2E enforcement) -->
+        <activity android:name=".app.EdgeToEdgeDemo"
+                android:label="App/Edge-to-Edge"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.ForegroundServiceTypeDemo"
+                android:label="App/Foreground Service Types"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.ExactAlarmPermissionDemo"
+                android:label="App/Exact Alarm Permission"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".app.ExactAlarmReceiver"
+                android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.android.apis.app.EXACT_ALARM" />
+                <action android:name="com.example.android.apis.app.INEXACT_ALARM" />
+            </intent-filter>
+        </receiver>
+
+        <activity android:name=".app.BluetoothPermissionDemo"
+                android:label="App/Bluetooth Permission"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.ApproximateLocationDemo"
+                android:label="App/Approximate Location"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".app.PartialPhotoAccessDemo"
+                android:label="App/Partial Photo Access" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.PredictiveBackAdvancedDemo"
+                android:label="App/Predictive Back Advanced" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.FullScreenIntentDemo"
+                android:label="App/Full Screen Intent" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.HealthConnectDemo"
+                android:label="App/Health Connect" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.NearbyWifiDevicesDemo"
+                android:label="App/Nearby Wi-Fi Devices" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
+        </activity>
+        <activity android:name=".app.PerAppLocaleAdvancedDemo"
+                android:label="App/Per-App Locale Advanced" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.SAMPLE_CODE" /></intent-filter>
         </activity>
 
         <activity android:name=".app.PictureInPicture"

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<!-- Branding image for the splash screen branding demo.
+     Displays "API Demos" text as the branding element below the splash icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="40dp"
+    android:viewportWidth="240"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M12,8h6.4l7.6,24h-5.2l-1.4,-5H13l-1.4,5H6.4L12,8zM14,22.8h4L16.2,14L14,22.8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M30,8h5.2v19.2h10V32H30V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M50,8h5.2v24H50V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M72,8c5.6,0 8.8,3.2 8.8,8.8v6.4c0,5.6 -3.2,8.8 -8.8,8.8h-8V8H72zM69.2,12.8v16H72c3.2,0 4.8,-1.6 4.8,-5.6v-4.8c0,-4 -1.6,-5.6 -4.8,-5.6H69.2z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M96,8h5.2v24H96V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M120,8c5.2,0 8,2.8 8,7.6c0,3.2 -1.6,5.2 -4,6.4l4.8,10h-5.6l-4,-8.8h-2.8V32H111V8H120zM116.4,12.8v6h3.6c2,0 3.2,-1.2 3.2,-3.2s-1.2,-2.8 -3.2,-2.8H116.4z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M140,8h14v4.4h-8.8v5.2h7.2v4.4h-7.2v5.6h8.8V32H140V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M168,8h5.6l5.6,14.8L185.2,8h5.6v24h-4.8V18.4L181.2,32h-4l-4.8,-13.6V32H168V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M198,8h14v4.4h-8.8v5.2h7.2v4.4h-7.2v5.6h8.8V32H198V8z" />
+    <path
+        android:fillColor="#B2DFDB"
+        android:pathData="M220,8h5.2v19.2h10V32H220V8z" />
+</vector>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2025 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<!-- A vector drawable splash icon representing the Android robot.
+     Named groups are used as animation targets for the AVD version. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="144"
+    android:viewportHeight="144">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M72,8C36.7,8 8,36.7 8,72s28.7,64 64,64s64,-28.7 64,-64S107.3,8 72,8z" />
+    <!-- Robot head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,56c0,-2.2 1.8,-4 4,-4h32c2.2,0 4,1.8 4,4v20c0,2.2 -1.8,4 -4,4H56c-2.2,0 -4,-1.8 -4,-4V56z" />
+    <!-- Left antenna -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,52 L56,44 L58,43 L62,51 Z" />
+    <!-- Right antenna -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M84,52 L88,44 L86,43 L82,51 Z" />
+    <!-- Left eye group (animated) -->
+    <group android:name="leftEyeGroup">
+        <path
+            android:name="leftEye"
+            android:fillColor="#4CAF50"
+            android:pathData="M62,62m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    </group>
+    <!-- Right eye group (animated) -->
+    <group android:name="rightEyeGroup">
+        <path
+            android:name="rightEye"
+            android:fillColor="#4CAF50"
+            android:pathData="M82,62m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    </group>
+    <!-- Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,84h44c2.2,0 4,1.8 4,4v8c0,8.8 -7.2,16 -16,16h-20c-8.8,0 -16,-7.2 -16,-16v-8C46,85.8 47.8,84 50,84z" />
+    <!-- Left arm -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,84c-2.2,0 -4,-1.8 -4,-4v-12c0,-2.2 1.8,-4 4,-4s4,1.8 4,4v12C46,82.2 44.2,84 42,84z" />
+    <!-- Right arm -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M102,84c-2.2,0 -4,-1.8 -4,-4v-12c0,-2.2 1.8,-4 4,-4s4,1.8 4,4v12C106,82.2 104.2,84 102,84z" />
+</vector>
