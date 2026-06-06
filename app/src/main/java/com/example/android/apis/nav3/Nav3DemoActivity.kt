@@ -357,6 +357,24 @@ fun remapLabel(label: String): String {
     // --- App/Baseline Profiles -> Modern APIs/Baseline Profiles ---
     if (clean == "App/Baseline Profiles") return "Modern APIs/Baseline Profiles"
 
+    // --- App/Clipboard Privacy -> Privacy/Clipboard ---
+    if (clean == "App/Clipboard Privacy") return "Privacy/Clipboard"
+
+    // --- App/App Links Verification -> Modern APIs/App Links Verification ---
+    if (clean == "App/App Links Verification") return "Modern APIs/App Links Verification"
+
+    // --- App/Device Lock -> Security/Device Lock ---
+    if (clean == "App/Device Lock") return "Security/Device Lock"
+
+    // --- App/Share Target -> Media/Share Target ---
+    if (clean == "App/Share Target") return "Media/Share Target"
+
+    // --- App/PDF Renderer -> Media/PDF Renderer ---
+    if (clean == "App/PDF Renderer") return "Media/PDF Renderer"
+
+    // --- App/AGSL Shader -> Graphics/AGSL Shader ---
+    if (clean == "App/AGSL Shader") return "Graphics/AGSL Shader"
+
     // --- Graphics/OpenGL ES -> OpenGL ES ---
     if (clean.startsWith("Graphics/OpenGL ES/")) return clean.removePrefix("Graphics/")
 
