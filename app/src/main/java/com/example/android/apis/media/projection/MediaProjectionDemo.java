@@ -117,7 +117,7 @@ public class MediaProjectionDemo extends Activity {
         }
         if (resultCode != RESULT_OK) {
             Toast.makeText(this,
-                    "User denied screen sharing permission", Toast.LENGTH_SHORT).show();
+                    R.string.media_projection_denied, Toast.LENGTH_SHORT).show();
             return;
         }
         mMediaProjection = mProjectionManager.getMediaProjection(resultCode, data);

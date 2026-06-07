@@ -42,6 +42,7 @@
         android:layout_marginTop="50dip"
         android:layout_gravity="center"
         android:scaleType="fitCenter"
-        android:adjustViewBounds="true" />
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/accessibility_task_settings_button_cd" />
 
 </LinearLayout>

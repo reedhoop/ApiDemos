@@ -142,7 +142,7 @@ public class ClipboardSample extends Activity {
                 mMimeTypes.append(mimeTypes[i]);
             }
         } else {
-            mMimeTypes.setText("NULL");
+            mMimeTypes.setText(getString(R.string.content_clip_null));
         }
 
         if (updateType) {
@@ -168,7 +168,7 @@ public class ClipboardSample extends Activity {
             ClipData.Item item = clip.getItemAt(0);
             switch (mSpinner.getSelectedItemPosition()) {
                 case 0:
-                    mDataText.setText("(No data)");
+                    mDataText.setText(getString(R.string.content_clip_no_data));
                     break;
                 case 1:
                     mDataText.setText(item.getText());
@@ -192,11 +192,11 @@ public class ClipboardSample extends Activity {
                     mDataText.setText(item.coerceToHtmlText(this));
                     break;
                 default:
-                    mDataText.setText("Unknown option: " + mSpinner.getSelectedItemPosition());
+                    mDataText.setText(getString(R.string.content_clip_unknown_option, mSpinner.getSelectedItemPosition()));
                     break;
             }
         } else {
-            mDataText.setText("(NULL clip)");
+            mDataText.setText(getString(R.string.content_clip_null_clip));
         }
         mDataText.setMovementMethod(LinkMovementMethod.getInstance());
     }

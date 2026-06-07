@@ -42,7 +42,7 @@ public class TaskBackService extends AccessibilityService implements OnInitListe
     private static final String SEPARATOR = ", ";
 
     /** The class name of TaskListView - for simplicity we speak only its items. */
-    private static final String TASK_LIST_VIEW_CLASS_NAME =
+    private static final String TASK_LIST_VIEW_CLASS_NAME = // Demo: class name for accessibility service
         "com.example.android.apis.accessibility.TaskListView";
 
     /** Flag whether Text-To-Speech is initialized. */

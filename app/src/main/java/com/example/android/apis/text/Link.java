@@ -62,10 +62,7 @@ public class Link extends Activity {
 
         TextView t3 = (TextView) findViewById(R.id.text3);
         t3.setText(
-            Html.fromHtml(
-                "<b>text3: Constructed from HTML programmatically.</b>  Text with a " +
-                "<a href=\"http://www.google.com\">link</a> " +
-                "created in the Java source code using HTML."));
+            Html.fromHtml(getString(R.string.text_link_html_text)));
         t3.setMovementMethod(LinkMovementMethod.getInstance());
 
         // text4 illustrates constructing a styled string containing a
@@ -73,12 +70,13 @@ public class Link extends Activity {
         // you should probably be using a string resource, not a
         // hardcoded value.
 
+        // Demo: hardcoded text with position-dependent spans; not extracted to resource
         SpannableString ss = new SpannableString(
             "text4: Manually created spans. Click here to dial the phone.");
 
         ss.setSpan(new StyleSpan(Typeface.BOLD), 0, 30,
                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        ss.setSpan(new URLSpan("tel:4155551212"), 31+6, 31+10,
+        ss.setSpan(new URLSpan("tel:4155551212"), 31+6, 31+10, // Demo: URI
                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         TextView t4 = (TextView) findViewById(R.id.text4);

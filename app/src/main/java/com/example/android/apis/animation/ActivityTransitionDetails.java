@@ -38,7 +38,7 @@ public class ActivityTransitionDetails extends Activity {
 
     private int mImageResourceId = R.drawable.ducky;
 
-    private String mName = "ducky";
+    private String mName = "ducky"; // Demo: default transition name
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

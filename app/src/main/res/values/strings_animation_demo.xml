@@ -70,4 +70,81 @@
 
     <string name="animation_view_flip">Animation/View Flip</string>
 
+    <!-- ===== Phase 5-6: Layout and Java hardcoded text ===== -->
+
+    <!-- Button labels -->
+    <string name="animation_run">Run</string>
+    <string name="animation_play">Play</string>
+    <string name="animation_reverse">Reverse</string>
+    <string name="animation_cancel">Cancel</string>
+    <string name="animation_end">End</string>
+    <string name="animation_end_immediately">End Immediately</string>
+    <string name="animation_add_button">Add Button</string>
+    <string name="animation_show_buttons">Show Buttons</string>
+    <string name="animation_flip">Flip</string>
+
+    <!-- Animator events labels -->
+    <string name="animation_sequencer_events">Sequencer Events:   </string>
+    <string name="animation_animator_events">Animator Events:   </string>
+    <string name="animation_start_label">Start   </string>
+    <string name="animation_repeat_label">Repeat   </string>
+    <string name="animation_cancel_label">Cancel   </string>
+    <string name="animation_end_label">End</string>
+
+    <!-- Layout animations checkboxes -->
+    <string name="animation_custom_animations">Custom Animations</string>
+    <string name="animation_in">In</string>
+    <string name="animation_out">Out</string>
+    <string name="animation_changing_in">Changing-In</string>
+    <string name="animation_changing_out">Changing-Out</string>
+    <string name="animation_hide_gone">Hide (GONE)</string>
+
+    <!-- Image details labels -->
+    <string name="animation_ducky">Ducky</string>
+    <string name="animation_woot">Woot!</string>
+    <string name="animation_ball_label">Ball</string>
+    <string name="animation_block_label">Block</string>
+    <string name="animation_jelly_bean">Jelly Bean</string>
+    <string name="animation_mug">Mug</string>
+    <string name="animation_pencil_label">Pencil</string>
+    <string name="animation_scissors_label">Scissors</string>
+
+    <!-- Transition scene labels -->
+    <string name="animation_scene_1">Scene 1</string>
+    <string name="animation_scene_2">Scene 2</string>
+    <string name="animation_scene_3">Scene 3</string>
+    <string name="animation_scene_4">Scene 4</string>
+
+    <!-- Path animation radio buttons -->
+    <string name="animation_named_components">Named Components</string>
+    <string name="animation_property_components">Property Components</string>
+    <string name="animation_multi_int">Multi-int</string>
+    <string name="animation_multi_float">Multi-float</string>
+    <string name="animation_named_property">Named Property</string>
+    <string name="animation_property">Property</string>
+
+    <!-- ListFlipper demo list items (English) -->
+    <string name="animation_list_one">One</string>
+    <string name="animation_list_two">Two</string>
+    <string name="animation_list_three">Three</string>
+    <string name="animation_list_four">Four</string>
+    <string name="animation_list_five">Five</string>
+    <string name="animation_list_six">Six</string>
+
+    <!-- ListFlipper demo list items (French - demo data) -->
+    <string name="animation_list_un">Un</string>
+    <string name="animation_list_deux">Deux</string>
+    <string name="animation_list_trois">Trois</string>
+    <string name="animation_list_quatre">Quatre</string>
+    <string name="animation_list_le_five">Le Five</string>
+    <string name="animation_list_six_fr">Six</string>
+
+    <!-- Transition3d photo names -->
+    <string name="animation_photo_lyon">Lyon</string>
+    <string name="animation_photo_livermore">Livermore</string>
+    <string name="animation_photo_tahoe_pier">Tahoe Pier</string>
+    <string name="animation_photo_lake_tahoe">Lake Tahoe</string>
+    <string name="animation_photo_grand_canyon">Grand Canyon</string>
+    <string name="animation_photo_bodie">Bodie</string>
+
 </resources>

@@ -51,7 +51,7 @@ public class ForegroundDispatch extends Activity {
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
         mText = (TextView) findViewById(R.id.text);
-        mText.setText("Scan a tag");
+        mText.setText(R.string.nfc_scan_a_tag);
 
         mAdapter = NfcAdapter.getDefaultAdapter(this);
 
@@ -86,7 +86,7 @@ public class ForegroundDispatch extends Activity {
     @Override
     public void onNewIntent(Intent intent) {
         Log.i("Foreground dispatch", "Discovered tag with intent: " + intent);
-        mText.setText("Discovered tag " + ++mCount + " with intent: " + intent);
+        mText.setText(getString(R.string.nfc_discovered_tag, ++mCount, intent));
     }
 
     @Override

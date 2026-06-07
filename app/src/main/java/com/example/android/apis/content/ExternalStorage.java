@@ -70,7 +70,7 @@ public class ExternalStorage extends Activity {
         EdgeToEdgeHelper.enable(this);
         mLayout = (ViewGroup)findViewById(R.id.layout);
         mExternalStoragePublicPicture = createStorageControls(
-                "Picture: getExternalStoragePublicDirectory",
+                getText(R.string.content_picture_public_dir),
                 Environment.getExternalStoragePublicDirectory(
                         Environment.DIRECTORY_PICTURES),
                 new View.OnClickListener() {
@@ -87,7 +87,7 @@ public class ExternalStorage extends Activity {
                 });
         mLayout.addView(mExternalStoragePublicPicture.mRoot);
         mExternalStoragePrivatePicture = createStorageControls(
-                "Picture getExternalFilesDir",
+                getText(R.string.content_picture_private_dir),
                 getExternalFilesDir(Environment.DIRECTORY_PICTURES),
                 new View.OnClickListener() {
                     public void onClick(View v) {
@@ -103,7 +103,7 @@ public class ExternalStorage extends Activity {
                 });
         mLayout.addView(mExternalStoragePrivatePicture.mRoot);
         mExternalStoragePrivateFile = createStorageControls(
-                "File getExternalFilesDir",
+                getText(R.string.content_file_private_dir),
                 getExternalFilesDir(null),
                 new View.OnClickListener() {
                     public void onClick(View v) {

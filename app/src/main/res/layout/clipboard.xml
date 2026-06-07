@@ -110,7 +110,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceMedium"
-                android:text="Data type: " />
+                android:text="@string/content_data_type_label" />
 
             <Spinner android:id="@+id/clip_type"
                 android:layout_width="wrap_content"
@@ -131,7 +131,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?android:attr/textAppearanceMedium"
-                android:text="MIME types: " />
+                android:text="@string/content_mime_types_label" />
 
             <TextView
                 android:id="@+id/clip_mime_types"
@@ -150,7 +150,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textAppearance="?android:attr/textAppearanceMedium"
-            android:text="Data content:" />
+            android:text="@string/content_data_content_label" />
 
         <TextView
             android:id="@+id/clip_text"

@@ -25,4 +25,18 @@
 
     <string name="media_videoview">Media/VideoView</string>
 
+    <!-- AudioFxDemo -->
+    <string name="media_playing_audio">Playing audio\u2026</string>
+    <string name="media_equalizer">Equalizer:</string>
+
+    <!-- MediaPlayerDemo_Audio -->
+    <string name="media_edit_audio_path">Please edit MediaPlayer_Audio Activity, and set the path variable to your audio file path. Your audio file must be stored on sdcard.</string>
+
+    <!-- MediaPlayerDemo_Video -->
+    <string name="media_edit_video_path">Please edit MediaPlayerDemo_Video Activity, and set the path variable to your media file path. Your media file must be stored on sdcard.</string>
+    <string name="media_edit_video_url">Please edit MediaPlayerDemo_Video Activity, and set the path variable to your media file URL.</string>
+
+    <!-- MediaProjectionDemo -->
+    <string name="media_projection_denied">User denied screen sharing permission</string>
+
 </resources>

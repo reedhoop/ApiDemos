@@ -33,4 +33,87 @@
 
     <string name="process_text_send_description">从此文本框中选择一段文本以触发文本选择操作模式。在那里，您会找到 \"ApiDemos\"。那是因为此应用声明它可以处理文本处理 Intent。尝试选择该操作以将选中的文本发送到该 Activity 并取回处理后的文本。</string>
 
+    <!-- ChangedContacts -->
+    <string name="content_contacts_db_created">联系人数据库已创建。</string>
+    <string name="content_changed_since">自 %1$d 以来变更</string>
+    <string name="content_deleted_since">自 %1$d 以来删除</string>
+    <string name="content_changes_since">自 %2$d 以来有 %1$d 项变更</string>
+    <string name="content_deletes_since">自 %2$d 以来有 %1$d 项删除</string>
+
+    <!-- ClipboardSample -->
+    <string name="content_clip_null">空</string>
+    <string name="content_clip_no_data">(无数据)</string>
+    <string name="content_clip_unknown_option">未知选项：%1$d</string>
+    <string name="content_clip_null_clip">(空剪贴板)</string>
+
+    <!-- DocumentsSample -->
+    <string name="content_allow_multiple">允许多选</string>
+    <string name="content_local_only">仅本地</string>
+    <string name="content_open_doc_all">打开文档 */*</string>
+    <string name="content_open_doc_image">打开文档 image/*</string>
+    <string name="content_open_doc_audio_ogg">打开文档 audio/ogg</string>
+    <string name="content_open_doc_text_msword">打开文档 text/plain, application/msword</string>
+    <string name="content_create_doc_text">创建文档 text/plain</string>
+    <string name="content_create_doc_image_png">创建文档 image/png</string>
+    <string name="content_get_content_all">获取内容 */*</string>
+    <string name="content_get_content_with_query">获取内容 */*（查询 \"FILE\"）</string>
+    <string name="content_open_doc_tree">打开文档树</string>
+    <string name="content_open_doc_tree_primary">打开主存储卷文档树</string>
+    <string name="content_open_doc_for_rename">打开文档 */* 以重命名</string>
+    <string name="content_chooser_title">小猫咪！</string>
+
+    <!-- ExternalStorage -->
+    <string name="content_picture_public_dir">图片：getExternalStoragePublicDirectory</string>
+    <string name="content_picture_private_dir">图片 getExternalFilesDir</string>
+    <string name="content_file_private_dir">文件 getExternalFilesDir</string>
+
+    <!-- InstallApk -->
+    <string name="content_install_succeeded">安装成功！</string>
+    <string name="content_install_canceled">安装已取消！</string>
+    <string name="content_install_failed">安装失败！</string>
+    <string name="content_uninstall_succeeded">卸载成功！</string>
+    <string name="content_uninstall_canceled">卸载已取消！</string>
+    <string name="content_uninstall_failed">卸载失败！</string>
+
+    <!-- InstallApkSessionApi -->
+    <string name="content_session_install_failed">安装失败！%1$d，%2$s</string>
+    <string name="content_session_unrecognized_status">收到无法识别的安装器状态：%1$d</string>
+
+    <!-- MediaContentJob -->
+    <string name="content_media_changed">媒体内容已变更：\n</string>
+    <string name="content_authorities">授权方：</string>
+    <string name="content_no_content">(无内容)</string>
+
+    <!-- PhotosContentJob -->
+    <string name="content_new_photos">新照片：\n</string>
+    <string name="content_no_media_access">错误：无法访问媒体！</string>
+    <string name="content_photos_rescan_needed">需要重新扫描照片！</string>
+    <string name="content_no_photos_content">(无照片内容)</string>
+
+    <!-- ShareContent -->
+    <string name="content_select_share_target">选择分享目标</string>
+
+    <!-- Clipboard layout labels -->
+    <string name="content_data_type_label">数据类型：</string>
+    <string name="content_mime_types_label">MIME 类型：</string>
+    <string name="content_data_content_label">数据内容：</string>
+
+    <!-- InstallApk layout -->
+    <string name="content_install_apk_description">演示使用 INSTALL_PACKAGE Intent 安装应用。</string>
+    <string name="content_unknown_source">未知来源</string>
+    <string name="content_my_source">我的来源</string>
+    <string name="content_uninstall">卸载</string>
+    <string name="content_uninstall_with_result">带结果卸载</string>
+
+    <!-- InstallApkSessionApi layout -->
+    <string name="content_session_api_description">演示使用 PackageInstaller 的 Session API 安装应用。</string>
+    <string name="content_install">安装</string>
+
+    <!-- MediaContentObserver layout -->
+    <string name="content_schedule_media_job">调度媒体任务</string>
+    <string name="content_cancel_media_job">取消媒体任务</string>
+    <string name="content_schedule_photos_job">调度照片任务</string>
+    <string name="content_cancel_photos_job">取消照片任务</string>
+    <string name="content_observed_changes">直接观察到的内容变更：</string>
+
 </resources>

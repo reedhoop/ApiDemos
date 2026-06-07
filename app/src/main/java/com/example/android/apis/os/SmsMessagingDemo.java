@@ -103,13 +103,13 @@ public class SmsMessagingDemo extends Activity {
         sendButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 if (TextUtils.isEmpty(recipientTextEdit.getText())) {
-                    Toast.makeText(SmsMessagingDemo.this, "Please enter a message recipient.",
+                    Toast.makeText(SmsMessagingDemo.this, R.string.os_sms_enter_recipient,
                             Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (TextUtils.isEmpty(contentTextEdit.getText())) {
-                    Toast.makeText(SmsMessagingDemo.this, "Please enter a message body.",
+                    Toast.makeText(SmsMessagingDemo.this, R.string.os_sms_enter_body,
                             Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -137,20 +137,20 @@ public class SmsMessagingDemo extends Activity {
                 boolean error = true;
                 switch (getResultCode()) {
                 case Activity.RESULT_OK:
-                    message = "Message sent!";
+                    message = getString(R.string.os_sms_message_sent);
                     error = false;
                     break;
                 case SmsManager.RESULT_ERROR_GENERIC_FAILURE:
-                    message = "Error.";
+                    message = getString(R.string.os_sms_error);
                     break;
                 case SmsManager.RESULT_ERROR_NO_SERVICE:
-                    message = "Error: No service.";
+                    message = getString(R.string.os_sms_error_no_service);
                     break;
                 case SmsManager.RESULT_ERROR_NULL_PDU:
-                    message = "Error: Null PDU.";
+                    message = getString(R.string.os_sms_error_null_pdu);
                     break;
                 case SmsManager.RESULT_ERROR_RADIO_OFF:
-                    message = "Error: Radio off.";
+                    message = getString(R.string.os_sms_error_radio_off);
                     break;
                 }
 

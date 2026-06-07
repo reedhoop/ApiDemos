@@ -107,16 +107,16 @@ public class ConsumerIr extends Activity {
             StringBuilder b = new StringBuilder();
 
             if (!mCIR.hasIrEmitter()) {
-                mFreqsText.setText("No IR Emitter found!");
+                mFreqsText.setText(R.string.hardware_no_ir_emitter);
                 Log.e(TAG, "No IR Emitter found!\n");
                 return;
             }
 
             // Get the available carrier frequency ranges
             ConsumerIrManager.CarrierFrequencyRange[] freqs = mCIR.getCarrierFrequencies();
-            b.append("IR Carrier Frequencies:\n");
+            b.append(getString(R.string.hardware_ir_carrier_freqs));
             for (ConsumerIrManager.CarrierFrequencyRange range : freqs) {
-                b.append(String.format("    %d - %d\n", range.getMinFrequency(),
+                b.append(String.format(getString(R.string.hardware_ir_freq_range), range.getMinFrequency(),
                             range.getMaxFrequency()));
             }
             mFreqsText.setText(b.toString());

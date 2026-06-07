@@ -21,4 +21,8 @@
 
     <string name="nfc_techfilter">NFC/技术过滤器</string>
 
+    <string name="nfc_scan_a_tag">扫描标签</string>
+
+    <string name="nfc_discovered_tag">发现标签 %1$d，Intent：%2$s</string>
+
 </resources>

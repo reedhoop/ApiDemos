@@ -41,6 +41,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import com.example.android.apis.R;
 import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
@@ -69,15 +70,15 @@ public class DocumentsSample extends Activity {
         view.addView(mResult);
 
         final CheckBox multiple = new CheckBox(context);
-        multiple.setText("ALLOW_MULTIPLE");
+        multiple.setText(R.string.content_allow_multiple);
         view.addView(multiple);
         final CheckBox localOnly = new CheckBox(context);
-        localOnly.setText("LOCAL_ONLY");
+        localOnly.setText(R.string.content_local_only);
         view.addView(localOnly);
 
         Button button;
         button = new Button(context);
-        button.setText("OPEN_DOC */*");
+        button.setText(R.string.content_open_doc_all);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -96,7 +97,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC image/*");
+        button.setText(R.string.content_open_doc_image);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -115,7 +116,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC audio/ogg");
+        button.setText(R.string.content_open_doc_audio_ogg);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -134,7 +135,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC text/plain, application/msword");
+        button.setText(R.string.content_open_doc_text_msword);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -155,7 +156,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("CREATE_DOC text/plain");
+        button.setText(R.string.content_create_doc_text);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -172,7 +173,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("CREATE_DOC image/png");
+        button.setText(R.string.content_create_doc_image_png);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -189,7 +190,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("GET_CONTENT */*");
+        button.setText(R.string.content_get_content_all);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -202,13 +203,13 @@ public class DocumentsSample extends Activity {
                 if (localOnly.isChecked()) {
                     intent.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
                 }
-                startActivityForResult(Intent.createChooser(intent, "Kittens!"), CODE_READ);
+                startActivityForResult(Intent.createChooser(intent, getString(R.string.content_chooser_title)), CODE_READ);
             }
         });
         view.addView(button);
 
         button = new Button(context);
-        button.setText("GET_CONTENT */* with content query \"FILE\"");
+        button.setText(R.string.content_get_content_with_query);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -222,13 +223,13 @@ public class DocumentsSample extends Activity {
                 if (localOnly.isChecked()) {
                     intent.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
                 }
-                startActivityForResult(Intent.createChooser(intent, "Kittens!"), CODE_READ);
+                startActivityForResult(Intent.createChooser(intent, getString(R.string.content_chooser_title)), CODE_READ);
             }
         });
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC_TREE");
+        button.setText(R.string.content_open_doc_tree);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -236,13 +237,13 @@ public class DocumentsSample extends Activity {
                 if (localOnly.isChecked()) {
                     intent.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
                 }
-                startActivityForResult(Intent.createChooser(intent, "Kittens!"), CODE_TREE);
+                startActivityForResult(Intent.createChooser(intent, getString(R.string.content_chooser_title)), CODE_TREE);
             }
         });
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC_TREE primary volume initial uri");
+        button.setText(R.string.content_open_doc_tree_primary);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -255,7 +256,7 @@ public class DocumentsSample extends Activity {
         view.addView(button);
 
         button = new Button(context);
-        button.setText("OPEN_DOC */* for rename");
+        button.setText(R.string.content_open_doc_for_rename);
         button.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -21,4 +21,8 @@
 
     <string name="nfc_techfilter">NFC/TechFilter</string>
 
+    <string name="nfc_scan_a_tag">Scan a tag</string>
+
+    <string name="nfc_discovered_tag">Discovered tag %1$d with intent: %2$s</string>
+
 </resources>

@@ -27,13 +27,13 @@
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Play"
+            android:text="@string/animation_play"
             android:id="@+id/startButton"
             />
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Reverse"
+            android:text="@string/animation_reverse"
             android:id="@+id/reverseButton"
             />
     </LinearLayout>

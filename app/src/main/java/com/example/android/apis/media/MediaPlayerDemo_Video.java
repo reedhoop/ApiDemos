@@ -88,9 +88,7 @@ public class MediaPlayerDemo_Video extends Activity implements
                         Toast
                                 .makeText(
                                         MediaPlayerDemo_Video.this,
-                                        "Please edit MediaPlayerDemo_Video Activity, "
-                                                + "and set the path variable to your media file path."
-                                                + " Your media file must be stored on sdcard.",
+                                        R.string.media_edit_video_path,
                                         Toast.LENGTH_LONG).show();
 
                     }
@@ -111,8 +109,7 @@ public class MediaPlayerDemo_Video extends Activity implements
                         Toast
                                 .makeText(
                                         MediaPlayerDemo_Video.this,
-                                        "Please edit MediaPlayerDemo_Video Activity,"
-                                                + " and set the path variable to your media file URL.",
+                                        R.string.media_edit_video_url,
                                         Toast.LENGTH_LONG).show();
 
                     }

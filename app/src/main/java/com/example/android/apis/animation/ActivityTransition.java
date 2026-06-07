@@ -63,7 +63,7 @@ public class ActivityTransition extends Activity {
             R.id.woot,
     };
 
-    public static final String[] NAMES = {
+    public static final String[] NAMES = { // Demo: transition names used as API parameters
             "ball",
             "block",
             "ducky",

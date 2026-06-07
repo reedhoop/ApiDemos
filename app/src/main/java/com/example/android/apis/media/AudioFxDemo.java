@@ -93,7 +93,7 @@ public class AudioFxDemo extends Activity {
         });
 
         mMediaPlayer.start();
-        mStatusTextView.setText("Playing audio...");
+        mStatusTextView.setText(R.string.media_playing_audio);
     }
 
     private void setupEqualizerFxAndUI() {
@@ -103,7 +103,7 @@ public class AudioFxDemo extends Activity {
         mEqualizer.setEnabled(true);
 
         TextView eqTextView = new TextView(this);
-        eqTextView.setText("Equalizer:");
+        eqTextView.setText(R.string.media_equalizer);
         mLinearLayout.addView(eqTextView);
 
         short bands = mEqualizer.getNumberOfBands();
@@ -209,7 +209,7 @@ public class AudioFxDemo extends Activity {
 
         if (mMediaPlayer != null && !mMediaPlayer.isPlaying()) {
             mMediaPlayer.start();
-            mStatusTextView.setText("Playing audio...");
+            mStatusTextView.setText(R.string.media_playing_audio);
         }
     }
 

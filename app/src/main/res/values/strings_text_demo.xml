@@ -37,4 +37,6 @@
 
     <string name="text_variable_font">Text/Variable Font</string>
 
+    <string name="text_link_html_text"><![CDATA[<b>text3: Constructed from HTML programmatically.</b>  Text with a <a href="http://www.google.com">link</a> created in the Java source code using HTML.]]></string>
+
 </resources>

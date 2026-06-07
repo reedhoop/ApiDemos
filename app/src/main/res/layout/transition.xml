@@ -27,25 +27,25 @@
                      android:layout_height="wrap_content"
                      android:checked="true"
                      android:onClick="selectScene"
-                     android:text="Scene 1" />
+                     android:text="@string/animation_scene_1" />
 
         <RadioButton android:id="@+id/scene2"
                      android:layout_width="wrap_content"
                      android:layout_height="wrap_content"
                      android:onClick="selectScene"
-                     android:text="Scene 2" />
+                     android:text="@string/animation_scene_2" />
 
         <RadioButton android:id="@+id/scene3"
                      android:layout_width="wrap_content"
                      android:layout_height="wrap_content"
                      android:onClick="selectScene"
-                     android:text="Scene 3" />
+                     android:text="@string/animation_scene_3" />
 
         <RadioButton android:id="@+id/scene4"
                      android:layout_width="wrap_content"
                      android:layout_height="wrap_content"
                      android:onClick="selectScene"
-                     android:text="Scene 4" />
+                     android:text="@string/animation_scene_4" />
 
     </RadioGroup>
 

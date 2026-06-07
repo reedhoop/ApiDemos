@@ -70,4 +70,81 @@
 
     <string name="animation_view_flip">动画/视图翻转</string>
 
+    <!-- ===== Phase 5-6: Layout and Java hardcoded text ===== -->
+
+    <!-- Button labels -->
+    <string name="animation_run">运行</string>
+    <string name="animation_play">播放</string>
+    <string name="animation_reverse">反转</string>
+    <string name="animation_cancel">取消</string>
+    <string name="animation_end">结束</string>
+    <string name="animation_end_immediately">立即结束</string>
+    <string name="animation_add_button">添加按钮</string>
+    <string name="animation_show_buttons">显示按钮</string>
+    <string name="animation_flip">翻转</string>
+
+    <!-- Animator events labels -->
+    <string name="animation_sequencer_events">序列器事件：   </string>
+    <string name="animation_animator_events">动画器事件：   </string>
+    <string name="animation_start_label">开始   </string>
+    <string name="animation_repeat_label">重复   </string>
+    <string name="animation_cancel_label">取消   </string>
+    <string name="animation_end_label">结束</string>
+
+    <!-- Layout animations checkboxes -->
+    <string name="animation_custom_animations">自定义动画</string>
+    <string name="animation_in">进入</string>
+    <string name="animation_out">退出</string>
+    <string name="animation_changing_in">变化-进入</string>
+    <string name="animation_changing_out">变化-退出</string>
+    <string name="animation_hide_gone">隐藏（移除）</string>
+
+    <!-- Image details labels -->
+    <string name="animation_ducky">小鸭子</string>
+    <string name="animation_woot">哇哦！</string>
+    <string name="animation_ball_label">球</string>
+    <string name="animation_block_label">方块</string>
+    <string name="animation_jelly_bean">软糖豆</string>
+    <string name="animation_mug">马克杯</string>
+    <string name="animation_pencil_label">铅笔</string>
+    <string name="animation_scissors_label">剪刀</string>
+
+    <!-- Transition scene labels -->
+    <string name="animation_scene_1">场景 1</string>
+    <string name="animation_scene_2">场景 2</string>
+    <string name="animation_scene_3">场景 3</string>
+    <string name="animation_scene_4">场景 4</string>
+
+    <!-- Path animation radio buttons -->
+    <string name="animation_named_components">命名组件</string>
+    <string name="animation_property_components">属性组件</string>
+    <string name="animation_multi_int">多整型</string>
+    <string name="animation_multi_float">多浮点</string>
+    <string name="animation_named_property">命名属性</string>
+    <string name="animation_property">属性</string>
+
+    <!-- ListFlipper demo list items (English - demo data) -->
+    <string name="animation_list_one">One</string>
+    <string name="animation_list_two">Two</string>
+    <string name="animation_list_three">Three</string>
+    <string name="animation_list_four">Four</string>
+    <string name="animation_list_five">Five</string>
+    <string name="animation_list_six">Six</string>
+
+    <!-- ListFlipper demo list items (French - demo data) -->
+    <string name="animation_list_un">Un</string>
+    <string name="animation_list_deux">Deux</string>
+    <string name="animation_list_trois">Trois</string>
+    <string name="animation_list_quatre">Quatre</string>
+    <string name="animation_list_le_five">Le Five</string>
+    <string name="animation_list_six_fr">Six</string>
+
+    <!-- Transition3d photo names -->
+    <string name="animation_photo_lyon">里昂</string>
+    <string name="animation_photo_livermore">利弗莫尔</string>
+    <string name="animation_photo_tahoe_pier">太浩湖码头</string>
+    <string name="animation_photo_lake_tahoe">太浩湖</string>
+    <string name="animation_photo_grand_canyon">大峡谷</string>
+    <string name="animation_photo_bodie">博迪</string>
+
 </resources>

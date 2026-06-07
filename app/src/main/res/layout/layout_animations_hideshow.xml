@@ -27,7 +27,7 @@
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Show Buttons"
+            android:text="@string/animation_show_buttons"
             android:id="@+id/addNewButton"
             />
     </LinearLayout>
@@ -39,13 +39,13 @@
         <CheckBox
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Custom Animations"
+            android:text="@string/animation_custom_animations"
             android:id="@+id/customAnimCB"
             />
         <CheckBox
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hide (GONE)"
+            android:text="@string/animation_hide_gone"
             android:id="@+id/hideGoneCB"
             />
     </LinearLayout>

@@ -25,4 +25,18 @@
 
     <string name="media_videoview">媒体/视频视图</string>
 
+    <!-- AudioFxDemo -->
+    <string name="media_playing_audio">正在播放音频\u2026</string>
+    <string name="media_equalizer">均衡器：</string>
+
+    <!-- MediaPlayerDemo_Audio -->
+    <string name="media_edit_audio_path">请编辑 MediaPlayer_Audio Activity，并将 path 变量设置为您的音频文件路径。您的音频文件必须存储在 SD 卡上。</string>
+
+    <!-- MediaPlayerDemo_Video -->
+    <string name="media_edit_video_path">请编辑 MediaPlayerDemo_Video Activity，并将 path 变量设置为您的媒体文件路径。您的媒体文件必须存储在 SD 卡上。</string>
+    <string name="media_edit_video_url">请编辑 MediaPlayerDemo_Video Activity，并将 path 变量设置为您的媒体文件 URL。</string>
+
+    <!-- MediaProjectionDemo -->
+    <string name="media_projection_denied">用户拒绝了屏幕共享权限</string>
+
 </resources>

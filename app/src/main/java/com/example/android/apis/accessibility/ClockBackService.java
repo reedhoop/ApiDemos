@@ -77,7 +77,7 @@ public class ClockBackService extends AccessibilityService {
      * </p>
      */
     // This works with AlarmClock and Clock whose package name changes in different releases
-    private static final String[] PACKAGE_NAMES = new String[] {
+    private static final String[] PACKAGE_NAMES = new String[] { // Demo: package names for accessibility service
             "com.android.alarmclock", "com.google.android.deskclock", "com.android.deskclock"
     };
 

@@ -32,14 +32,7 @@ public class Transition3d extends Activity implements
     private ImageView mImageView;
 
     // Names of the photos we show in the list
-    private static final String[] PHOTOS_NAMES = new String[] {
-            "Lyon",
-            "Livermore",
-            "Tahoe Pier",
-            "Lake Tahoe",
-            "Grand Canyon",
-            "Bodie"
-    };
+    private String[] mPhotosNames;
 
     // Resource identifiers for the photos we want to display
     private static final int[] PHOTOS_RESOURCES = new int[] {
@@ -60,13 +53,22 @@ public class Transition3d extends Activity implements
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
 
+        mPhotosNames = new String[] {
+                getString(R.string.animation_photo_lyon),
+                getString(R.string.animation_photo_livermore),
+                getString(R.string.animation_photo_tahoe_pier),
+                getString(R.string.animation_photo_lake_tahoe),
+                getString(R.string.animation_photo_grand_canyon),
+                getString(R.string.animation_photo_bodie)
+        };
+
         mPhotosList = (ListView) findViewById(android.R.id.list);
         mImageView = (ImageView) findViewById(R.id.picture);
         mContainer = (ViewGroup) findViewById(R.id.container);
 
         // Prepare the ListView
         final ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
-                android.R.layout.simple_list_item_1, PHOTOS_NAMES);
+                android.R.layout.simple_list_item_1, mPhotosNames);
 
         mPhotosList.setAdapter(adapter);
         mPhotosList.setOnItemClickListener(this);

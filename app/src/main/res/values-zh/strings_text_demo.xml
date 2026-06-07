@@ -37,4 +37,6 @@
 
     <string name="text_variable_font">文本/可变字体</string>
 
+    <string name="text_link_html_text"><![CDATA[<b>text3：通过 HTML 编程构建。</b>  包含在 Java 源代码中使用 HTML 创建的<a href="http://www.google.com">链接</a>的文本。]]></string>
+
 </resources>

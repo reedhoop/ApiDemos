@@ -31,4 +31,16 @@
 
     <string name="os_triggersensors">OS/TriggerSensors</string>
 
+    <!-- SmsMessagingDemo -->
+    <string name="os_sms_enter_recipient">Please enter a message recipient.</string>
+    <string name="os_sms_enter_body">Please enter a message body.</string>
+    <string name="os_sms_message_sent">Message sent!</string>
+    <string name="os_sms_error">Error.</string>
+    <string name="os_sms_error_no_service">Error: No service.</string>
+    <string name="os_sms_error_null_pdu">Error: Null PDU.</string>
+    <string name="os_sms_error_radio_off">Error: Radio off.</string>
+
+    <!-- SmsReceivedDialog -->
+    <string name="os_sms_message_received">Message Received</string>
+
 </resources>

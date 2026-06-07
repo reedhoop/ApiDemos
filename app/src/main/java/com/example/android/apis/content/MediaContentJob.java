@@ -82,9 +82,9 @@ public class MediaContentJob extends JobService {
         Log.i("MediaContentJob", "JOB STARTED!");
         mRunningParams = params;
         StringBuilder sb = new StringBuilder();
-        sb.append("Media content has changed:\n");
+        sb.append(getString(R.string.content_media_changed));
         if (params.getTriggeredContentAuthorities() != null) {
-            sb.append("Authorities: ");
+            sb.append(getString(R.string.content_authorities));
             boolean first = true;
             for (String auth : params.getTriggeredContentAuthorities()) {
                 if (first) {
@@ -101,7 +101,7 @@ public class MediaContentJob extends JobService {
                 }
             }
         } else {
-            sb.append("(No content)");
+            sb.append(getString(R.string.content_no_content));
         }
         Toast.makeText(this, sb.toString(), Toast.LENGTH_LONG).show();
         // We will emulate taking some time to do this work, so we can see batching happen.

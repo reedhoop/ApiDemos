@@ -29,4 +29,20 @@
 
     <string name="views_auto_complete_5_contacts_with_hint">Views/Auto Complete/5. Contacts with Hint</string>
 
+    <!-- Accessibility module contentDescription -->
+    <string name="accessibility_settings_button_cd">Accessibility settings</string>
+    <string name="accessibility_task_settings_button_cd">Task accessibility settings</string>
+
+    <!-- Animation module contentDescription -->
+    <string name="animation_photo_cd">Photo</string>
+    <string name="animation_title_image_cd">Title image</string>
+    <string name="animation_item_ball_cd">Ball image</string>
+    <string name="animation_item_block_cd">Block image</string>
+    <string name="animation_item_ducky_cd">Ducky image</string>
+    <string name="animation_item_jellies_cd">Jellies image</string>
+    <string name="animation_item_mug_cd">Mug image</string>
+    <string name="animation_item_pencil_cd">Pencil image</string>
+    <string name="animation_item_scissors_cd">Scissors image</string>
+    <string name="animation_item_woot_cd">Woot image</string>
+
 </resources>

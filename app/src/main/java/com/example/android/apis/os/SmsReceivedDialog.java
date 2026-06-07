@@ -84,7 +84,7 @@ public class SmsReceivedDialog extends Activity implements OnInitListener {
         case DIALOG_SHOW_MESSAGE:
             return new AlertDialog.Builder(this)
                     .setIcon(android.R.drawable.ic_dialog_email)
-                    .setTitle("Message Received")
+                    .setTitle(R.string.os_sms_message_received)
                     .setMessage(mFullBodyString)
                     .setPositiveButton(R.string.reply, new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int whichButton) {

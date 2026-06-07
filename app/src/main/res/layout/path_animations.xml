@@ -14,27 +14,27 @@
             <RadioButton android:id="@+id/named_components"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Named Components"/>
+                         android:text="@string/animation_named_components"/>
             <RadioButton android:id="@+id/property_components"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Property Components"/>
+                         android:text="@string/animation_property_components"/>
             <RadioButton android:id="@+id/multi_int"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Multi-int"/>
+                         android:text="@string/animation_multi_int"/>
             <RadioButton android:id="@+id/multi_float"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Multi-float"/>
+                         android:text="@string/animation_multi_float"/>
             <RadioButton android:id="@+id/named_setter"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Named Property"/>
+                         android:text="@string/animation_named_property"/>
             <RadioButton android:id="@+id/property_setter"
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content"
-                         android:text="Property"/>
+                         android:text="@string/animation_property"/>
         </RadioGroup>
     </ScrollView>
     <view class="com.example.android.apis.animation.PathAnimations$CanvasView"

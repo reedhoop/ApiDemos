@@ -75,4 +75,16 @@
 
     <string name="magnification_service_description">Allows the volume keys to control display magnification</string>
 
+    <!-- Task list labels -->
+    <string name="accessibility_task_take_out_trash">Take out Trash</string>
+    <string name="accessibility_task_do_laundry">Do Laundry</string>
+    <string name="accessibility_task_conquer_world">Conquer World</string>
+    <string name="accessibility_task_nap">Nap</string>
+    <string name="accessibility_task_do_taxes">Do Taxes</string>
+    <string name="accessibility_task_abolish_irs">Abolish IRS</string>
+    <string name="accessibility_task_tea_with_aunt_sharon">Tea with Aunt Sharon</string>
+
+    <!-- Accessibility announcement for task priority -->
+    <string name="accessibility_task_priority">Priority: %1$d</string>
+
 </resources>

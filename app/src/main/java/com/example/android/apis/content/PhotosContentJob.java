@@ -168,7 +168,7 @@ public class PhotosContentJob extends JobService {
                             if (dir.startsWith(DCIM_DIR)) {
                                 if (!haveFiles) {
                                     haveFiles = true;
-                                    sb.append("New photos:\n");
+                                    sb.append(getString(R.string.content_new_photos));
                                 }
                                 sb.append(cursor.getInt(PROJECTION_ID));
                                 sb.append(": ");
@@ -177,7 +177,7 @@ public class PhotosContentJob extends JobService {
                             }
                         }
                     } catch (SecurityException e) {
-                        sb.append("Error: no access to media!");
+                        sb.append(getString(R.string.content_no_media_access));
                     } finally {
                         if (cursor != null) {
                             cursor.close();
@@ -192,10 +192,10 @@ public class PhotosContentJob extends JobService {
             }
 
             if (rescanNeeded) {
-                sb.append("Photos rescan needed!");
+                sb.append(getString(R.string.content_photos_rescan_needed));
             }
         } else {
-            sb.append("(No photos content)");
+            sb.append(getString(R.string.content_no_photos_content));
         }
         Toast.makeText(this, sb.toString(), Toast.LENGTH_LONG).show();
 

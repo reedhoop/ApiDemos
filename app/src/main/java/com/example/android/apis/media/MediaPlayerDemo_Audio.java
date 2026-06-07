@@ -65,9 +65,7 @@ public class MediaPlayerDemo_Audio extends Activity {
                         Toast
                                 .makeText(
                                         MediaPlayerDemo_Audio.this,
-                                        "Please edit MediaPlayer_Audio Activity, "
-                                                + "and set the path variable to your audio file path."
-                                                + " Your audio file must be stored on sdcard.",
+                                        R.string.media_edit_audio_path,
                                         Toast.LENGTH_LONG).show();
 
                     }
@@ -75,7 +73,7 @@ public class MediaPlayerDemo_Audio extends Activity {
                     mMediaPlayer.setDataSource(path);
                     mMediaPlayer.setOnPreparedListener(mp -> {
                         mp.start();
-                        tx.setText("Playing audio...");
+                        tx.setText(R.string.media_playing_audio);
                     });
                     mMediaPlayer.prepareAsync();
                     break;
@@ -86,7 +84,7 @@ public class MediaPlayerDemo_Audio extends Activity {
                      */
                     mMediaPlayer = MediaPlayer.create(this, R.raw.test_cbr);
                     mMediaPlayer.start();
-                    tx.setText("Playing audio...");
+                    tx.setText(R.string.media_playing_audio);
                     break;
 
             }

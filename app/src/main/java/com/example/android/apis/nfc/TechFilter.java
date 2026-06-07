@@ -42,14 +42,14 @@ public class TechFilter extends Activity {
         Intent intent = getIntent();
         String action = intent.getAction();
         if (NfcAdapter.ACTION_TECH_DISCOVERED.equals(action)) {
-            mText.setText("Discovered tag " + ++mCount + " with intent: " + intent);
+            mText.setText(getString(R.string.nfc_discovered_tag, ++mCount, intent));
         } else {
-            mText.setText("Scan a tag");
+            mText.setText(R.string.nfc_scan_a_tag);
         }
     }
 
     @Override
     public void onNewIntent(Intent intent) {
-        mText.setText("Discovered tag " + ++mCount + " with intent: " + intent);
+        mText.setText(getString(R.string.nfc_discovered_tag, ++mCount, intent));
     }
 }

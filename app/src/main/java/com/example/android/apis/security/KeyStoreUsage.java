@@ -406,7 +406,7 @@ public class KeyStoreUsage extends Activity {
 
         @Override
         protected void onCancelled() {
-            mCipherText.setText("error!");
+            mCipherText.setText(R.string.keystore_error_msg);
             setKeyActionButtonsEnabled(true);
         }
     }
@@ -481,7 +481,7 @@ public class KeyStoreUsage extends Activity {
 
         @Override
         protected void onCancelled() {
-            mCipherText.setText("error!");
+            mCipherText.setText(R.string.keystore_error_msg);
             setKeyActionButtonsEnabled(true);
             mCipherText.setTextColor(getResources().getColor(android.R.color.primary_text_dark));
         }

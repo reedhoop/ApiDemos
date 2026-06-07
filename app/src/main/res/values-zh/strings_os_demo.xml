@@ -31,4 +31,16 @@
 
     <string name="os_triggersensors">操作系统/触发传感器</string>
 
+    <!-- SmsMessagingDemo -->
+    <string name="os_sms_enter_recipient">请输入消息收件人。</string>
+    <string name="os_sms_enter_body">请输入消息内容。</string>
+    <string name="os_sms_message_sent">消息已发送！</string>
+    <string name="os_sms_error">错误。</string>
+    <string name="os_sms_error_no_service">错误：无服务。</string>
+    <string name="os_sms_error_null_pdu">错误：空 PDU。</string>
+    <string name="os_sms_error_radio_off">错误：无线电已关闭。</string>
+
+    <!-- SmsReceivedDialog -->
+    <string name="os_sms_message_received">收到消息</string>
+
 </resources>

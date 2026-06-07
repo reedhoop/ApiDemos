@@ -53,7 +53,7 @@ public class TaskListView extends ListView {
         super.onInitializeAccessibilityEvent(record);
 
         int priority = (Integer) child.getTag();
-        String priorityStr = "Priority: " + priority;
+        String priorityStr = getContext().getString(R.string.accessibility_task_priority, priority);
         record.setContentDescription(priorityStr);
 
         event.appendRecord(record);

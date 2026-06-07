@@ -23,11 +23,11 @@
         android:orientation="horizontal">
         <Button android:id="@+id/schedule_media_job"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Schedule media job">
+            android:text="@string/content_schedule_media_job">
         </Button>
         <Button android:id="@+id/cancel_media_job"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Cancel media job">
+            android:text="@string/content_cancel_media_job">
         </Button>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent"
@@ -35,11 +35,11 @@
         android:orientation="horizontal">
         <Button android:id="@+id/schedule_photos_job"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Schedule photos job">
+            android:text="@string/content_schedule_photos_job">
         </Button>
         <Button android:id="@+id/cancel_photos_job"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Cancel photos job">
+            android:text="@string/content_cancel_photos_job">
         </Button>
     </LinearLayout>
 
@@ -48,7 +48,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:textAppearance="?android:attr/textAppearanceLarge"
-        android:text="Directly observed content changes:" />
+        android:text="@string/content_observed_changes" />
 
     <ScrollView android:layout_width="match_parent"
         android:layout_height="0dp"

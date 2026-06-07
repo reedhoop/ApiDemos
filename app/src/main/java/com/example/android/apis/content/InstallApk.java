@@ -74,19 +74,19 @@ public class InstallApk extends Activity {
     public void onActivityResult(int requestCode, int resultCode, Intent intent) {
         if (requestCode == REQUEST_INSTALL) {
             if (resultCode == Activity.RESULT_OK) {
-                Toast.makeText(this, "Install succeeded!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_install_succeeded, Toast.LENGTH_SHORT).show();
             } else if (resultCode == Activity.RESULT_CANCELED) {
-                Toast.makeText(this, "Install canceled!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_install_canceled, Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, "Install Failed!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_install_failed, Toast.LENGTH_SHORT).show();
             }
         } else if (requestCode == REQUEST_UNINSTALL) {
             if (resultCode == Activity.RESULT_OK) {
-                Toast.makeText(this, "Uninstall succeeded!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_uninstall_succeeded, Toast.LENGTH_SHORT).show();
             } else if (resultCode == Activity.RESULT_CANCELED) {
-                Toast.makeText(this, "Uninstall canceled!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_uninstall_canceled, Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, "Uninstall Failed!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.content_uninstall_failed, Toast.LENGTH_SHORT).show();
             }
         }
     }

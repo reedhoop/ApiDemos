@@ -123,7 +123,7 @@ public class InstallApkSessionApi extends Activity {
                     break;
 
                 case PackageInstaller.STATUS_SUCCESS:
-                    Toast.makeText(this, "Install succeeded!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.content_install_succeeded, Toast.LENGTH_SHORT).show();
                     break;
 
                 case PackageInstaller.STATUS_FAILURE:
@@ -133,11 +133,11 @@ public class InstallApkSessionApi extends Activity {
                 case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE:
                 case PackageInstaller.STATUS_FAILURE_INVALID:
                 case PackageInstaller.STATUS_FAILURE_STORAGE:
-                    Toast.makeText(this, "Install failed! " + status + ", " + message,
+                    Toast.makeText(this, getString(R.string.content_session_install_failed, status, message),
                             Toast.LENGTH_SHORT).show();
                     break;
                 default:
-                    Toast.makeText(this, "Unrecognized status received from installer: " + status,
+                    Toast.makeText(this, getString(R.string.content_session_unrecognized_status, status),
                             Toast.LENGTH_SHORT).show();
             }
         }

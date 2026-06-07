@@ -19,4 +19,10 @@
 
     <string name="hardware_consumer_ir">Hardware/Consumer IR</string>
 
+    <string name="hardware_no_ir_emitter">No IR Emitter found!</string>
+
+    <string name="hardware_ir_carrier_freqs">IR Carrier Frequencies:\n</string>
+
+    <string name="hardware_ir_freq_range">    %1$d - %2$d\n</string>
+
 </resources>

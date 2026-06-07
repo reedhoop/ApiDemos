@@ -46,20 +46,20 @@ public class ListFlipper extends Activity {
     private SeekBar mSeekBar;
 
     private static final String[] LIST_STRINGS_EN = new String[] {
-            "One",
-            "Two",
-            "Three",
-            "Four",
-            "Five",
-            "Six"
+            "One", // Demo: English list item
+            "Two", // Demo: English list item
+            "Three", // Demo: English list item
+            "Four", // Demo: English list item
+            "Five", // Demo: English list item
+            "Six" // Demo: English list item
     };
     private static final String[] LIST_STRINGS_FR = new String[] {
-            "Un",
-            "Deux",
-            "Trois",
-            "Quatre",
-            "Le Five",
-            "Six"
+            "Un", // Demo: French list item
+            "Deux", // Demo: French list item
+            "Trois", // Demo: French list item
+            "Quatre", // Demo: French list item
+            "Le Five", // Demo: French list item
+            "Six" // Demo: French list item
     };
 
     ListView mEnglishList;

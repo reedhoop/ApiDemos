@@ -12,6 +12,7 @@
                android:scaleType="centerCrop"
                android:transitionName="hero"
                android:onClick="clicked"
+               android:contentDescription="@string/animation_title_image_cd"
             />
     <LinearLayout android:layout_height="0px"
                   android:layout_width="match_parent"
@@ -23,7 +24,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Ducky"
+                  android:text="@string/animation_ducky"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -32,7 +33,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Woot!"
+                  android:text="@string/animation_woot"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -41,7 +42,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Ball"
+                  android:text="@string/animation_ball_label"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -50,7 +51,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Block"
+                  android:text="@string/animation_block_label"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -59,7 +60,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Jelly Bean"
+                  android:text="@string/animation_jelly_bean"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -68,7 +69,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Mug"
+                  android:text="@string/animation_mug"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -77,7 +78,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Pencil"
+                  android:text="@string/animation_pencil_label"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />
@@ -86,7 +87,7 @@
               android:background="#808080"/>
         <TextView android:layout_height="wrap_content"
                   android:layout_width="match_parent"
-                  android:text="Scissors"
+                  android:text="@string/animation_scissors_label"
                   android:textSize="30sp"
                   android:textColor="#FFF"
                 />

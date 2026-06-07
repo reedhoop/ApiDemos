@@ -26,26 +26,26 @@
         android:layout_weight="0"
         android:paddingBottom="4dip"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Demonstrates using the INSTALL_PACKAGE Intent to install an application."/>
+        android:text="@string/content_install_apk_description"/>
 
     <Button android:id="@+id/unknown_source"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Unknown Source">
+        android:text="@string/content_unknown_source">
     </Button>
 
     <Button android:id="@+id/my_source"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="My Source">
+        android:text="@string/content_my_source">
     </Button>
 
     <Button android:id="@+id/uninstall"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Uninstall">
+        android:text="@string/content_uninstall">
     </Button>
 
     <Button android:id="@+id/uninstall_result"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Uninstall w/Result">
+        android:text="@string/content_uninstall_with_result">
     </Button>
 
 </LinearLayout>

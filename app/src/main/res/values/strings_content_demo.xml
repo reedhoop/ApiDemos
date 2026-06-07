@@ -33,4 +33,87 @@
 
     <string name="process_text_send_description">Select a piece of text from this box to trigger the text selection action mode. In there, you will find \"ApiDemos\". That is because this app declares it can handle text processing intents. Try selecting that action to send the selected text to that activity and retrieve processed text back.</string>
 
+    <!-- ChangedContacts -->
+    <string name="content_contacts_db_created">Contacts database created.</string>
+    <string name="content_changed_since">Changed since %1$d</string>
+    <string name="content_deleted_since">Deleted since %1$d</string>
+    <string name="content_changes_since">%1$d change(s) since %2$d</string>
+    <string name="content_deletes_since">%1$d delete(s) since %2$d</string>
+
+    <!-- ClipboardSample -->
+    <string name="content_clip_null">NULL</string>
+    <string name="content_clip_no_data">(No data)</string>
+    <string name="content_clip_unknown_option">Unknown option: %1$d</string>
+    <string name="content_clip_null_clip">(NULL clip)</string>
+
+    <!-- DocumentsSample -->
+    <string name="content_allow_multiple">ALLOW_MULTIPLE</string>
+    <string name="content_local_only">LOCAL_ONLY</string>
+    <string name="content_open_doc_all">OPEN_DOC */*</string>
+    <string name="content_open_doc_image">OPEN_DOC image/*</string>
+    <string name="content_open_doc_audio_ogg">OPEN_DOC audio/ogg</string>
+    <string name="content_open_doc_text_msword">OPEN_DOC text/plain, application/msword</string>
+    <string name="content_create_doc_text">CREATE_DOC text/plain</string>
+    <string name="content_create_doc_image_png">CREATE_DOC image/png</string>
+    <string name="content_get_content_all">GET_CONTENT */*</string>
+    <string name="content_get_content_with_query">GET_CONTENT */* with content query \"FILE\"</string>
+    <string name="content_open_doc_tree">OPEN_DOC_TREE</string>
+    <string name="content_open_doc_tree_primary">OPEN_DOC_TREE primary volume initial uri</string>
+    <string name="content_open_doc_for_rename">OPEN_DOC */* for rename</string>
+    <string name="content_chooser_title">Kittens!</string>
+
+    <!-- ExternalStorage -->
+    <string name="content_picture_public_dir">Picture: getExternalStoragePublicDirectory</string>
+    <string name="content_picture_private_dir">Picture getExternalFilesDir</string>
+    <string name="content_file_private_dir">File getExternalFilesDir</string>
+
+    <!-- InstallApk -->
+    <string name="content_install_succeeded">Install succeeded!</string>
+    <string name="content_install_canceled">Install canceled!</string>
+    <string name="content_install_failed">Install Failed!</string>
+    <string name="content_uninstall_succeeded">Uninstall succeeded!</string>
+    <string name="content_uninstall_canceled">Uninstall canceled!</string>
+    <string name="content_uninstall_failed">Uninstall Failed!</string>
+
+    <!-- InstallApkSessionApi -->
+    <string name="content_session_install_failed">Install failed! %1$d, %2$s</string>
+    <string name="content_session_unrecognized_status">Unrecognized status received from installer: %1$d</string>
+
+    <!-- MediaContentJob -->
+    <string name="content_media_changed">Media content has changed:\n</string>
+    <string name="content_authorities">Authorities: </string>
+    <string name="content_no_content">(No content)</string>
+
+    <!-- PhotosContentJob -->
+    <string name="content_new_photos">New photos:\n</string>
+    <string name="content_no_media_access">Error: no access to media!</string>
+    <string name="content_photos_rescan_needed">Photos rescan needed!</string>
+    <string name="content_no_photos_content">(No photos content)</string>
+
+    <!-- ShareContent -->
+    <string name="content_select_share_target">Select share target</string>
+
+    <!-- Clipboard layout labels -->
+    <string name="content_data_type_label">Data type: </string>
+    <string name="content_mime_types_label">MIME types: </string>
+    <string name="content_data_content_label">Data content:</string>
+
+    <!-- InstallApk layout -->
+    <string name="content_install_apk_description">Demonstrates using the INSTALL_PACKAGE Intent to install an application.</string>
+    <string name="content_unknown_source">Unknown Source</string>
+    <string name="content_my_source">My Source</string>
+    <string name="content_uninstall">Uninstall</string>
+    <string name="content_uninstall_with_result">Uninstall w/Result</string>
+
+    <!-- InstallApkSessionApi layout -->
+    <string name="content_session_api_description">Demonstrates using the PackageInstaller\'s Session API to install an application.</string>
+    <string name="content_install">Install</string>
+
+    <!-- MediaContentObserver layout -->
+    <string name="content_schedule_media_job">Schedule media job</string>
+    <string name="content_cancel_media_job">Cancel media job</string>
+    <string name="content_schedule_photos_job">Schedule photos job</string>
+    <string name="content_cancel_photos_job">Cancel photos job</string>
+    <string name="content_observed_changes">Directly observed content changes:</string>
+
 </resources>

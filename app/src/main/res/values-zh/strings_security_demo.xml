@@ -46,4 +46,6 @@
 
     <string name="security_keystore">安全/密钥库</string>
 
+    <string name="keystore_error_msg">错误！</string>
+
 </resources>

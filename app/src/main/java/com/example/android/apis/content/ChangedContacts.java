@@ -37,6 +37,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.android.apis.R;
 import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
@@ -60,7 +61,7 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
     private BroadcastReceiver mReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            Toast toast = Toast.makeText(context, "Contacts database created.", Toast.LENGTH_SHORT);
+            Toast toast = Toast.makeText(context, R.string.content_contacts_db_created, Toast.LENGTH_SHORT);
             toast.show();
         }
     };
@@ -84,7 +85,7 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
         main.setOrientation(LinearLayout.VERTICAL);
 
         mChangeButton = new Button(this);
-        mChangeButton.setText("Changed since " + getLastTimestamp(0, PREF_KEY_CHANGE));
+        mChangeButton.setText(getString(R.string.content_changed_since, getLastTimestamp(0, PREF_KEY_CHANGE)));
         mChangeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -93,7 +94,7 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
         });
 
         mDeleteButton = new Button(this);
-        mDeleteButton.setText("Deleted since " + getLastTimestamp(0, PREF_KEY_DELETE));
+        mDeleteButton.setText(getString(R.string.content_deleted_since, getLastTimestamp(0, PREF_KEY_DELETE)));
         mDeleteButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -209,7 +210,7 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
 
         switch (cursorLoader.getId()) {
             case ID_CHANGE_LOADER:
-                mDisplayView.setText(data.getCount() + " change(s) since " + mSearchTime);
+                mDisplayView.setText(getString(R.string.content_changes_since, data.getCount(), mSearchTime));
                 mList.setAdapter(mChangeAdapter);
                 mChangeAdapter.swapCursor(data);
 
@@ -222,11 +223,11 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
                 }
                 if (timestamp > 0) {
                     saveLastTimestamp(timestamp, PREF_KEY_CHANGE);
-                    mChangeButton.setText("Changed since " + timestamp);
+                    mChangeButton.setText(getString(R.string.content_changed_since, timestamp));
                 }
                 break;
             case ID_DELETE_LOADER:
-                mDisplayView.setText(data.getCount() + " delete(s) since " + mSearchTime);
+                mDisplayView.setText(getString(R.string.content_deletes_since, data.getCount(), mSearchTime));
                 mList.setAdapter(mDeleteAdapter);
                 mDeleteAdapter.swapCursor(new DeleteCursorWrapper(data));
                 if (data.moveToNext()) {
@@ -236,7 +237,7 @@ public class ChangedContacts extends Activity implements LoaderManager.LoaderCal
                 }
                 if (timestamp > 0) {
                     saveLastTimestamp(timestamp, PREF_KEY_DELETE);
-                    mDeleteButton.setText("Deleted since " + timestamp);
+                    mDeleteButton.setText(getString(R.string.content_deleted_since, timestamp));
                 }
                 break;
         }

@@ -46,4 +46,6 @@
 
     <string name="security_keystore">Security/KeyStore</string>
 
+    <string name="keystore_error_msg">error!</string>
+
 </resources>

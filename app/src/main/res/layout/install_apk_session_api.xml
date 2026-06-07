@@ -25,11 +25,11 @@
         android:layout_weight="0"
         android:paddingBottom="4dip"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Demonstrates using the PackageInstaller's Session API to install an application."/>
+        android:text="@string/content_session_api_description"/>
 
     <Button android:id="@+id/install"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Install">
+        android:text="@string/content_install">
     </Button>
 
 </LinearLayout>

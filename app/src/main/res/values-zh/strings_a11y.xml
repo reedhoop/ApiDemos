@@ -29,4 +29,20 @@
 
     <string name="views_auto_complete_5_contacts_with_hint">视图/自动完成/5. 带提示的联系人</string>
 
+    <!-- Accessibility module contentDescription -->
+    <string name="accessibility_settings_button_cd">无障碍设置</string>
+    <string name="accessibility_task_settings_button_cd">任务无障碍设置</string>
+
+    <!-- Animation module contentDescription -->
+    <string name="animation_photo_cd">照片</string>
+    <string name="animation_title_image_cd">标题图片</string>
+    <string name="animation_item_ball_cd">球图片</string>
+    <string name="animation_item_block_cd">方块图片</string>
+    <string name="animation_item_ducky_cd">小鸭子图片</string>
+    <string name="animation_item_jellies_cd">软糖图片</string>
+    <string name="animation_item_mug_cd">马克杯图片</string>
+    <string name="animation_item_pencil_cd">铅笔图片</string>
+    <string name="animation_item_scissors_cd">剪刀图片</string>
+    <string name="animation_item_woot_cd">哇哦图片</string>
+
 </resources>

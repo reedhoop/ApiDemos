@@ -27,25 +27,25 @@
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Play"
+            android:text="@string/animation_play"
             android:id="@+id/startButton"
             />
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cancel"
+            android:text="@string/animation_cancel"
             android:id="@+id/cancelButton"
             />
         <Button
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="End"
+            android:text="@string/animation_end"
             android:id="@+id/endButton"
             />
         <CheckBox
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="End Immediately"
+            android:text="@string/animation_end_immediately"
             android:id="@+id/endCB"
             />
     </LinearLayout>
@@ -57,30 +57,30 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Sequencer Events:   "
+            android:text="@string/animation_sequencer_events"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Start   "
+            android:text="@string/animation_start_label"
             android:id="@+id/startText"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Repeat   "
+            android:text="@string/animation_repeat_label"
             android:id="@+id/repeatText"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cancel   "
+            android:text="@string/animation_cancel_label"
             android:id="@+id/cancelText"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="End"
+            android:text="@string/animation_end_label"
             android:id="@+id/endText"
             />
     </LinearLayout>
@@ -92,30 +92,30 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Animator Events:   "
+            android:text="@string/animation_animator_events"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Start   "
+            android:text="@string/animation_start_label"
             android:id="@+id/startTextAnimator"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Repeat   "
+            android:text="@string/animation_repeat_label"
             android:id="@+id/repeatTextAnimator"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cancel   "
+            android:text="@string/animation_cancel_label"
             android:id="@+id/cancelTextAnimator"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="End"
+            android:text="@string/animation_end_label"
             android:id="@+id/endTextAnimator"
             />
     </LinearLayout>

@@ -75,4 +75,16 @@
 
     <string name="magnification_service_description">允许音量键控制显示放大</string>
 
+    <!-- Task list labels -->
+    <string name="accessibility_task_take_out_trash">倒垃圾</string>
+    <string name="accessibility_task_do_laundry">洗衣服</string>
+    <string name="accessibility_task_conquer_world">征服世界</string>
+    <string name="accessibility_task_nap">小睡</string>
+    <string name="accessibility_task_do_taxes">报税</string>
+    <string name="accessibility_task_abolish_irs">废除国税局</string>
+    <string name="accessibility_task_tea_with_aunt_sharon">与莎伦阿姨喝茶</string>
+
+    <!-- Accessibility announcement for task priority -->
+    <string name="accessibility_task_priority">优先级：%1$d</string>
+
 </resources>

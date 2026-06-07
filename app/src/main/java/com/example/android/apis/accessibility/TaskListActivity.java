@@ -44,9 +44,13 @@ public class TaskListActivity extends ListActivity {
 
         // Hard-coded hand-waving here.
         boolean[] checkboxes = {true, true, false, true, false, false, false};
-        String[] labels = {"Take out Trash", "Do Laundry",
-                           "Conquer World", "Nap", "Do Taxes",
-                           "Abolish IRS", "Tea with Aunt Sharon" };
+        String[] labels = {getString(R.string.accessibility_task_take_out_trash),
+                           getString(R.string.accessibility_task_do_laundry),
+                           getString(R.string.accessibility_task_conquer_world),
+                           getString(R.string.accessibility_task_nap),
+                           getString(R.string.accessibility_task_do_taxes),
+                           getString(R.string.accessibility_task_abolish_irs),
+                           getString(R.string.accessibility_task_tea_with_aunt_sharon) };
 
         TaskAdapter myAdapter = new TaskAdapter(this, labels, checkboxes);
         this.setListAdapter(myAdapter);
