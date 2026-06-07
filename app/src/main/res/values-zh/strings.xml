@@ -1,0 +1,1558 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="activity_sample_code">API 演示</string>
+
+    <!-- =============================== -->
+    <!--  app/activity examples strings  -->
+    <!-- =============================== -->
+
+    <!-- The "color" attribute is an alias for "fgcolor" and was introduced in API level 18.  -->
+    <string name="styled_12_hour_clock">MM/<font color="red"><b>dd</b></font>/yy h<font color="#ffff0000"><sup><small>mm</small></sup></font><b>aa</b></string>
+    <string name="styled_24_hour_clock">MM/<font color="red"><b>dd</b></font>/yy k<font color="#ffff0000"><sup><small>mm</small></sup></font></string>
+
+    <string name="styled_12_hour_clock2">\'自定义字体：\' <font color="@android:color/primary_text_holo_dark" face="sans-serif-thin">MM/dd/yy h:mm aa</font></string>
+    <string name="styled_24_hour_clock2">\'自定义字体：\' <font color="@android:color/primary_text_holo_dark" face="sans-serif-thin">MM/dd/yy k:mm</font></string>
+
+    <string name="tabs_1_tab_1">标签1</string>
+    <string name="tabs_1_tab_2">标签2</string>
+    <string name="tabs_1_tab_3">标签3</string>
+
+    <string name="activity_hello_world">应用/Activity/<b>你好 <i>世界</i></b></string>
+    <string name="hello_world"><b>你好，<i>世界！</i></b></string>
+
+    <string name="activity_dialog">应用/Activity/对话框</string>
+    <string name="dialog_activity_text">演示如何使用 Theme.Dialog 主题使 Activity 看起来像对话框。
+            这里还包含大量文本，以展示文本换行（以及相应的窗口大小调整）在对话框中的效果。</string>
+    <string name="dialog_activity_add">添加内容</string>
+    <string name="dialog_activity_remove">移除内容</string>
+    <string name="activity_custom_dialog">应用/Activity/自定义对话框</string>
+    <string name="custom_dialog_activity_text">演示如何使用自定义 Theme.Dialog 主题使 Activity 看起来像自定义对话框，这里使用了一个丑陋的边框。</string>
+
+    <string name="activity_overscan">应用/Activity/过扫描</string>
+
+    <string name="quick_contacts_demo">应用/Activity/快捷联系人演示</string>
+
+    <string name="activity_wallpaper">应用/Activity/壁纸</string>
+    <string name="activity_setwallpaper">应用/Activity/设置壁纸</string>
+    <string name="set_wallpaper">设置壁纸</string>
+    <string name="randomize">随机</string>
+
+    <string name="activity_screen_orientation">应用/Activity/屏幕方向</string>
+    <string name="screen_orientation_summary">演示可用的屏幕方向模式。通常您需要在清单文件中设置所需的模式，而不是通过编程方式设置。</string>
+    <string name="screen_orientation">屏幕方向</string>
+
+    <string name="activity_picture_in_picture">应用/Activity/画中画</string>
+    <string name="activity_picture_in_picture_auto_pip_toggle">启用自动画中画</string>
+    <string name="activity_picture_in_picture_source_rect_hint_toggle">启用来源区域提示</string>
+    <string name="activity_picture_in_picture_seamless_resize_toggle">启用无缝缩放</string>
+    <string name="activity_picture_in_picture_enter_pip_on_back_toggle">返回时进入画中画</string>
+    <string name="activity_picture_in_picture_show_when_locked_toggle">锁屏时显示</string>
+    <string name="activity_picture_in_picture_placeholder_text">
+            此字符串在进入画中画动画期间应该是不可见的
+    </string>
+    <string name="enter_content_pip">进入内容画中画</string>
+    <string name="enter_picture_in_picture">手动进入画中画</string>
+    <string name="action_custom_close">关闭画中画</string>
+    <string name="action_move_to_back">画中画移至后台</string>
+    <string name="label_current_position">当前位置</string>
+    <string name="label_exit_position">退出位置</string>
+    <string name="label_position_start">开始</string>
+    <string name="label_position_end">结束</string>
+    <string name="label_aspect_ratio">宽高比</string>
+    <!-- List of aspect ratio to demo, we use Rational.parseRational to parse what's inside () -->
+    <string-array name="aspect_ratio_list">
+        <item>超宽 (21/9)</item>
+        <item>视频 (16/9)</item>
+        <item>正方形 (1/1)</item>
+        <item>视频通话 (9/16)</item>
+        <item>超高 (9/21)</item>
+    </string-array>
+
+    <string name="activity_keep_clear">应用/Activity/保持清晰区域</string>
+    <string name="keep_clear_property_set">
+        此视图已设置 android:preferKeepClear 属性。
+    </string>
+    <string name="keep_clear_set_prefer_keep_clear_toggle">
+        通过 setPreferKeepClear 将右下角视图设置为保持清晰区域；
+    </string>
+    <string name="keep_clear_set_bottom_right_rectangle_keep_clear_toggle">
+        通过 setPreferKeepClearRects 将右下角视图设置为保持清晰区域。
+    </string>
+    <string name="keep_clear_view_bottom_right">
+        使用开关将此区域变为保持清晰区域。
+    </string>
+
+    <string name="activity_max_aspect_ratio_square">应用/Activity/最大宽高比/1:1</string>
+    <string name="activity_max_aspect_ratio_16to9">应用/Activity/最大宽高比/16:9</string>
+    <string name="activity_max_aspect_ratio_any">应用/Activity/最大宽高比/任意</string>
+
+    <string name="activity_translucent">应用/Activity/半透明</string>
+    <string name="translucent_background">演示如何使 Activity 具有半透明背景，与背后的内容进行合成。</string>
+
+    <string name="activity_translucent_blur">应用/Activity/半透明模糊</string>
+
+    <string name="activity_animation">应用/Activity/动画</string>
+    <string name="activity_animation_msg">按下按钮以使用自定义动画启动 Activity。</string>
+    <string name="activity_animation_fade">淡入</string>
+    <string name="activity_animation_zoom">缩放</string>
+    <string name="activity_modern_animation_fade">现代淡入</string>
+    <string name="activity_modern_animation_zoom">现代缩放</string>
+    <string name="activity_scale_up_animation">放大</string>
+    <string name="activity_zoom_thumbnail_animation">缩略图缩放</string>
+    <string name="activity_no_animation">无动画</string>
+
+    <string name="activity_save_restore">应用/Activity/保存与恢复状态</string>
+    <string name="save_restore_msg">演示在 onSaveInstanceState() 和 onCreate() 中保存和恢复 Activity 状态。</string>
+    <string name="saves_state">此文本字段保存其状态：</string>
+    <string name="no_saves_state">此文本字段不保存其状态：</string>
+    <string name="initial_text">初始文本。</string>
+
+    <string name="soft_input_modes">应用/Activity/软键盘模式</string>
+    <string name="soft_input_modes_summary">展示不同软键盘模式如何影响因输入法导致的应用调整大小。</string>
+    <string name="soft_input_modes_label">调整模式：</string>
+    <string name="soft_input_modes_content">这是应用 UI 的一部分，可以调整大小以适应输入法。</string>
+    <string name="soft_input_modes_initial_text">文本编辑器。\n\n点击以显示输入法，这将导致窗口按请求调整大小。</string>
+
+    <string name="activity_persistent">应用/Activity/持久状态</string>
+    <string name="persistent_msg">演示使用 getPreferences(0).edit() 和 getPreferences(0) 实现持久化 Activity 状态。</string>
+
+    <string name="activity_recreate">应用/Activity/重建</string>
+    <string name="activity_recreate_msg">演示重建 Activity，使其以重大更改重新构建。在此示例中，主题已更改。</string>
+    <string name="recreate">重建</string>
+
+    <string name="activity_finish_affinity">应用/Activity/结束亲和性</string>
+
+    <string name="activity_receive_result">应用/Activity/接收结果</string>
+    <string name="pick_result">选择要发送的结果，或按返回键取消。</string>
+    <string name="corky">Corky</string>
+    <string name="violet">Violet</string>
+
+    <string name="activity_forwarding">应用/Activity/转发</string>
+    <string name="forwarding">按下按钮前进到下一个 Activity。此 Activity 将停止，因此返回时您将不再看到它。</string>
+    <string name="go">前往</string>
+    <string name="forward_target">按返回键，注意我们看不到上一个 Activity。</string>
+
+    <string name="activity_redirect">应用/Activity/重定向</string>
+    <string name="redirect_enter">按下按钮开始示例。下一个 Activity 将有条件地重定向到另一个 Activity 以收集用户数据。</string>
+    <string name="redirect_main">您现在看到主 Activity 正常运行，因为用户文本已设置为：</string>
+    <string name="clear_text">清除并退出</string>
+    <string name="new_text">新文本</string>
+    <string name="redirect_getter">输入主 Activity 将使用的文本。按返回键取消。</string>
+    <string name="apply">应用</string>
+
+    <string name="activity_presentation">应用/Activity/演示</string>
+    <string name="presentation_activity_text">此 Activity 演示如何使用 Presentation 和 DisplayManager 在其他显示器上显示内容。\n
+                  尝试连接辅助显示器并观察会发生什么。\n
+                  选择一个显示器将在其上打开一个 Presentation。</string>
+    <string name="presentation_show_all_displays">显示所有显示器</string>
+    <string name="presentation_photo_text">正在显示器 #%2$d: %3$s 上显示照片 #%1$d。</string>
+    <string name="presentation_info_text">信息</string>
+    <string name="presentation_display_id_text">显示器 #%1$d: %2$s</string>
+    <string name="presentation_alert_info_text">显示器 #%1$d 信息</string>
+    <string name="presentation_alert_dismiss_text">确定</string>
+
+    <string name="activity_presentation_with_media_router">应用/Activity/演示与媒体路由器</string>
+    <string name="presentation_with_media_router_activity_text">此 Activity 演示如何使用 Presentation 和 MediaRouter 根据当前选择的媒体路由在辅助显示器上自动显示内容。\n
+                  尝试连接辅助显示器并观察会发生什么。</string>
+    <string name="presentation_with_media_router_play_on">播放到...</string>
+    <string name="presentation_with_media_router_now_playing_locally">正在主显示器 \'%s\' 上播放。</string>
+    <string name="presentation_with_media_router_now_playing_remotely">正在辅助显示器 \'%s\' 上播放。</string>
+
+    <string name="activity_secure_window">应用/Activity/安全表面/安全窗口</string>
+    <string name="secure_window_activity_text">此 Activity 演示如何使 Activity 使用安全表面，使其内容仅在安全显示器上可见。
+            Activity 的窗口已标记 FLAG_SECURE 以使其使用安全表面。
+            因此，Activity 的内容不会出现在截图中，也不会镜像到非安全显示器。\n
+            \n
+            我是一个安全的 Activity！</string>
+
+    <string name="activity_secure_dialog">应用/Activity/安全表面/安全对话框</string>
+    <string name="secure_dialog_activity_text">此 Activity 演示如何使对话框使用安全表面，使其内容仅在安全显示器上可见。
+            对话框的窗口已标记 FLAG_SECURE 以使其使用安全表面。
+            因此，对话框的内容不会出现在截图中，也不会镜像到非安全显示器。</string>
+    <string name="secure_dialog_show_button">显示安全对话框</string>
+    <string name="secure_dialog_dialog_text">我是一个安全的对话框！</string>
+
+    <string name="activity_secure_surface_view">应用/Activity/安全表面/安全 Surface View</string>
+    <string name="secure_surface_view_activity_text">此 Activity 演示如何使 SurfaceView 使用安全表面，使其内容仅在安全显示器上可见。
+            SurfaceView 的窗口已使用 setSecure(true) 设置为安全表面。
+            因此，SurfaceView 的内容不会出现在截图中，也不会镜像到非安全显示器。</string>
+
+    <string name="fragment_alert_dialog">应用/Fragment/警告对话框</string>
+
+    <string name="fragment_arguments">应用/Fragment/参数</string>
+    <string name="fragment_arguments_msg">演示一个在运行时接收 Bundle 参数（右侧）或从布局属性获取参数（左侧）的 Fragment。</string>
+    <string name="fragment_arguments_embedded">来自属性</string>
+    <string name="fragment_arguments_embedded_land">仅横屏</string>
+
+    <string name="fragment_arguments_fragment_msg">演示两个使用参数实例化的嵌入 Fragment。</string>
+
+    <string name="fragment_custom_animations">应用/Fragment/自定义动画</string>
+
+    <string name="fragment_hide_show">应用/Fragment/隐藏和显示</string>
+
+    <string name="fragment_context_menu">应用/Fragment/上下文菜单</string>
+    <string name="fragment_context_menu_msg">Fragment 填充上下文菜单；长按按钮查看。</string>
+    <string name="long_press">长按我</string>
+
+    <string name="fragment_dialog">应用/Fragment/对话框</string>
+    <string name="show">显示</string>
+
+    <string name="fragment_dialog_or_activity">应用/Fragment/对话框或 Activity</string>
+    <string name="fragment_dialog_or_activity_msg">演示同一个 Fragment 作为对话框显示和嵌入 Activity 中显示。</string>
+    <string name="fragment_dialog_or_activity_inline">嵌入 Activity 中的 Fragment：</string>
+
+    <string name="fragment_layout">应用/Fragment/布局</string>
+
+    <string name="fragment_list_array">应用/Fragment/列表数组</string>
+
+    <string name="fragment_menu">应用/Fragment/菜单</string>
+    <string name="fragment_menu_msg">从两个 Fragment 构建菜单，允许您隐藏它们以将其移除。</string>
+    <string name="fragment1menu">显示 Fragment 1 菜单</string>
+    <string name="fragment2menu">显示 Fragment 2 菜单</string>
+
+    <string name="fragment_nesting_tabs">应用/Fragment/嵌套标签页</string>
+
+    <string name="fragment_retain_instance">应用/Fragment/保留实例</string>
+    <string name="fragment_retain_instance_msg">保留 Fragment 的当前进度；如果 Fragment 被重新创建则重新开始。</string>
+    <string name="restart">重新开始</string>
+
+    <string name="fragment_receive_result">应用/Fragment/接收结果</string>
+
+    <string name="fragment_stack">应用/Fragment/堆栈</string>
+    <string name="new_fragment">压入</string>
+    <string name="delete_fragment">弹出</string>
+
+    <string name="first">第一个</string>
+    <string name="last">最后一个</string>
+
+    <string name="fragment_tabs">应用/Fragment/标签页</string>
+
+    <string name="loader_cursor">应用/Loader/Cursor</string>
+
+    <string name="loader_retained">应用/Loader/保留</string>
+
+    <string name="loader_custom">应用/Loader/自定义</string>
+
+    <string name="loader_throttle">应用/Loader/节流</string>
+
+    <string name="activity_menu">应用/Activity/菜单</string>
+    <string name="open_menu">打开菜单</string>
+    <string name="close_menu">关闭菜单</string>
+    <string name="toggle_scenery">切换场景</string>
+    <string name="toggle_dogs">切换小狗</string>
+    <string name="long_click_for_context_menu">长按打开上下文菜单</string>
+
+    <string name="local_service_started">本地服务已启动</string>
+    <string name="local_service_stopped">本地服务已停止</string>
+    <string name="local_service_label">示例本地服务</string>
+
+    <string name="activity_local_service_controller">应用/Service/本地服务控制器</string>
+    <string name="local_service_controller">演示如何实现可按需启动和停止的持久服务。</string>
+    <string name="start_service">启动服务</string>
+    <string name="stop_service">停止服务</string>
+
+    <string name="activity_local_service_binding">应用/Service/本地服务绑定</string>
+    <string name="local_service_binding">演示如何连接持久服务。注意它会自动为您启动，并尝试与此和本地服务控制器之间的交互。</string>
+    <string name="bind_service">绑定服务</string>
+    <string name="unbind_service">解绑服务</string>
+    <string name="local_service_connected">已连接到本地服务</string>
+    <string name="local_service_disconnected">已与本地服务断开连接</string>
+
+    <string name="activity_messenger_service_binding">应用/Service/Messenger 服务</string>
+    <string name="messenger_service_binding">演示如何使用 Messenger 与远程服务通信。</string>
+
+    <string name="remote_service_started">远程服务已启动</string>
+    <string name="remote_service_stopped">远程服务已停止</string>
+    <string name="remote_service_label">示例远程服务</string>
+
+    <string name="activity_remote_service_controller">应用/Service/远程服务控制器</string>
+    <string name="remote_service_controller">演示如何实现在独立进程中运行的可按需启动和停止的持久服务。</string>
+
+    <string name="activity_remote_service_binding">应用/Service/远程服务绑定</string>
+    <string name="remote_service_binding">演示如何连接在另一个进程中运行的持久服务。使用终止按钮查看进程崩溃时会发生什么。</string>
+    <string name="kill_process">终止进程</string>
+    <string name="remote_service_connected">已连接到远程服务</string>
+    <string name="remote_service_disconnected">已与远程服务断开连接</string>
+    <string name="remote_service_unbind_disconn">因断开连接而解绑</string>
+    <string name="remote_call_failed">调用远程服务失败</string>
+
+    <string name="activity_remote_service_binding_options">应用/Service/远程服务绑定选项</string>
+
+    <string name="service_start_arguments_label">示例服务启动参数
+    </string>
+
+    <string name="activity_service_start_arguments_controller">应用/Service/服务启动参数控制器
+    </string>
+    <string name="service_start_arguments_controller">演示如何使用参数启动服务，并运行直到所有参数处理完毕。
+    </string>
+    <string name="start1_service">启动 \"One\" 不重传</string>
+    <string name="start2_service">启动 \"Two\" 不重传</string>
+    <string name="start3_service">启动 \"Three\" 带重传</string>
+    <string name="startfail_service">启动失败传递</string>
+    <string name="service_created">服务已创建。</string>
+    <string name="service_destroyed">服务已销毁。</string>
+
+    <string name="job_work_service_label">Job Work 服务</string>
+
+    <string name="activity_job_work_service">应用/Job/Job Work 服务控制器</string>
+    <string name="job_work_service_controller">演示如何将工作排入队列并由 Job 执行，在 Job 中运行工作直到所有工作完成。
+    </string>
+    <string name="enqueue1_job">排入 \"One\"</string>
+    <string name="enqueue2_job">排入 \"Two\"</string>
+    <string name="enqueue3_job">排入 \"Three\"</string>
+    <string name="job_service_created">JobService 已创建。</string>
+    <string name="job_service_destroyed">JobService 已销毁。</string>
+
+    <string name="foreground_service_started">服务正在前台运行</string>
+    <string name="foreground_service_label">示例前台服务</string>
+
+    <string name="activity_foreground_service_controller">应用/Service/前台服务控制器</string>
+    <string name="foreground_service_controller">演示如何在需要时实现前台运行的服务。</string>
+    <string name="start_service_foreground">启动前台服务</string>
+    <string name="start_service_foreground_wakelock">启动前台服务（带唤醒锁）</string>
+    <string name="start_service_background">启动后台服务</string>
+    <string name="start_service_background_wakelock">启动后台服务（带唤醒锁）</string>
+    <string name="start_service_foreground_2">启动前台服务 2</string>
+    <string name="start_service_foreground_2_alarm">通过闹钟启动前台服务 2</string>
+
+    <string name="activity_isolated_service_controller">应用/Service/隔离服务控制器</string>
+    <string name="isolated_service_controller">演示 android:isolatedProcess 与服务的使用。有两个服务，可以独立控制；它们将各自运行在自己的隔离进程中</string>
+    <string name="start_service_1">启动服务 1</string>
+    <string name="stop_service_1">停止服务 1</string>
+    <string name="bind_service_1">绑定服务 1</string>
+    <string name="start_service_2">启动服务 2</string>
+    <string name="stop_service_2">停止服务 2</string>
+    <string name="bind_service_2">绑定服务 2</string>
+    <string name="isolated_service_1_started">隔离服务 1 已启动</string>
+    <string name="isolated_service_1_stopped">隔离服务 1 已停止</string>
+    <string name="isolated_service_1_label">示例隔离服务 1</string>
+
+    <string name="one_shot_received">一次性闹钟已触发</string>
+    <string name="repeating_received">重复闹钟已触发</string>
+
+    <string name="activity_alarm_controller">应用/Alarm/闹钟控制器</string>
+    <string name="alarm_controller">演示如何安排和处理一次性及重复闹钟。</string>
+    <string name="one_shot_alarm">一次性闹钟</string>
+    <string name="one_shot_while_idle_alarm">一次性低功耗闹钟</string>
+    <string name="start_repeating_alarm">启动重复闹钟</string>
+    <string name="stop_repeating_alarm">停止重复闹钟</string>
+    <string name="one_shot_scheduled">一次性闹钟将在 30 秒后基于实时时钟触发。试试在那之前更改当前时间！</string>
+    <string name="repeating_scheduled">重复闹钟将在 15 秒后触发，之后每 15 秒触发一次，基于已用实时时钟</string>
+    <string name="repeating_unscheduled">重复闹钟已取消</string>
+
+    <string name="alarm_service_started">闹钟服务已开始运行</string>
+    <string name="alarm_service_finished">闹钟服务已结束运行</string>
+    <string name="alarm_service_label">示例闹钟服务</string>
+
+    <string name="activity_alarm_service">应用/Alarm/闹钟服务</string>
+    <string name="alarm_service">演示如何安排重复闹钟，通过服务启动长时间运行的操作。</string>
+    <string name="start_alarm_service">启动闹钟服务</string>
+    <string name="stop_alarm_service">停止闹钟服务</string>
+    <string name="alarm_service_scheduled">闹钟服务将立即运行，然后每 30 秒运行 15 秒</string>
+    <string name="alarm_service_unscheduled">闹钟服务已取消</string>
+
+    <string name="activity_local_sample">应用/Instrumentation/本地示例</string>
+    <string name="local_sample">演示一个针对我们自己类的 Instrumentation。注意此 Activity 将被终止，作为在其自身应用上启动 Instrumentation 的副作用。</string>
+
+    <string name="activity_contacts_filter">应用/Instrumentation/联系人过滤</string>
+    <string name="contacts_filter">演示一个 Instrumentation 包，启动联系人列表并模拟用户事件进行过滤。</string>
+
+    <string name="pick_image_label">应用/Activity/选择图片</string>
+    <string name="pick_image">选择图片</string>
+
+    <string name="short_notification_text">短通知</string>
+    <string name="long_notification_text">这是一条长通知。看，您可能需要多花一秒来阅读它。</string>
+    <string name="status_bar_notification_title">示例通知</string>
+
+    <string name="notifying_service_controller">此服务将在一分钟内每 5 秒更新一次状态栏通知</string>
+
+    <string name="notification_background_service">展示如何使用通知发送广播，并允许您即使应用在后台也能启动服务。</string>
+    <string name="notify_bg">发送通知</string>
+    <string name="notification_background_label">通知到后台</string>
+
+    <string name="activity_custom_title">应用/Activity/自定义标题</string>
+    <string name="custom_title_left">左边最好</string>
+    <string name="custom_title_right">右边总是对的</string>
+    <string name="custom_title_left_button">更改左侧</string>
+    <string name="custom_title_right_button">更改右侧</string>
+
+    <string name="activity_reorder">应用/Activity/重排 Activity</string>
+    <string name="reorder_on_launch">这是四个 Activity 序列中的第一个。第四个上的按钮将使用 Intent.FLAG_ACTIVITY_REORDER_TO_FRONT 标志将第二个 Activity 带到历史栈的前面。之后，返回浏览历史应从新排到最前面的第二个重排 Activity 开始，然后是第四个、第三个，最后是第一个。</string>
+    <string name="reorder_launch_two">前往第二个</string>
+    <string name="reorder_two_text">这是四个 Activity 序列中的第二个。</string>
+    <string name="reorder_launch_three">前往第三个</string>
+    <string name="reorder_three_text">这是四个 Activity 序列中的第三个。</string>
+    <string name="reorder_launch_four">前往第四个</string>
+    <string name="reorder_four_text">这是四个 Activity 序列中的最后一个。</string>
+    <string name="reorder_second_to_front">将第二个带到前面</string>
+
+    <string name ="activity_rotation_animation">应用/Activity/旋转动画</string>
+
+    <string name="menu_from_xml_title">应用/Menu/从 XML 填充</string>
+    <string name="menu_from_xml_instructions_press_menu">选择一个菜单资源并按菜单键。</string>
+    <string name="menu_from_xml_instructions_go_back">如果您想选择另一个菜单资源，请返回并重新运行此 Activity。</string>
+
+    <string name="voice_recognition">应用/语音识别</string>
+    <string name="supported_languages">支持的语言</string>
+    <string name="language_preference">设置中的语音搜索</string>
+
+    <string name="text_to_speech">应用/文字转语音</string>
+    <string name="again">再来一次</string>
+
+    <string name="app_update_received">ApiDemos 已更新！</string>
+
+    <!-- ============================== -->
+    <!--  app/content examples strings  -->
+    <!-- ============================== -->
+
+    <string name="activity_clipboard">内容/剪贴板/数据类型</string>
+    <string name="copy_text">复制文本</string>
+    <string name="copy_intent">复制 Intent</string>
+    <string name="copy_uri">复制 URI</string>
+    <string name="clip_type_prompt">剪辑类型</string>
+
+    <string name="activity_external_storage">内容/存储/外部存储</string>
+    <string name="create">创建</string>
+    <string name="delete">删除</string>
+
+    <string name="activity_styled_text">内容/Resources/<i>样式化</i> <b>文本</b></string>
+    <string name="styled_text_rsrc">从资源初始化：</string>
+    <string name="styled_text">普通，<b>粗体</b>，<i>斜体</i>，<b><i>粗斜体</i></b></string>
+    <string name="styled_text_prog">编程设置：</string>
+
+    <string name="activity_text_undo">内容/撤销</string>
+    <string name="text_undo_default_edit_msg">具有默认 Control-Z 撤销行为的 TextView。</string>
+    <string name="text_undo_set_text">设置文本</string>
+    <string name="text_undo_append_text">追加</string>
+    <string name="text_undo_insert_text">插入</string>
+    <string name="text_undo_undo_disabled_msg">已禁用撤销的 TextView。</string>
+    <string name="text_undo_length_limit_msg">具有长度限制 InputFilter 的 TextView。</string>
+    <string name="text_undo_credit_card_msg">带有 TextWatcher 的信用卡输入字段。</string>
+
+    <string name="activity_resources_layout_reference">内容/Resources/布局引用</string>
+    <string name="resources_layout_reference_description">展示如何编写布局资源引用，以便您可以定义同一实际 XML 定义的多种不同配置的布局资源。</string>
+    <string name="resources_layout_reference_default">默认布局</string>
+    <string name="resources_layout_reference_tablet">平板布局</string>
+
+    <string name="activity_resources_width_and_height">内容/Resources/宽度和高度</string>
+    <string name="resources_width_and_height_description">下面的布局使用 -wNNNdp 和 -hNNNdp 根据屏幕大小在不同版本之间选择。</string>
+
+    <string name="activity_resources_smallest_width">内容/Resources/最小宽度</string>
+    <string name="resources_smallest_width_description">下面的布局使用 -swNNNdp 根据屏幕大小在不同版本之间选择。</string>
+
+    <string name="activity_read_asset">内容/Assets/读取资源</string>
+
+    <string name="activity_themes">内容/Resources/主题</string>
+    <string name="activity_resources">内容/Resources/资源</string>
+
+    <string name="activity_pick_contact">内容/Provider/选择联系人</string>
+    <string name="pick_contact_msg">调用联系人应用选择各种类型的联系人数据。这些都不需要调用者持有 READ_CONTACTS 权限。</string>
+    <string name="pick_contact">选择联系人</string>
+    <string name="pick_person">选择人员</string>
+    <string name="pick_phone">选择电话</string>
+    <string name="pick_address">选择地址</string>
+
+    <string name="activity_share_content">内容/Provider/分享内容</string>
+    <string name="share_content_msg">通过授予对其 Content Provider 中特定 URI 的访问权限来分享应用的私有数据。</string>
+    <string name="share_image">分享图片</string>
+
+    <string name="activity_changed_contact">内容/Provider/变更的联系人</string>
+
+    <string name="activity_media_content_observer">内容/Provider/媒体内容观察者</string>
+
+    <string name="activity_install_apk">内容/包/安装 Apk</string>
+    <string name="activity_install_apk_session_api">内容/包/使用 Session API 安装 Apk</string>
+
+    <string name="ir_send">发送红外</string>
+    <string name="ir_get_freqs">获取载波频率</string>
+
+    <string name="activity_documents">内容/存储/文档</string>
+
+    <!-- ============================== -->
+    <!--  app/intents examples strings     -->
+    <!-- ============================== -->
+
+    <string name="activity_intents">应用/Activity/Intent</string>
+    <string name="intents">启动各种 Intent 的示例。</string>
+    <string name="get_music">获取音乐</string>
+    <string name="get_image">获取图片</string>
+    <string name="get_stream">获取流</string>
+
+    <!-- ============================== -->
+    <!--  app/intents activity flags examples strings     -->
+    <!-- ============================== -->
+
+    <string name="activity_intent_activity_flags">应用/Activity/Intent Activity 标志</string>
+    <string name="intent_activity_flags">各种 Intent Activity 标志的使用示例。</string>
+    <string name="flag_activity_clear_task">FLAG_ACTIVITY_CLEAR_TASK</string>
+    <string name="flag_activity_clear_task_pi">FLAG_ACTIVITY_CLEAR_TASK (PI)</string>
+
+    <!-- =================================== -->
+    <!--  app/notification examples strings  -->
+    <!-- =================================== -->
+
+    <string name="short_notification">短通知。</string>
+    <string name="long_notification">长通知。</string>
+    <string name="short_top_notification">短顶部。</string>
+    <string name="short_bottom_notification">短底部。</string>
+    <string name="short_center_notification">短居中。</string>
+    <string name="short_left_notification">短左侧。</string>
+    <string name="short_right_notification">短右侧。</string>
+    <string name="custom_notification">自定义通知：</string>
+    <string name="custom_notification_button">带按钮</string>
+
+    <string name="status_bar_notifications_icons_only">仅图标</string>
+    <string name="status_bar_notifications_icons_and_marquee">图标和跑马灯</string>
+    <string name="status_bar_notifications_remote_views">在气泡中使用远程视图</string>
+    <string name="status_bar_notifications_defaults">在适用处使用默认值</string>
+    <string name="status_bar_notifications_happy">:-)</string>
+    <string name="status_bar_notifications_ok">:-|</string>
+    <string name="status_bar_notifications_sad">:-(</string>
+    <string name="status_bar_notifications_happy_message">我很开心</string>
+    <string name="status_bar_notifications_ok_message">我还可以</string>
+    <string name="status_bar_notifications_sad_message">我很伤心</string>
+    <string name="status_bar_notifications_clear">清除通知</string>
+    <string name="status_bar_notifications_mood_title">心情环</string>
+    <string name="status_bar_notifications_default_sound">声音</string>
+    <string name="status_bar_notifications_default_vibrate">振动</string>
+    <string name="status_bar_notifications_default_all">全部</string>
+
+    <!-- ============================== -->
+    <!--  app/dialog examples strings  -->
+    <!-- ============================== -->
+
+    <string name="activity_alert_dialog">应用/警告对话框</string>
+    <string name="alert_dialog_two_buttons">带消息的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons_old_school">传统主题的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons_holo_light">Holo Light 主题的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons_default_light">DeviceDefault Light 主题的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons_default_dark">DeviceDefault 主题的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons2">带长消息的确定取消对话框</string>
+    <string name="alert_dialog_two_buttons2ultra">带超长消息的确定取消对话框</string>
+    <string name="alert_dialog_select_button">列表对话框</string>
+    <string name="alert_dialog_single_choice">单选列表</string>
+    <string name="alert_dialog_multi_choice">重复闹钟</string>
+    <string name="alert_dialog_multi_choice_cursor">发送来电至语音信箱</string>
+    <string name="alert_dialog_progress_button">进度条对话框</string>
+    <string name="alert_dialog_progress_spinner_button">进度旋转对话框</string>
+    <string name="alert_dialog_text_entry">文本输入对话框</string>
+    <string name="alert_dialog_username">名称：</string>
+    <string name="alert_dialog_password">密码：</string>
+    <string name="alert_dialog_two_buttons_title">
+        Lorem ipsum dolor sit aie consectetur adipiscing\nPlloaso mako nuto
+        siwuf cakso dodtos anr koop.
+    </string>
+    <string name="alert_dialog_two_buttons_msg">标题</string>
+    <string name="alert_dialog_two_buttons2_msg">
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg
+    </string>
+    <string name="alert_dialog_two_buttons2ultra_msg">
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+        Plloaso mako nuto siwuf cakso dodtos anr koop a
+        cupy uf cak vux noaw yerw phuno. Whag schengos, uf efed, quiel
+        ba mada su otrenzr.\n\nSwipontgwook proudgs hus yag su ba dagarmidad.
+        Plasa maku noga wipont trenzsa schengos ent kaap zux comy.\n\nWipont trenz
+        kipg naar mixent phona. Cak pwico siructiun
+        ruous nust apoply tyu cak Uhex sisulutiun munityuw uw dseg\n\n
+    </string>
+    <string name="alert_dialog_ok">确定</string>
+    <string name="alert_dialog_hide">隐藏</string>
+    <string name="alert_dialog_something">某事</string>
+    <string name="alert_dialog_cancel">取消</string>
+    <string name="alert_dialog_progress_text1">34<xliff:g id="percent">%</xliff:g></string>
+    <string name="alert_dialog_progress_text2">145/305 KB</string>
+
+    <string name="select_dialog">标题</string>
+    <string name="select_dialog_show">列表对话框</string>
+
+    <!-- ============================== -->
+    <!--  app/menu examples strings     -->
+    <!-- ============================== -->
+
+    <string name="last_most_often">最后最频繁</string>
+    <string name="middle_most_often">中间最频繁</string>
+    <string name="first_most_often">第一个最频繁</string>
+    <string name="last_least_often">最后最不频繁</string>
+    <string name="middle_least_often">中间最不频繁</string>
+    <string name="first_least_often">第一个最不频繁</string>
+    <string name="item_1">项目 1</string>
+    <string name="item_2">项目 2</string>
+    <string name="item_3">项目 3</string>
+    <string name="browser_visibility">浏览器可见性</string>
+    <string name="browser_refresh">刷新</string>
+    <string name="browser_bookmark">书签</string>
+    <string name="email_visibility">电子邮件可见性</string>
+    <string name="email_reply">回复</string>
+    <string name="email_forward">转发</string>
+    <string name="jump">跳跃</string>
+    <string name="dive">潜水</string>
+
+    <!-- ============================== -->
+    <!--  app/search examples strings  -->
+    <!-- ============================== -->
+
+    <string name="search_invoke">应用/搜索/调用搜索</string>
+    <string name="msg_search">此 Activity 展示了几种调用搜索的不同方式，并插入上下文特定数据供搜索 Activity 使用。</string>
+    <string name="search_sect_invocation">调用搜索的方式</string>
+    <string name="label_onsearchrequested">onSearchRequested()</string>
+    <string name="search_sect_options">可选搜索参数</string>
+    <string name="label_search_query_prefill">"预填查询："</string>
+    <string name="label_search_query_appdata">"应用数据："</string>
+
+    <string name="search_query_results">应用/搜索/查询搜索结果</string>
+    <string name="msg_search_results">此 Activity 通过 ACTION_SEARCH Intent 接收查询字符串。在完整实现中，您将使用查询字符串从数据源选择结果，并将结果列表呈现给用户。</string>
+    <string name="label_search_query">"查询字符串："</string>
+    <string name="label_search_appdata">"查询应用数据："</string>
+    <string name="label_search_deliveredby">"Activity 方法："</string>
+
+    <string name="search_label">搜索演示</string>
+    <string name="search_hint">搜索演示提示</string>
+
+    <!-- ================================ -->
+    <!--  app/shortcuts examples strings  -->
+    <!-- ================================ -->
+
+    <string name="shortcuts">应用/启动器快捷方式</string>
+    <string name="sample_shortcuts">ApiDemos</string>
+    <string name="shortcut_name">示例</string>
+
+    <string name="msg_launcher_shortcuts">此 Activity 为启动器（主屏幕）创建快捷方式，并接收来自这些快捷方式的 Intent。要试用，请返回启动器并长按以创建快捷方式。</string>
+    <string name="label_intent">Intent：</string>
+
+    <!-- ============================== -->
+    <!--  app/device policies examples strings     -->
+    <!-- ============================== -->
+
+    <!-- Manifest strings -->
+    <string name="activity_sample_device_admin">应用/设备管理员</string>
+    <string name="sample_device_admin">示例设备管理员</string>
+    <string name="sample_device_admin_description">编写 DeviceAdmin 类的示例代码。此实现提供了一个 UI（在 ApiDemos 中），供您直接控制 DeviceAdmin 对系统执行的操作。</string>
+
+    <string name="sample_device_admin2">虚拟设备管理员</string>
+    <string name="sample_device_admin_description2">虚拟设备管理员</string>
+
+    <!-- Strings used in preference headers and preference definitions -->
+    <string name="header_general">常规</string>
+    <string name="header_quality">密码质量</string>
+    <string name="header_expiration">密码过期</string>
+    <string name="header_lock_wipe">锁屏 / 清除数据</string>
+    <string name="header_encryption">加密</string>
+
+    <string name="enable_admin">启用管理员</string>
+    <string name="device_capabilities_category">设备功能</string>
+    <string name="disable_camera">禁用所有设备摄像头</string>
+    <string name="disable_keyguard_widgets">禁用锁屏小部件</string>
+    <string name="disable_keyguard_secure_camera">禁用锁屏安全相机</string>
+    <string name="disable_keyguard_notifications">禁用锁屏通知</string>
+    <string name="disable_keyguard_unredacted_notifications">禁用锁屏未删减通知</string>
+    <string name="disable_keyguard_trust_agents">禁用锁屏 Trust Agent</string>
+    <string name="disable_keyguard_fingerprint">禁用锁屏指纹</string>
+    <string name="disable_keyguard_remote_input">禁用锁屏远程输入</string>
+    <string name="keyguard_widgets_disabled">锁屏小部件已禁用</string>
+    <string name="keyguard_widgets_enabled">锁屏小部件已启用</string>
+    <string name="keyguard_secure_camera_disabled">锁屏安全相机已禁用</string>
+    <string name="keyguard_secure_camera_enabled">锁屏安全相机已启用</string>
+    <string name="keyguard_secure_notifications_disabled">锁屏通知已禁用</string>
+    <string name="keyguard_secure_notifications_enabled">锁屏通知已启用</string>
+    <string name="keyguard_unredacted_notifications_disabled">锁屏未删减通知已禁用</string>
+    <string name="keyguard_unredacted_notifications_enabled">锁屏未删减通知已启用</string>
+    <string name="keyguard_trust_agents_disabled">锁屏 Trust Agent 已禁用</string>
+    <string name="keyguard_trust_agents_enabled">锁屏 Trust Agent 已启用</string>
+    <string name="keyguard_fingerprint_disabled">锁屏指纹已禁用</string>
+    <string name="keyguard_fingerprint_enabled">锁屏指纹已启用</string>
+    <string name="keyguard_remote_input_disabled">锁屏远程输入已禁用</string>
+    <string name="keyguard_remote_input_enabled">锁屏远程输入已启用</string>
+    <string name="camera_disabled">设备摄像头已禁用</string>
+    <string name="camera_enabled">设备摄像头已启用</string>
+    <string name="password_controls_category">密码控制</string>
+    <string name="set_password_user">设置密码（用户）</string>
+    <string name="set_password_api">设置密码（通过 API）</string>
+    <string name="set_password_api_dialog">将屏幕锁定密码设置为</string>
+    <string name="password_quality_category">密码质量</string>
+    <string name="password_quality">密码质量</string>
+    <string name="password_minimum_length">最小长度</string>
+    <string name="password_minimum_letters">最少字母数</string>
+    <string name="password_minimum_numeric">最少数字数</string>
+    <string name="password_minimum_lower_case">最少小写字母数</string>
+    <string name="password_minimum_upper_case">最少大写字母数</string>
+    <string name="password_minimum_symbols">最少符号数</string>
+    <string name="password_minimum_non_letter">最少非字母数</string>
+    <string name="password_expiration_category">密码历史 / 过期</string>
+    <string name="password_history_depth">密码历史深度</string>
+    <string name="password_expiration_timeout">密码过期超时（分钟）</string>
+    <string name="password_expiration_status">密码过期状态</string>
+    <string name="lock_wipe_category">锁屏 / 清除数据</string>
+    <string name="maximum_lock_time">最长锁屏时间（分钟）</string>
+    <string name="maximum_password_fails">本地清除数据的最大密码失败次数</string>
+    <string name="lock_screen">立即锁屏</string>
+    <string name="wipe_data">清除数据</string>
+    <string name="wipe_data_summary">清除内部数据，类似于恢复出厂设置</string>
+    <string name="wipe_all_data">清除所有数据</string>
+    <string name="wipe_all_data_summary">清除内部数据和外部存储</string>
+    <string name="encryption_category">加密</string>
+    <string name="require_encryption">要求加密</string>
+    <string name="activate_encryption">激活加密</string>
+
+    <string name="trust_agent_category">Trust Agent 功能</string>
+    <string name="set_trust_agent_component_name">已启用的组件名称</string>
+    <string name="set_trust_agent_feature_list">已启用的功能（逗号分隔）</string>
+
+    <!-- Strings used by DeviceAdminSample controller code -->
+    <string name="password_sufficient">当前密码符合策略要求</string>
+    <string name="password_insufficient">当前密码不符合策略要求</string>
+    <string name="monkey_reset_password">你不能重置我的密码，你是一只猴子！</string>
+    <string name="monkey_lock_screen">你不能锁定我的屏幕，你是一只猴子！</string>
+    <string name="monkey_encryption">你不能启动加密，你是一只猴子！</string>
+    <string name="monkey_wipe_data">你不能清除我的数据，你是一只猴子！</string>
+    <string name="monkey_ok">我认输了</string>
+    <string name="reset_password_warning">
+        您刚刚将屏幕锁定密码重置为 \"%1$s\""</string>
+    <string name="reset_password_ok">别忘了它</string>
+    <string name="add_admin_extra_app_text">
+        解释为什么需要添加此管理员的附加文本。</string>
+    <string name="status_local_global">本地=%1$s / 全局=%2$s</string>
+    <string name="status_device_encryption">设备加密状态=%1$s</string>
+    <string name="status_days_hours_minutes">%1$s天 %2$s时 %3$s分</string>
+    <string name="number_format_warning">错误的值 \"%1$s\""</string>
+    <string name="wipe_warning_first">这将清除您的所有数据。您确定吗？</string>
+    <string name="wipe_warning_first_ok">是</string>
+    <string name="wipe_warning_first_no">否</string>
+    <string name="wipe_warning_second">这不是测试。这真的会清除您的所有数据！
+        您真的绝对确定吗？</string>
+    <string name="wipe_warning_second_full">这不是测试。这真的会清除您的所有数据，包括外部存储！您真的绝对确定吗？</string>
+    <string name="wipe_warning_second_ok">轰！</string>
+    <string name="wipe_warning_second_no">哎呀，快跑！</string>
+    <string name="encryption_not_supported">此设备不支持加密。</string>
+    <string name="encryption_not_supported_ok">确定</string>
+    <string name="encryption_status_unknown">未知</string>
+    <string name="encryption_status_unsupported">不支持</string>
+    <string name="encryption_status_inactive">未激活</string>
+    <string name="encryption_status_activating">正在激活</string>
+    <string name="encryption_status_active">已激活</string>
+    <string name="expiration_status_none">无</string>
+    <string name="expiration_status_past">密码已于 %1$s 前过期</string>
+    <string name="expiration_status_future">密码将于 %1$s 后过期</string>
+
+    <!-- Strings used by the sample DeviceAdminReceiver -->
+    <string name="admin_receiver_status">示例设备管理员：%1$s</string>
+    <string name="admin_receiver_status_enabled">已启用</string>
+    <string name="admin_receiver_status_disabled">已禁用</string>
+    <string name="admin_receiver_status_pw_changed">密码已更改</string>
+    <string name="admin_receiver_status_pw_failed">密码输入失败</string>
+    <string name="admin_receiver_status_pw_succeeded">密码输入成功</string>
+    <string name="admin_receiver_status_disable_warning">
+        这是一条可选消息，用于警告用户关于禁用的信息。</string>
+
+    <!-- ============================== -->
+    <!--  app/voice recognition examples strings  -->
+    <!-- ============================== -->
+
+    <string name="voice_recognition_prompt">此 Activity 演示语音识别 API。</string>
+    <string name="speak_button">说话！</string>
+    <string name="voice_recognition_results">结果：</string>
+
+    <!-- ================================= -->
+    <!--  app/action bar examples strings  -->
+    <!-- ================================= -->
+
+    <string name="action_bar_mechanics">应用/操作栏/操作栏机制</string>
+    <string name="action_bar_usage">应用/操作栏/操作栏使用</string>
+    <string name="action_bar_tabs">应用/操作栏/操作栏标签页</string>
+    <string name="action_bar_settings_action_provider">应用/操作栏/Action Provider/设置 Action Provider</string>
+    <string name="action_bar_share_action_provider">应用/操作栏/Action Provider/分享 Action Provider</string>
+    <string name="action_bar_settings_action_provider_no_handling">避免了在 onOptionsItemSelected 中的处理</string>
+
+    <string name="action_bar_search">搜索</string>
+    <string name="action_bar_add">添加</string>
+    <string name="action_bar_edit">编辑</string>
+    <string name="action_bar_share">分享</string>
+    <string name="action_bar_sort">排序</string>
+    <string name="action_bar_sort_alpha">按字母顺序</string>
+    <string name="action_bar_sort_size">按大小</string>
+    <string name="action_bar_share_with">分享给...</string>
+    <string name="action_bar_settings">设置</string>
+
+    <string name="action_bar_display_options">应用/操作栏/显示选项</string>
+    <string name="toggle_home_as_up">DISPLAY_HOME_AS_UP</string>
+    <string name="toggle_show_home">DISPLAY_SHOW_HOME</string>
+    <string name="toggle_use_logo">DISPLAY_USE_LOGO</string>
+    <string name="toggle_show_title">DISPLAY_SHOW_TITLE</string>
+    <string name="toggle_show_custom">DISPLAY_SHOW_CUSTOM</string>
+    <string name="toggle_navigation">导航</string>
+    <string name="cycle_custom_gravity">循环自定义视图重力</string>
+    <string name="toggle_visibility">切换可见性</string>
+    <string name="toggle_system_ui">切换系统 UI</string>
+
+    <string name="display_options_custom_button">自定义视图！</string>
+    <string name="display_options_menu_item">菜单项</string>
+
+    <string name="btn_add_tab">添加新标签页</string>
+    <string name="btn_remove_tab">移除最后一个标签页</string>
+    <string name="btn_toggle_tabs">切换标签页模式</string>
+    <string name="btn_remove_all_tabs">移除所有标签页</string>
+
+    <string name="action_bar_navigation">应用/操作栏/操作栏导航</string>
+    <string name="action_bar_navigation_msg">演示在涉及操作栏的应用中各种导航方式。此 Activity 已作为应用任务的根启动。</string>
+    <string name="btn_newactivity">任务内新 Activity</string>
+    <string name="btn_newdoc">新文档</string>
+
+    <string name="action_bar_navigation_target">应用导航子页面</string>
+    <string name="action_bar_navigation_target_msg">这是一个由应用启动的子 Activity。它可能在应用的主任务或其他任务中。按操作栏上的向上按钮在应用的层级中向上导航，无论此 Activity 出现在哪里。</string>
+
+    <!-- ================================= -->
+    <!--  app/print print examples strings  -->
+    <!-- ================================= -->
+
+    <string name="print_bitmap">应用/打印/打印位图</string>
+    <string name="print_html_from_screen">应用/打印/从屏幕打印 HTML</string>
+    <string name="print_html_off_screen">应用/打印/离屏打印 HTML</string>
+    <string name="print_custom_content">应用/打印/打印自定义布局</string>
+    <string name="print">打印</string>
+    <string name="print_html_off_screen_msg">从溢出菜单可以打印一些离屏内容。</string>
+    <string name="android_logo">Android 标志</string>
+
+    <!-- ============================ -->
+    <!--  graphics examples strings  -->
+    <!-- ============================ -->
+
+    <string name="hide_me">隐藏我！</string>
+
+    <string name="density_title">密度：未知屏幕</string>
+    <string name="camera_alert">设备只有一个摄像头！</string>
+    <string name="switch_cam">切换摄像头</string>
+    <string name="draggable_card">可拖动卡片</string>
+
+    <string name="enable_tilt">启用倾斜</string>
+    <string name="enable_shading">启用着色</string>
+    <string name="select_shape">选择形状</string>
+
+    <!-- ============================ -->
+    <!--  media examples strings  -->
+    <!-- ============================ -->
+
+    <string name="local_video">播放本地视频文件</string>
+    <string name="stream_video">播放流媒体视频</string>
+    <string name="local_audio">播放本地音频文件</string>
+    <string name="res_audio">播放资源中的音频</string>
+    <string name="screen_sharing_toggle">切换屏幕共享</string>
+
+    <!-- =========================== -->
+    <!-- os examples strings    -->
+    <!-- =========================== -->
+    <string name="no_sig_motion">未检测到显著运动传感器</string>
+    <string name="sig_motion">已检测到显著运动传感器</string>
+    <string name="sig_motion_enabled">显著运动传感器已启用</string>
+    <string name="sig_motion_auto_disabled">显著运动传感器已自动禁用</string>
+
+    <!-- ============================ -->
+    <!--  views examples strings  -->
+    <!-- ============================ -->
+
+    <string name="linear_layout_8_vertical">垂直</string>
+    <string name="linear_layout_8_horizontal">水平</string>
+    <string name="linear_layout_8_top">顶部</string>
+    <string name="linear_layout_8_middle">中间</string>
+    <string name="linear_layout_8_bottom">底部</string>
+    <string name="linear_layout_8_left">左侧</string>
+    <string name="linear_layout_8_center">居中</string>
+    <string name="linear_layout_8_right">右侧</string>
+    <string name="linear_layout_10_from">从：</string>
+    <string name="linear_layout_10_to">到：</string>
+    <string name="radio_group_snack">零食</string>
+    <string name="radio_group_selection">"您已选择："</string>
+    <string name="radio_group_none">（无）</string>
+    <string name="table_layout_7_quit">退出</string>
+    <string name="table_layout_7_ctrlq">Ctrl-Q</string>
+    <string name="table_layout_8_quit">退出</string>
+    <string name="table_layout_8_ctrlq">Ctrl-Q</string>
+
+    <string name="seekbar_tracking_on">跟踪开启</string>
+    <string name="seekbar_tracking_off">跟踪关闭</string>
+    <string name="seekbar_from_touch">来自触摸</string>
+
+    <string name="enabled">已启用</string>
+
+    <string name="ratingbar_rating">评分：</string>
+
+    <string name="popup_menu_search">搜索</string>
+    <string name="popup_menu_add">添加</string>
+    <string name="popup_menu_edit">编辑</string>
+    <string name="popup_menu_share">分享</string>
+    <string name="popup_menu_button">弹出菜单！</string>
+
+    <string name="secure_view_description">
+        此 Activity 演示一个检测自身何时可能被其他窗口遮挡的视图。
+    </string>
+    <string name="secure_view_step1_heading">先点击我：</string>
+    <string name="secure_view_step1_detail">
+        弹出一个 Toast，它会覆盖并遮挡此窗口，试图欺骗您点击红色大按钮。别点！
+    </string>
+    <string name="secure_view_step2_heading">未过滤演示：</string>
+    <string name="secure_view_step2_detail">
+        此按钮不做任何过滤。当 Toast 可见并伪造视图时，此按钮仍会正常工作。小心！
+    </string>
+    <string name="secure_view_step3_heading">内置过滤演示：</string>
+    <string name="secure_view_step3_detail">
+        此按钮使用框架通过 android:filterTouchesWhenObscured 属性提供的内置安全触摸过滤。当 Toast 可见时，此按钮将不可操作。
+    </string>
+    <string name="secure_view_step4_heading">自定义过滤演示：</string>
+    <string name="secure_view_step4_detail">
+        此按钮使用触摸监听器过滤触摸事件，检查 MotionEvent 标志并警告用户。当 Toast 可见时触摸此按钮将显示一条消息。
+    </string>
+
+    <string name="secure_view_pop_toast">弹出 Toast</string>
+    <string name="secure_view_button">别点！会扣钱的！</string>
+    <string name="secure_view_action_dialog_title">糟糕！</string>
+    <string name="secure_view_action_dialog_dismiss">哎呀...</string>
+    <string name="secure_view_caught_dialog_title">得救了！</string>
+    <string name="secure_view_caught_dialog_message">
+        小心！似乎有另一个窗口部分遮挡了此窗口...
+        可能会发生无法言喻的可怕事情。
+    </string>
+    <string name="secure_view_caught_dialog_dismiss">呼！</string>
+
+    <string name="secure_view_overlay_description">一个 Toast！一个 Toast！</string>
+    <string name="secure_view_overlay_button1">完全安全，相信我...</string>
+    <string name="secure_view_overlay_button2">点一下？</string>
+    <string name="secure_view_overlay_button3">想想企鹅！</string>
+
+    <string name="split_touch_view_description">
+        此 Activity 演示在视图组内的多个视图之间分割触摸事件。这里我们在一个设置了 android:splitMotionEvents 属性为 \"true\" 的 LinearLayout 中有两个 ListView。
+        尝试使用多根手指同时滚动两个列表。
+    </string>
+    <string name="split_touch_view_cheese_toast">你有 %1$s 吗？\n%2$s</string>
+
+    <string name="searchview_hint">查找内容</string>
+    <string name="cheese_hunt_hint">奶酪猎寻</string>
+    <string name="open_search">展开</string>
+    <string name="close_search">收起</string>
+
+    <string name="drag_explanation">
+        长按一个圆点开始拖动，然后拖放到另一个圆点上。目标圆点会将拖动的文本转换追加到 EditText 中。
+    </string>
+
+    <string name="game_controller_input_description">
+        此 Activity 演示如何处理从游戏控制器接收的输入事件。请现在连接您的游戏控制器，尝试移动摇杆或按下按钮。如果有帮助的话，试着想象你是一个孤独的太空牛仔，正在追击绑架了你心爱羊驼并返回仙女座的外星人...
+    </string>
+    <string name="game_controller_input_heading_device">输入设备</string>
+    <string name="game_controller_input_heading_axes">轴</string>
+    <string name="game_controller_input_heading_keys">按键和按钮</string>
+    <string name="game_controller_input_label_device_name">名称</string>
+    <string name="game_controller_input_key_pressed">已按下</string>
+    <string name="game_controller_input_key_released">已释放</string>
+
+    <string name="hover_description">
+        此 Activity 演示如何使用 View.onHoverEvent、ViewGroup.onInterceptHoverEvent 和 View.setOnHoverListener 处理悬停事件。
+    </string>
+    <string name="hover_intercept_checkbox">使容器拦截悬停事件</string>
+    <string name="hover_message_initial">尝试使用鼠标或触摸板悬停在此 Activity 中的视图上。</string>
+    <string name="hover_message_entered_at">在 (%1$f,%2$f) 处进入容器。</string>
+    <string name="hover_message_moved_at">在 (%1$f,%2$f) 处在容器内移动。</string>
+    <string name="hover_message_exited_at">在 (%1$f,%2$f) 处离开容器。指针可能在子视图的边界内。</string>
+    <string name="hover_intercept_message_initial">尝试悬停在按钮上。</string>
+    <string name="hover_intercept_message_intercepted">拦截了悬停事件而不是发送给按钮。嗷呜！</string>
+    <string name="hover_button">悬停在这里</string>
+    <string name="pointer_type_description">以下演示仅对鼠标有意义。这对触摸屏没有任何效果。</string>
+    <string name="pointer_type_arrow">箭头</string>
+    <string name="pointer_type_context_menu">上下文菜单</string>
+    <string name="pointer_type_hand">手形</string>
+    <string name="pointer_type_help">帮助</string>
+    <string name="pointer_type_wait">等待</string>
+    <string name="pointer_type_cell">单元格</string>
+    <string name="pointer_type_crosshair">十字准线</string>
+    <string name="pointer_type_text">文本（I 型光标）</string>
+    <string name="pointer_type_vertical_text">垂直文本</string>
+    <string name="pointer_type_alias">别名</string>
+    <string name="pointer_type_copy">复制</string>
+    <string name="pointer_type_no_drop">禁止放置</string>
+    <string name="pointer_type_all_scroll">全部滚动</string>
+    <string name="pointer_type_horizontal_double_arrow">水平双箭头</string>
+    <string name="pointer_type_vertical_double_arrow">垂直双箭头</string>
+    <string name="pointer_type_top_right_diagonal_double_arrow">右上对角双箭头</string>
+    <string name="pointer_type_top_left_diagonal_double_arrow">左上对角双箭头</string>
+    <string name="pointer_type_zoom_in">放大</string>
+    <string name="pointer_type_zoom_out">缩小</string>
+    <string name="pointer_type_grab">抓取</string>
+    <string name="pointer_type_grabbing">抓取中</string>
+    <string name="pointer_type_none">无（不可见）</string>
+    <string name="pointer_type_custom_resource">自定义（在资源文件中定义）</string>
+    <string name="pointer_type_custom_resource_code">自定义（在代码中加载资源）</string>
+    <string name="pointer_type_custom_static">自定义（在代码中创建静态位图）</string>
+    <string name="pointer_type_custom_system">自定义（在代码中选择系统图标）</string>
+    <string name="pointer_type_custom_live">自定义（在代码中创建动态图像）</string>
+
+    <string name="tooltips_container_tooltip">父视图可以有自己的工具提示</string>
+    <string name="tooltips_description">长按或悬停在控件上查看工具提示</string>
+    <string name="tooltips_code_label">代码中设置</string>
+    <string name="tooltips_resource_label">资源中设置</string>
+    <string name="tooltips_resource_tooltip">此工具提示在资源中设置</string>
+    <string name="tooltips_long_label">长工具提示</string>
+    <string name="tooltips_long_tooltip">过长的工具提示将被截断（最多 3 行）。过长的工具提示将被截断（最多 3 行）。过长的工具提示将被截断（最多 3 行）。过长的工具提示将被截断（最多 3 行）</string>
+    <string name="tooltips_edge_label">靠近边缘</string>
+    <string name="tooltips_edge_tooltip">工具提示始终适合应用窗口内部</string>
+    <string name="tooltips_above_label">上方放置</string>
+    <string name="tooltips_above_tooltip">当下方空间不足时，工具提示会出现在上方</string>
+    <string name="tooltips_wide_label">宽控件</string>
+    <string name="tooltips_wide_tooltip">宽控件的工具提示水平对齐到指针位置</string>
+    <string name="tooltips_tall_label">高\n控件</string>
+    <string name="tooltips_tall_tooltip">高控件的工具提示垂直对齐到指针位置</string>
+    <string name="tooltips_large_label">大控件</string>
+    <string name="tooltips_large_tooltip">又高又宽的控件的工具提示对齐到指针位置</string>
+
+    <!-- ============================== -->
+    <!--  GoogleLogin examples strings  -->
+    <!-- ============================== -->
+    <string name="googlelogin_err">请使用更好的用户名和密码。</string>
+
+
+    <!-- ================================== -->
+    <!--  initial strings for layout files  -->
+    <!-- ================================== -->
+    <string name="animation_1_instructions">请输入您的密码：</string>
+    <string name="animation_2_text_1">自由</string>
+    <string name="animation_2_text_2">不过是</string>
+    <string name="animation_2_text_3">变得更好的机会。</string>
+    <string name="animation_2_text_4">— 阿尔贝·加缪</string>
+    <string name="animation_2_instructions">选择一个动画：</string>
+    <string name="animation_3_text">插值器</string>
+    <string name="autocomplete_1_instructions">在文本字段中输入以进行自动补全。</string>
+    <string name="autocomplete_1_country">国家：</string>
+    <string name="autocomplete_1_focus">给我焦点</string>
+    <string name="autocomplete_2_country">国家：</string>
+    <string name="autocomplete_2_focus">给我焦点</string>
+    <string name="autocomplete_3_button_1">向下</string>
+    <string name="autocomplete_3_button_2">滚动</string>
+    <string name="autocomplete_3_button_3">到</string>
+    <string name="autocomplete_3_button_4">查看</string>
+    <string name="autocomplete_3_button_5">自动</string>
+    <string name="autocomplete_3_button_6">补全</string>
+    <string name="autocomplete_3_button_7">文本</string>
+    <string name="autocomplete_3_button_8">视图</string>
+    <string name="autocomplete_3_button">按钮</string>
+    <string name="autocomplete_3_country">国家：</string>
+    <string name="autocomplete_4_instructions">在文本字段中输入以进行自动补全。</string>
+    <string name="autocomplete_4_name">姓名：</string>
+    <string name="autocomplete_4_message">您的通讯录中必须有联系人。输入 * 将显示所有联系人。</string>
+    <string name="autocomplete_5_instructions">在文本字段中输入以进行自动补全。</string>
+    <string name="autocomplete_5_hint">输入 * 将显示所有联系人。</string>
+    <string name="autocomplete_5_name">姓名：</string>
+    <string name="autocomplete_6_to">收件人：</string>
+    <string name="autocomplete_6_to_hint">收件人</string>
+    <string name="autocomplete_6_subject">主题：</string>
+    <string name="autocomplete_7_instructions">在文本字段中输入以按词自动补全。</string>
+    <string name="autocomplete_7_country">国家：</string>
+    <string name="autocomplete_7_focus">给我焦点</string>
+    <string name="baseline_1_label">标签：</string>
+    <string name="baseline_1_button">按钮</string>
+    <string name="baseline_1_bigger">更大</string>
+    <string name="baseline_2_label">标签：</string>
+    <string name="baseline_2_button">按钮</string>
+    <string name="baseline_2_bigger">更大</string>
+    <string name="baseline_3_label">标签：</string>
+    <string name="baseline_3_button">按钮</string>
+    <string name="baseline_3_bigger">更大</string>
+    <string name="baseline_3_explanation">此示例显示当布局重力设置为 center_vertical 时，基线对齐不起作用。</string>
+    <string name="baseline_4_label">标签：</string>
+    <string name="baseline_4_button">按钮</string>
+    <string name="baseline_4_bigger">更大</string>
+    <string name="baseline_4_label_2">再来一个标签</string>
+    <string name="baseline_4_label_3">标签我</string>
+    <string name="baseline_6_multi_line">这是一个\n多行字段。</string>
+    <string name="baseline_6_baseline">基线对齐</string>
+    <string name="baseline_7_fat">大而粗</string>
+    <string name="baseline_7_lean">细而滑。</string>
+    <string name="baseline_nested_1_label">标签</string>
+    <string name="controls_1_save">保存</string>
+    <string name="controls_1_checkbox_1">复选框 1</string>
+    <string name="controls_1_checkbox_2">复选框 2</string>
+    <string name="controls_1_radiobutton_1">单选按钮 1</string>
+    <string name="controls_1_radiobutton_2">单选按钮 2</string>
+    <string name="controls_1_star">星标</string>
+    <string name="controls_header_buttons">按钮</string>
+    <string name="controls_button">按钮</string>
+    <string name="controls_button_borderless">Button.Borderless</string>
+    <string name="controls_button_colored">Button.Colored</string>
+    <string name="controls_button_borderless_colored">Button.Borderless.Colored</string>
+    <string name="controls_header_compound_buttons">复合按钮</string>
+    <string name="controls_header_spinners">下拉框</string>
+    <string name="controls_spinner">下拉框</string>
+    <string name="controls_spinner_underlined">下拉框.Underlined</string>
+    <string name="controls_switch">开关</string>
+    <string name="controls_header_seek_bars">滑块</string>
+    <string name="controls_seek_bar">SeekBar</string>
+    <string name="controls_seek_bar_discrete">SeekBar.Discrete</string>
+    <string name="controls_header_text_fields">文本字段</string>
+    <string name="controls_header_text_appearances">文本外观</string>
+    <string name="focus_1_message">服务未运行</string>
+    <string name="focus_1_placeholder">占位符</string>
+    <string name="focus_2_left">左</string>
+    <string name="focus_2_jump">从左到右跳过我</string>
+    <string name="focus_2_right">右</string>
+    <string name="focus_3_left">左</string>
+    <string name="focus_3_right">右</string>
+    <string name="focus_3_top">上</string>
+    <string name="focus_3_bottom">下</string>
+    <string name="focus_5_button1">1</string>
+    <string name="focus_5_button2">2</string>
+    <string name="focus_5_button3">3</string>
+    <string name="focus_5_button4">4</string>
+    <string name="focus_5_button5">5</string>
+    <string name="grid_layout_1_instructions">在此输入：</string>
+    <string name="grid_layout_1_ok">确定</string>
+    <string name="grid_layout_1_cancel">取消</string>
+    <string name="googlelogin_login">登录</string>
+    <string name="googlelogin_bad_login">登录失败</string>
+    <string name="googlelogin_clear">清除凭据</string>
+    <string name="googlelogin_user">用户名：</string>
+    <string name="layout_animation_name">姓名：</string>
+    <string name="layout_animation_lastname">姓氏：</string>
+    <string name="layout_animation_phone">电话：</string>
+    <string name="layout_animation_address">地址：</string>
+    <string name="linear_layout_1_top">这是顶部视图。</string>
+    <string name="linear_layout_1_middle">这是中间视图。它包含的文本比顶部视图或底部视图都多。</string>
+    <string name="linear_layout_1_bottom">这是底部视图。</string>
+    <string name="linear_layout_2_top">这是顶部视图。</string>
+    <string name="linear_layout_2_middle">这是中间视图。它包含的文本比顶部视图或底部视图都多。</string>
+    <string name="linear_layout_2_bottom">这是底部视图。</string>
+    <string name="linear_layout_3_top">这是顶部视图。</string>
+    <string name="linear_layout_3_middle">这是中间视图。它包含的文本比顶部视图或底部视图都多。</string>
+    <string name="linear_layout_3_bottom">这是底部视图。</string>
+    <string name="linear_layout_5_instructions">在此输入：</string>
+    <string name="linear_layout_5_cancel">取消</string>
+    <string name="linear_layout_5_ok">确定</string>
+    <string name="linear_layout_6_one">一</string>
+    <string name="linear_layout_6_two">二</string>
+    <string name="linear_layout_6_three">这是第三个</string>
+    <string name="linear_layout_6_four">四</string>
+    <string name="linear_layout_7_small">文本不多</string>
+    <string name="linear_layout_7_big">比任何其他列都多得多的文本。此列应该设置线性布局的高度。</string>
+    <string name="linear_layout_7_wrap">wrap_content</string>
+    <string name="linear_layout_8_a">A</string>
+    <string name="linear_layout_8_b">B</string>
+    <string name="linear_layout_8_c">C</string>
+    <string name="linear_layout_9_button">按钮</string>
+    <string name="link_text_auto"><b>文本1：各种
+      将被自动链接的数据。</b> 在
+      此文本中有一些可操作的内容。例如，
+      您可以点击 http://www.google.com，它将启动
+      网络浏览器。您也可以点击 google.com。如果您
+      点击 (415) 555-1212，它应该拨打电话。或者只需写
+      foobar@example.com 作为电子邮件链接。如果您有一个像
+      http://www.example.com/lala/foobar@example.com 这样的 URI，您应该获得
+      完整链接而不是电子邮件地址。或者您可以输入一个位置，
+      比如 1600 Amphitheatre Parkway, Mountain View, CA 94043。总结一下：
+      https://www.google.com，或 650-253-0000，somebody@example.com，
+      或 9606 North MoPac Expressway, Suite 400, Austin, TX 78759。
+    </string>
+    <string name="link_text_manual"><b>文本2：使用 &lt;a&gt; 标记的显式链接。</b>
+      这里有一个通过 &lt;a&gt; 标签指定的 <a href="http://www.google.com">链接</a>。
+      使用 \"tel:\" URL
+      来<a href="tel:4155551212">拨打电话号码</a>。
+    </string>
+    <string name="list_8_new_photo">新照片</string>
+    <string name="list_8_clear_photos">清除照片</string>
+    <string name="list_8_no_photos">无照片</string>
+    <string name="progressbar_1_plus">+</string>
+    <string name="progressbar_1_minus">-</string>
+    <string name="progressbar_1_default_progress">默认进度：</string>
+    <string name="progressbar_1_secondary_progress">次要进度：</string>
+    <string name="progressbar_3_progress">显示进度</string>
+    <string name="progressbar_3_indeterminate">显示不确定进度</string>
+    <string name="progressbar_3_indeterminate_no_title">显示不确定进度（无标题）</string>
+    <string name="progressbar_4_toggle">切换不确定进度</string>
+    <string name="radio_group_1_breakfast">早餐</string>
+    <string name="radio_group_1_lunch">午餐</string>
+    <string name="radio_group_1_dinner">晚餐</string>
+    <string name="radio_group_1_all">全都要</string>
+    <string name="radio_group_1_selection">您已选择：（无）</string>
+    <string name="radio_group_1_clear">清除</string>
+    <string name="receive_result_instructions">按下按钮获取 Activity 结果，结果将显示在这里：</string>
+    <string name="receive_result_result">获取结果</string>
+    <string name="relative_layout_1_top">顶部</string>
+    <string name="relative_layout_1_bottom">底部</string>
+    <string name="relative_layout_1_center">center_vertical</string>
+    <string name="relative_layout_2_instructions">在此输入：</string>
+    <string name="relative_layout_2_ok">确定</string>
+    <string name="relative_layout_2_cancel">取消</string>
+    <string name="rotation_animation_description">
+            将默认旋转动画从旋转更改为淡入淡出或跳切。
+            仅在设置了 FLAG_FULLSCREEN 且没有对话框时有效。
+            尝试在有和没有关机对话框可见的情况下旋转。
+    </string>
+    <string name="rotation_animation_fullscreen">全屏</string>
+    <string name="rotation_animation_choices">旋转动画：</string>
+    <string name="rotation_animation_rotate">旋转</string>
+    <string name="rotation_animation_crossfade">交叉淡入淡出</string>
+    <string name="rotation_animation_jumpcut">跳切</string>
+    <string name="rotation_animation_seamless">无缝</string>
+    <string name="scroll_view_1_text_1">文本视图 1</string>
+    <string name="scroll_view_1_button_1">按钮 1</string>
+    <string name="scroll_view_1_text_2">文本视图 2</string>
+    <string name="scroll_view_1_button_2">按钮 2</string>
+    <string name="scroll_view_1_text_3">文本视图 3</string>
+    <string name="scroll_view_1_button_3">按钮 3</string>
+    <string name="scroll_view_1_text_4">文本视图 4</string>
+    <string name="scroll_view_1_button_4">按钮 4</string>
+    <string name="scroll_view_1_text_5">文本视图 5</string>
+    <string name="scroll_view_1_button_5">按钮 5</string>
+    <string name="scroll_view_1_text_6">文本视图 6</string>
+    <string name="scroll_view_1_button_6">按钮 6</string>
+    <string name="scroll_view_2_text_1">文本视图 1</string>
+    <string name="scroll_view_2_button_1">按钮 1</string>
+    <string name="scrollbar_1_text">Lorem ipsum dolor sit amet.</string>
+    <string name="scrollbar_2_text">Lorem ipsum dolor sit amet.</string>
+    <string name="scrollbar_3_text">
+ Android 平台是一个软件栈，包括
+操作系统、中间件和关键应用。开发者可以使用 Android SDK 为该平台创建
+应用程序。应用程序使用 Java 编程语言编写，运行在 Dalvik 上——一个专为嵌入式使用设计的自定义虚拟机，运行在 Linux 内核之上。
+
+ 如果您想了解如何为 Android 开发应用程序，您来对地方了。本站提供各种文档，帮助您了解 Android 并为该平台开发移动应用。
+
+ Android SDK 的早期预览版也可用。它包括带源代码的示例
+项目、开发工具、模拟器，以及构建 Android 应用所需的所有库。打造更好的手机需要什么？
+    </string>
+    <string name="spinner_1_color">颜色：</string>
+    <string name="spinner_1_planet">行星：</string>
+    <string name="spinner_1_color_prompt">选择一种颜色</string>
+    <string name="spinner_1_planet_prompt">选择一颗行星</string>
+    <string name="table_layout_1_star">*</string>
+    <string name="table_layout_1_triple_star">***</string>
+    <string name="table_layout_1_open">打开\u2026</string>
+    <string name="table_layout_1_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_1_save">另存为\u2026</string>
+    <string name="table_layout_1_save_shortcut">（保存文档）</string>
+    <string name="table_layout_1_quit">退出应用程序</string>
+    <string name="table_layout_1_quit_shortcut">Ctrl-Shift-Q</string>
+    <string name="table_layout_2_path_1">~/path/to/file/to/open</string>
+    <string name="table_layout_2_path_2">~/.profile</string>
+    <string name="table_layout_2_open">打开</string>
+    <string name="table_layout_2_save">保存</string>
+    <string name="table_layout_2_save_all">全部保存</string>
+    <string name="table_layout_3_star">*</string>
+    <string name="table_layout_3_triple_star">***</string>
+    <string name="table_layout_3_open">打开\u2026</string>
+    <string name="table_layout_3_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_3_save">另存为\u2026</string>
+    <string name="table_layout_3_save_shortcut">（保存文档）</string>
+    <string name="table_layout_3_too_long">太长</string>
+    <string name="table_layout_3_quit">退出应用程序</string>
+    <string name="table_layout_3_quit_shortcut">Ctrl-Shift-Q</string>
+    <string name="table_layout_4_open">打开\u2026</string>
+    <string name="table_layout_4_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_4_save">另存为\u2026</string>
+    <string name="table_layout_4_save_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_5_open">打开\u2026</string>
+    <string name="table_layout_5_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_5_save">保存\u2026</string>
+    <string name="table_layout_5_save_shortcut">Ctrl-S</string>
+    <string name="table_layout_5_save_as">另存为\u2026</string>
+    <string name="table_layout_5_save_as_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_5_import">导入\u2026</string>
+    <string name="table_layout_5_export">导出\u2026</string>
+    <string name="table_layout_5_export_shortcut">Ctrl-E</string>
+    <string name="table_layout_5_quit">退出\u2026</string>
+    <string name="table_layout_6_x">X</string>
+    <string name="table_layout_6_open">打开\u2026</string>
+    <string name="table_layout_6_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_6_save">保存\u2026</string>
+    <string name="table_layout_6_save_shortcut">Ctrl-S</string>
+    <string name="table_layout_6_save_as">另存为\u2026</string>
+    <string name="table_layout_6_save_as_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_6_import">导入\u2026</string>
+    <string name="table_layout_6_export">导出\u2026</string>
+    <string name="table_layout_6_export_shortcut">Ctrl-E</string>
+    <string name="table_layout_6_quit">退出\u2026</string>
+    <string name="table_layout_7_x">X</string>
+    <string name="table_layout_7_open">打开\u2026</string>
+    <string name="table_layout_7_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_7_save">保存\u2026</string>
+    <string name="table_layout_7_save_shortcut">Ctrl-S</string>
+    <string name="table_layout_7_save_as">另存为\u2026</string>
+    <string name="table_layout_7_save_as_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_7_import">导入\u2026</string>
+    <string name="table_layout_7_export">导出\u2026</string>
+    <string name="table_layout_7_export_shortcut">Ctrl-E</string>
+    <string name="table_layout_7_toggle_checkmarks">切换勾选标记</string>
+    <string name="table_layout_7_toggle_shortcuts">切换快捷键</string>
+    <string name="table_layout_8_x">X</string>
+    <string name="table_layout_8_open">打开\u2026</string>
+    <string name="table_layout_8_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_8_save">保存\u2026</string>
+    <string name="table_layout_8_save_shortcut">Ctrl-S</string>
+    <string name="table_layout_8_save_as">另存为\u2026</string>
+    <string name="table_layout_8_save_as_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_8_import">导入\u2026</string>
+    <string name="table_layout_8_export">导出\u2026</string>
+    <string name="table_layout_8_export_shortcut">Ctrl-E</string>
+    <string name="table_layout_8_toggle_stretch">切换拉伸</string>
+    <string name="table_layout_9_open">打开\u2026</string>
+    <string name="table_layout_9_open_shortcut">Ctrl-O</string>
+    <string name="table_layout_9_save">保存\u2026</string>
+    <string name="table_layout_9_save_shortcut">Ctrl-S</string>
+    <string name="table_layout_9_save_as">另存为\u2026</string>
+    <string name="table_layout_9_save_as_shortcut">Ctrl-Shift-S</string>
+    <string name="table_layout_9_save_all">全部保存并做一大堆事情，只是为了在这个屏幕上显示太长，因为这毕竟是一个测试</string>
+    <string name="table_layout_9_save_all_shortcut">Ctrl-E</string>
+    <string name="table_layout_9_import">导入\u2026</string>
+    <string name="table_layout_9_export">导出\u2026</string>
+    <string name="table_layout_9_export_shortcut">Ctrl-E</string>
+    <string name="table_layout_9_toggle_shrink">切换收缩</string>
+    <string name="table_layout_10_user">用户名</string>
+    <string name="table_layout_10_password">密码</string>
+    <string name="table_layout_10_cancel">取消</string>
+    <string name="table_layout_10_login">登录</string>
+    <string name="table_layout_12_a">A</string>
+    <string name="table_layout_12_b">BB</string>
+    <string name="table_layout_12_c">CCCC</string>
+    <string name="table_layout_12_d">D</string>
+    <string name="table_layout_12_e">E</string>
+    <string name="table_layout_12_f">F</string>
+    <string name="table_layout_12_g">G</string>
+    <string name="table_layout_12_h">H</string>
+    <string name="visibility_1_view_1">视图 A</string>
+    <string name="visibility_1_view_2">视图 B</string>
+    <string name="visibility_1_view_3">视图 C</string>
+    <string name="visibility_1_vis">可见</string>
+    <string name="visibility_1_invis">不可见</string>
+    <string name="visibility_1_gone">隐藏</string>
+
+
+    <string name="google_login_username_text"></string>
+
+    <string name="incoming_message_info_message_text">这是一条之前消息的文本。\n谢谢。一起吃晚饭吧。回见</string>
+
+    <string name="incoming_message_view_message_text">这是已发布通知的文本。</string>
+    <string name="imcoming_message_view_message2_text">您注意到状态栏图标消失了吗？</string>
+    <string name="imcoming_message_ticker_text">新短信：<xliff:g id="text">%0$s</xliff:g></string>
+
+    <string name="log_text_box_1_do_nothing_text">什么都不做</string>
+    <string name="log_text_box_1_add_text">添加</string>
+
+    <string name="notify_with_text_long_notify_text">显示长通知</string>
+    <string name="notify_with_text_short_notify_text">显示短通知</string>
+
+    <string name="marquee_default">这使用默认的 3 次跑马灯动画限制</string>
+    <string name="marquee_once">这将运行一次跑马灯动画</string>
+    <string name="marquee_forever">这将永远运行跑马灯动画</string>
+
+    <string name="table_layout_10_password_text"></string>
+    <string name="table_layout_10_username_text"></string>
+
+    <string name="text_switcher_1_next_text">下一个</string>
+
+    <string name="date_widgets_example_dateDisplay_text"></string>
+    <string name="date_widgets_example_pickTime12_text">更改时间（12 小时制）</string>
+    <string name="date_widgets_example_pickTime24_text">更改时间（24 小时制）</string>
+    <string name="date_widgets_example_pickDate_text">更改日期</string>
+
+    <string name="buttons_1_normal">普通</string>
+    <string name="buttons_1_right">右对齐</string>
+    <string name="buttons_1_small">小</string>
+    <string name="buttons_1_small_right">S R</string>
+    <string name="buttons_1_small_left">S L</string>
+    <string name="buttons_1_small_up">S U</string>
+    <string name="buttons_1_small_down">S D</string>
+    <string name="buttons_1_toggle">切换</string>
+
+    <string name="expandable_list_sample_action">示例操作</string>
+
+    <string name="chronometer_start">开始</string>
+    <string name="chronometer_stop">停止</string>
+    <string name="chronometer_reset">重置</string>
+    <string name="chronometer_set_format">设置格式字符串</string>
+    <string name="chronometer_clear_format">清除格式字符串</string>
+    <string name="chronometer_initial_format">初始格式：<xliff:g id="initial-format">%s</xliff:g></string>
+
+    <string name="play">播放</string>
+    <string name="pause">暂停</string>
+
+    <!-- ============================ -->
+    <!--  vibrator examples strings  -->
+    <!-- ============================ -->
+
+    <string name="vibrate">振动</string>
+
+
+    <string name="image_view_large_normal">大图片正常大小</string>
+    <string name="image_view_large_at_most">大图片缩放到最大 50x50</string>
+    <string name="image_view_large_at_most_padded">大图片缩放到最大 70x70 带内边距</string>
+    <string name="image_view_large_exactly_padded">大图片缩放到精确 70x70 带内边距</string>
+    <string name="image_view_small_normal">小图片正常大小</string>
+    <string name="image_view_small_at_most">小图片缩放到最大 50x50</string>
+    <string name="image_view_small_at_most_padded">小图片缩放到最大 70x70 带内边距</string>
+    <string name="image_view_small_exactly_padded">小图片缩放到精确 70x70 带内边距</string>
+
+    <!-- Shouldn't be localized -->
+    <string name="textColorPrimary">textColorPrimary</string>
+    <string name="textColorSecondary">textColorSecondary</string>
+    <string name="textColorTertiary">textColorTertiary</string>
+    <string name="listSeparatorTextViewStyle">listSeparatorTextViewStyle</string>
+
+    <!-- ============================ -->
+    <!--  AppWidget examples strings     -->
+    <!-- ============================ -->
+
+    <string name="appwidget_configure_instructions">此文本将显示在示例小部件中日期之前。</string>
+    <string name="appwidget_prefix_default">哦嗨</string>
+    <string name="appwidget_text_format"><xliff:g id="prefix">%1$s</xliff:g>: <xliff:g id="time">%2$s</xliff:g></string>
+
+    <!-- ============================ -->
+    <!--  SMS Messaging examples strings  -->
+    <!-- ============================ -->
+
+    <string name="sms_warning">
+        警告：此演示可以发送实际的短信（一次一条），因此请确保使用 Android 模拟器进行测试或您的运营商套餐包含短信服务。
+    </string>
+    <string name="sms_enable_receiver">启用短信广播接收器</string>
+    <string name="sms_recipient_label">收件人号码</string>
+    <string name="sms_content_label">消息正文</string>
+    <string name="sms_send_message">发送</string>
+    <string name="sms_speak_string_format">来自 \"%1$s\" 的消息：%2$s</string>
+    <string name="reply">回复</string>
+    <string name="dismiss">关闭</string>
+
+    <string name="share">分享</string>
+
+    <!-- ============================ -->
+    <!--  Accessibility examples strings  -->
+    <!-- ============================ -->
+
+    <string name="accessibility_service">无障碍/无障碍服务</string>
+    <string name="accessibility_service_label">ClockBack</string>
+    <string name="accessibility_service_instructions">
+        1. 启用 TalkBack（设置 -> 无障碍 -> TalkBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索时钟应用和主屏幕。
+        \n\n4. 进入时钟应用并更改闹钟时间。
+        \n\n5. 启用 ClockBack（设置 -> 无障碍 -> ClockBack）。
+        \n\n6. 进入时钟应用并更改闹钟。
+        \n\n7. 将铃声设置为振动模式并更改闹钟。
+        \n\n8. 将铃声设置为静音模式并更改闹钟。
+    </string>
+
+    <string name="value_ringer_audible">铃声可听</string>
+    <string name="value_ringer_vibrate">铃声振动</string>
+    <string name="value_ringer_silent">铃声静音</string>
+    <string name="template_screen_on">屏幕开启。音量 %1$s%%。</string>
+    <string name="template_screen_off">屏幕关闭。音量 %1$s%%。</string>
+
+    <string name="accessibility_query_window">无障碍/无障碍节点查询</string>
+    <string name="accessibility_query_window_label">QueryBack</string>
+    <string name="accessibility_query_window_description">任务应用无障碍服务</string>
+    <string name="accessibility_query_window_instructions">
+        1. 启用 QueryBack（设置 -> 无障碍 -> QueryBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索列表。
+    </string>
+
+    <string name="accessibility_custom_view">无障碍/自定义视图</string>
+    <string name="accessibility_custom_view_instructions">
+        1. 启用 TalkBack（设置 -> 无障碍 -> TalkBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索/点击按钮。
+    </string>
+    <string name="accessibility_custom_on">开</string>
+    <string name="accessibility_custom_off">关</string>
+
+    <string name="magnification_service_label">放大</string>
+    <string name="magnification_service_description">允许音量键控制显示放大</string>
+
+    <string name="task_name">任务</string>
+    <string name="task_complete_template">任务 %1$s %2$s</string>
+    <string name="task_complete">已完成</string>
+    <string name="task_not_complete">未完成</string>
+
+    <!-- =========================== -->
+    <!--  Security API demo strings  -->
+    <!-- =========================== --> <skip />
+
+    <string name="keystore_entries_list">条目列表：</string>
+
+    <string name="keystore_key_ops_header">密钥操作</string>
+    <string name="keystore_plaintext">明文：</string>
+    <string name="keystore_ciphertext">密文：</string>
+    <string name="keystore_sign">签名</string>
+    <string name="keystore_verify">验证</string>
+    <string name="keystore_delete">删除</string>
+
+    <string name="keystore_generating_header">生成中</string>
+    <string name="keystore_entry_alias">条目别名：</string>
+    <string name="keystore_generate">生成</string>
+    <string name="keystore_no_alias_error">必须提供别名</string>
+
+    <!-- ============================ -->
+    <!--       MMS demo strings       -->
+    <!-- ============================ -->
+
+    <string name="mms_received_label">最后接收的消息</string>
+    <string name="mms_recipients_label">地址</string>
+    <string name="mms_subject_label">主题</string>
+    <string name="mms_text_label">文本</string>
+    <string name="mms_send_button_label">发送</string>
+
+    <string name="mms_status_sending">发送中</string>
+    <string name="mms_status_sent">发送成功</string>
+    <string name="mms_status_downloaded">已下载</string>
+    <string name="mms_status_failed">失败</string>
+    <string name="mms_status_downloading">下载中</string>
+
+    <string name="mms_enable_receiver">启用彩信广播接收器</string>
+
+    <string name="process_text_title">内容/处理文本 Intent</string>
+    <string name="process_text_received_text_title">收到的文本选择</string>
+    <string name="process_text_finish_readonly">完成</string>
+    <string name="process_text_finish">替换</string>
+    <string name="process_text_no_text_received">未收到文本。</string>
+    <string name="process_text_no_text_process_intent_received">尝试在其他应用中选择一些文本，并在其选择菜单的选项列表中找到此应用的名称。</string>
+    <string name="process_text_send_title">选择要处理的文本</string>
+    <string name="process_text_send_description">从此文本框中选择一段文本以触发文本选择操作模式。在那里，您会找到 \"ApiDemos\"。那是因为此应用声明它可以处理文本处理 Intent。尝试选择该操作以将选中的文本发送到该 Activity 并取回处理后的文本。</string>
+</resources>

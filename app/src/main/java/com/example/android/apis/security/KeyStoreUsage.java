@@ -472,9 +472,9 @@ public class KeyStoreUsage extends Activity {
         @Override
         protected void onPostExecute(Boolean result) {
             if (result) {
-                mCipherText.setTextColor(getResources().getColor(R.color.solid_green));
+                mCipherText.setTextColor(getResources().getColor(R.color.gfx_solid_green));
             } else {
-                mCipherText.setTextColor(getResources().getColor(R.color.solid_red));
+                mCipherText.setTextColor(getResources().getColor(R.color.gfx_solid_red));
             }
             setKeyActionButtonsEnabled(true);
         }

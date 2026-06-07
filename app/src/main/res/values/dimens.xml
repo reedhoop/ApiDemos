@@ -16,13 +16,44 @@
   -->
 
 <resources>
-    <!-- This resource is true if running under at least Honeycomb's
-         API level.  The default value is false; an alternative value
-         for Honeycomb is true. -->
+    <!-- ===== Spacing ===== -->
+    <dimen name="app_spacing_xs">4dp</dimen>
+    <dimen name="app_spacing_sm">8dp</dimen>
+    <dimen name="app_spacing_md">12dp</dimen>
+    <dimen name="app_spacing_base">16dp</dimen>
+    <dimen name="app_spacing_lg">24dp</dimen>
+    <dimen name="app_spacing_xl">32dp</dimen>
+    <dimen name="app_spacing_xxl">48dp</dimen>
+
+    <!-- ===== Text Size ===== -->
+    <dimen name="app_text_size_display">57sp</dimen>
+    <dimen name="app_text_size_headline">32sp</dimen>
+    <dimen name="app_text_size_title">22sp</dimen>
+    <dimen name="app_text_size_body">16sp</dimen>
+    <dimen name="app_text_size_body_large">18sp</dimen>
+    <dimen name="app_text_size_label">12sp</dimen>
+    <dimen name="app_text_size_caption">11sp</dimen>
+
+    <!-- ===== Corner Radius ===== -->
+    <dimen name="app_corner_radius_sm">4dp</dimen>
+    <dimen name="app_corner_radius_md">8dp</dimen>
+    <dimen name="app_corner_radius_card">12dp</dimen>
+    <dimen name="app_corner_radius_lg">16dp</dimen>
+    <dimen name="app_corner_radius_xl">28dp</dimen>
+
+    <!-- ===== Component Sizes ===== -->
+    <dimen name="app_size_touch_target">48dp</dimen>
+    <dimen name="app_size_icon_sm">18dp</dimen>
+    <dimen name="app_size_icon_md">24dp</dimen>
+    <dimen name="app_size_icon_lg">36dp</dimen>
+    <dimen name="app_size_divider">1dp</dimen>
+
+    <!-- ===== Elevation ===== -->
+    <dimen name="app_elevation_card">2dp</dimen>
+    <dimen name="app_elevation_dialog">6dp</dimen>
+
+    <!-- ===== Legacy AOSP Dimensions ===== -->
     <dimen name="keep_clear_text_view_padding">8dp</dimen>
-    <!-- This resource is true if running under at least Honeycomb MR2's
-         API level.  The default value is false; an alternative value
-         for Honeycomb MR2 is true. -->
     <dimen name="keep_clear_text_view_size">100dp</dimen>
 
 </resources>

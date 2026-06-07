@@ -48,8 +48,5 @@
         <item name="android:windowBackground">?android:attr/colorBackground</item>
     </style>
 
-    <!-- Colors for splash screen backgrounds -->
-    <color name="splash_bg_default">#1B1B1F</color>
-    <color name="splash_bg_animated">#1A237E</color>
-    <color name="splash_bg_branding">#004D40</color>
+    <!-- Colors for splash screen backgrounds are defined in values/colors.xml -->
 </resources>
