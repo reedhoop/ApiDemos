@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Accessibility Module Strings ===== -->
+
+
+    <!-- ============================ -->
+    <!--  Accessibility examples strings  -->
+    <!-- ============================ -->
+
+    <string name="accessibility_service">无障碍/无障碍服务</string>
+
+    <string name="accessibility_service_label">ClockBack</string>
+
+    <string name="accessibility_service_instructions">
+        1. 启用 TalkBack（设置 -> 无障碍 -> TalkBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索时钟应用和主屏幕。
+        \n\n4. 进入时钟应用并更改闹钟时间。
+        \n\n5. 启用 ClockBack（设置 -> 无障碍 -> ClockBack）。
+        \n\n6. 进入时钟应用并更改闹钟。
+        \n\n7. 将铃声设置为振动模式并更改闹钟。
+        \n\n8. 将铃声设置为静音模式并更改闹钟。
+    </string>
+
+    <string name="value_ringer_audible">铃声可听</string>
+
+    <string name="value_ringer_vibrate">铃声振动</string>
+
+    <string name="value_ringer_silent">铃声静音</string>
+
+    <string name="template_screen_on">屏幕开启。音量 %1$s%%。</string>
+
+    <string name="template_screen_off">屏幕关闭。音量 %1$s%%。</string>
+
+    <string name="accessibility_query_window">无障碍/无障碍节点查询</string>
+
+    <string name="accessibility_query_window_label">QueryBack</string>
+
+    <string name="accessibility_query_window_description">任务应用无障碍服务</string>
+
+    <string name="accessibility_query_window_instructions">
+        1. 启用 QueryBack（设置 -> 无障碍 -> QueryBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索列表。
+    </string>
+
+    <string name="accessibility_custom_view">无障碍/自定义视图</string>
+
+    <string name="accessibility_custom_view_instructions">
+        1. 启用 TalkBack（设置 -> 无障碍 -> TalkBack）。
+        \n\n2. 启用触摸探索（设置 -> 无障碍 -> 触摸探索）。
+        \n\n3. 触摸探索/点击按钮。
+    </string>
+
+    <string name="accessibility_custom_on">开</string>
+
+    <string name="accessibility_custom_off">关</string>
+
+    <string name="magnification_service_label">放大</string>
+
+    <string name="magnification_service_description">允许音量键控制显示放大</string>
+
+</resources>

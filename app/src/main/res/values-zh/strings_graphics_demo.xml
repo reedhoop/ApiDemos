@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Graphics Module Strings ===== -->
+
+    <string name="gfx_alphabitmap">图形/Alpha 位图</string>
+
+    <string name="gfx_animatedrawables">图形/动画 Drawable</string>
+
+    <string name="gfx_arcs">图形/弧线</string>
+
+    <string name="gfx_bitmapdecode">图形/位图解码</string>
+
+    <string name="gfx_bitmapmesh">图形/位图网格</string>
+
+    <string name="gfx_bitmappixels">图形/位图像素</string>
+
+    <string name="gfx_camerapreview">图形/相机预览</string>
+
+    <string name="gfx_clipping">图形/裁剪</string>
+
+    <string name="gfx_colorfilters">图形/颜色滤镜</string>
+
+    <string name="gfx_colormatrix">图形/颜色矩阵</string>
+
+    <string name="gfx_compass">图形/指南针</string>
+
+    <string name="gfx_createbitmap">图形/创建位图</string>
+
+    <string name="gfx_density">图形/密度</string>
+
+    <string name="gfx_drawable_gradientdrawable">图形/Drawable/渐变 Drawable</string>
+
+    <string name="gfx_drawable_shapedrawable">图形/Drawable/形状 Drawable</string>
+
+    <string name="gfx_fingerpaint">图形/手指画</string>
+
+    <string name="gfx_layers">图形/图层</string>
+
+    <string name="gfx_measuretext">图形/测量文本</string>
+
+    <string name="gfx_opengl_es_compressed_texture">图形/OpenGL ES/压缩纹理</string>
+
+    <string name="gfx_opengl_es_cube_map">图形/OpenGL ES/立方体贴图</string>
+
+    <string name="gfx_opengl_es_frame_buffer_object">图形/OpenGL ES/帧缓冲对象</string>
+
+    <string name="gfx_opengl_es_glsurfaceview">图形/OpenGL ES/GLSurfaceView</string>
+
+    <string name="gfx_opengl_es_kube">图形/OpenGL ES/Kube</string>
+
+    <string name="gfx_opengl_es_matrix_palette_skinning">图形/OpenGL ES/矩阵调色板蒙皮</string>
+
+    <string name="gfx_opengl_es_opengl_es_20">图形/OpenGL ES/OpenGL ES 2.0</string>
+
+    <string name="gfx_opengl_es_sprite_text">图形/OpenGL ES/精灵文本</string>
+
+    <string name="gfx_opengl_es_textured_triangle">图形/OpenGL ES/纹理三角形</string>
+
+    <string name="gfx_opengl_es_touch_rotate">图形/OpenGL ES/触摸旋转</string>
+
+    <string name="gfx_opengl_es_translucent_glsurfaceview">图形/OpenGL ES/半透明 GLSurfaceView</string>
+
+    <string name="gfx_path_interpolation">图形/路径插值</string>
+
+    <string name="gfx_patheffects">图形/路径效果</string>
+
+    <string name="gfx_pathfilltypes">图形/路径填充类型</string>
+
+    <string name="gfx_patterns">图形/图案</string>
+
+    <string name="gfx_pictures">图形/图片</string>
+
+    <string name="gfx_points">图形/点</string>
+
+    <string name="gfx_polytopoly">图形/多点到多点</string>
+
+    <string name="gfx_purgeablebitmap_nonpurgeable">图形/可清除位图/不可清除</string>
+
+    <string name="gfx_purgeablebitmap_purgeable">图形/可清除位图/可清除</string>
+
+    <string name="gfx_regions">图形/区域</string>
+
+    <string name="gfx_roundrects">图形/圆角矩形</string>
+
+    <string name="gfx_scaletofit">图形/缩放适配</string>
+
+    <string name="gfx_sensortest">图形/传感器测试</string>
+
+    <string name="gfx_shadow_card_drag">图形/阴影卡片拖动</string>
+
+    <string name="gfx_shadow_card_stack">图形/阴影卡片堆叠</string>
+
+    <string name="gfx_surface_window">图形/Surface 窗口</string>
+
+    <string name="gfx_surfaceview_overlay">图形/SurfaceView 叠加</string>
+
+    <string name="gfx_sweep">图形/扫描</string>
+
+    <string name="gfx_text_align">图形/文本对齐</string>
+
+    <string name="gfx_touch_paint">图形/触摸画</string>
+
+    <string name="gfx_typefaces">图形/字体</string>
+
+    <string name="gfx_unicodechart">图形/Unicode 图表</string>
+
+    <string name="gfx_vertices">图形/顶点</string>
+
+    <string name="gfx_xfermodes">图形/混合模式</string>
+
+</resources>

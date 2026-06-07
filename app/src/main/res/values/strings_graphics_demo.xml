@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Graphics Module Strings ===== -->
+
+    <string name="gfx_alphabitmap">Graphics/AlphaBitmap</string>
+
+    <string name="gfx_animatedrawables">Graphics/AnimateDrawables</string>
+
+    <string name="gfx_arcs">Graphics/Arcs</string>
+
+    <string name="gfx_bitmapdecode">Graphics/BitmapDecode</string>
+
+    <string name="gfx_bitmapmesh">Graphics/BitmapMesh</string>
+
+    <string name="gfx_bitmappixels">Graphics/BitmapPixels</string>
+
+    <string name="gfx_camerapreview">Graphics/CameraPreview</string>
+
+    <string name="gfx_clipping">Graphics/Clipping</string>
+
+    <string name="gfx_colorfilters">Graphics/ColorFilters</string>
+
+    <string name="gfx_colormatrix">Graphics/ColorMatrix</string>
+
+    <string name="gfx_compass">Graphics/Compass</string>
+
+    <string name="gfx_createbitmap">Graphics/CreateBitmap</string>
+
+    <string name="gfx_density">Graphics/Density</string>
+
+    <string name="gfx_drawable_gradientdrawable">Graphics/Drawable/GradientDrawable</string>
+
+    <string name="gfx_drawable_shapedrawable">Graphics/Drawable/ShapeDrawable</string>
+
+    <string name="gfx_fingerpaint">Graphics/FingerPaint</string>
+
+    <string name="gfx_layers">Graphics/Layers</string>
+
+    <string name="gfx_measuretext">Graphics/MeasureText</string>
+
+    <string name="gfx_opengl_es_compressed_texture">Graphics/OpenGL ES/Compressed Texture</string>
+
+    <string name="gfx_opengl_es_cube_map">Graphics/OpenGL ES/Cube Map</string>
+
+    <string name="gfx_opengl_es_frame_buffer_object">Graphics/OpenGL ES/Frame Buffer Object</string>
+
+    <string name="gfx_opengl_es_glsurfaceview">Graphics/OpenGL ES/GLSurfaceView</string>
+
+    <string name="gfx_opengl_es_kube">Graphics/OpenGL ES/Kube</string>
+
+    <string name="gfx_opengl_es_matrix_palette_skinning">Graphics/OpenGL ES/Matrix Palette Skinning</string>
+
+    <string name="gfx_opengl_es_opengl_es_20">Graphics/OpenGL ES/OpenGL ES 2.0</string>
+
+    <string name="gfx_opengl_es_sprite_text">Graphics/OpenGL ES/Sprite Text</string>
+
+    <string name="gfx_opengl_es_textured_triangle">Graphics/OpenGL ES/Textured Triangle</string>
+
+    <string name="gfx_opengl_es_touch_rotate">Graphics/OpenGL ES/Touch Rotate</string>
+
+    <string name="gfx_opengl_es_translucent_glsurfaceview">Graphics/OpenGL ES/Translucent GLSurfaceView</string>
+
+    <string name="gfx_path_interpolation">Graphics/Path Interpolation</string>
+
+    <string name="gfx_patheffects">Graphics/PathEffects</string>
+
+    <string name="gfx_pathfilltypes">Graphics/PathFillTypes</string>
+
+    <string name="gfx_patterns">Graphics/Patterns</string>
+
+    <string name="gfx_pictures">Graphics/Pictures</string>
+
+    <string name="gfx_points">Graphics/Points</string>
+
+    <string name="gfx_polytopoly">Graphics/PolyToPoly</string>
+
+    <string name="gfx_purgeablebitmap_nonpurgeable">Graphics/PurgeableBitmap/NonPurgeable</string>
+
+    <string name="gfx_purgeablebitmap_purgeable">Graphics/PurgeableBitmap/Purgeable</string>
+
+    <string name="gfx_regions">Graphics/Regions</string>
+
+    <string name="gfx_roundrects">Graphics/RoundRects</string>
+
+    <string name="gfx_scaletofit">Graphics/ScaleToFit</string>
+
+    <string name="gfx_sensortest">Graphics/SensorTest</string>
+
+    <string name="gfx_shadow_card_drag">Graphics/Shadow Card Drag</string>
+
+    <string name="gfx_shadow_card_stack">Graphics/Shadow Card Stack</string>
+
+    <string name="gfx_surface_window">Graphics/Surface Window</string>
+
+    <string name="gfx_surfaceview_overlay">Graphics/SurfaceView Overlay</string>
+
+    <string name="gfx_sweep">Graphics/Sweep</string>
+
+    <string name="gfx_text_align">Graphics/Text Align</string>
+
+    <string name="gfx_touch_paint">Graphics/Touch Paint</string>
+
+    <string name="gfx_typefaces">Graphics/Typefaces</string>
+
+    <string name="gfx_unicodechart">Graphics/UnicodeChart</string>
+
+    <string name="gfx_vertices">Graphics/Vertices</string>
+
+    <string name="gfx_xfermodes">Graphics/Xfermodes</string>
+
+</resources>

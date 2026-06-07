@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Views Module Strings ===== -->
+
+    <string name="views_animation_3d_transition">Views/Animation/3D Transition</string>
+
+    <string name="views_animation_interpolators">Views/Animation/Interpolators</string>
+
+    <string name="views_animation_push">Views/Animation/Push</string>
+
+    <string name="views_animation_shake">Views/Animation/Shake</string>
+
+    <string name="views_auto_complete_1_screen_top">Views/Auto Complete/1. Screen Top</string>
+
+    <string name="views_auto_complete_2_screen_bottom">Views/Auto Complete/2. Screen Bottom</string>
+
+    <string name="views_auto_complete_3_scroll">Views/Auto Complete/3. Scroll</string>
+
+    <string name="views_auto_complete_4_contacts">Views/Auto Complete/4. Contacts</string>
+
+    <string name="views_auto_complete_6_multiple_items">Views/Auto Complete/6. Multiple items</string>
+
+    <string name="views_buttons">Views/Buttons</string>
+
+    <string name="views_chronometer">Views/Chronometer</string>
+
+    <string name="views_controls_1_light_theme">Views/Controls/1. Light Theme</string>
+
+    <string name="views_controls_2_dark_theme">Views/Controls/2. Dark Theme</string>
+
+    <string name="views_controls_3_holo_light_theme">Views/Controls/3. Holo Light Theme</string>
+
+    <string name="views_controls_4_holo_dark_theme">Views/Controls/4. Holo Dark Theme</string>
+
+    <string name="views_controls_5_material_light_theme">Views/Controls/5. Material Light Theme</string>
+
+    <string name="views_controls_6_material_dark_theme">Views/Controls/6. Material Dark Theme</string>
+
+    <string name="views_controls_7_custom_theme">Views/Controls/7. Custom Theme</string>
+
+    <string name="views_controls_8_current_or_old_theme">Views/Controls/8. Current or Old Theme</string>
+
+    <string name="views_controls_9_default_theme">Views/Controls/9. Default Theme</string>
+
+    <string name="views_custom">Views/Custom</string>
+
+    <string name="views_date_widgets_1_dialog">Views/Date Widgets/1. Dialog</string>
+
+    <string name="views_date_widgets_2_inline">Views/Date Widgets/2. Inline</string>
+
+    <string name="views_drag_and_drop">Views/Drag and Drop</string>
+
+    <string name="views_expandable_lists_1_custom_adapter">Views/Expandable Lists/1. Custom Adapter</string>
+
+    <string name="views_expandable_lists_2_cursor_people">Views/Expandable Lists/2. Cursor (People)</string>
+
+    <string name="views_expandable_lists_3_simple_adapter">Views/Expandable Lists/3. Simple Adapter</string>
+
+    <string name="views_focus_1_vertical">Views/Focus/1. Vertical</string>
+
+    <string name="views_focus_2_horizontal">Views/Focus/2. Horizontal</string>
+
+    <string name="views_focus_3_circular">Views/Focus/3. Circular</string>
+
+    <string name="views_focus_4_internal_selection">Views/Focus/4. Internal Selection</string>
+
+    <string name="views_focus_5_sequential_tab_order">Views/Focus/5. Sequential (Tab Order)</string>
+
+    <string name="views_focus_6_window_focus_observer">Views/Focus/6. Window Focus Observer</string>
+
+    <string name="views_game_controller_input">Views/Game Controller Input</string>
+
+    <string name="views_grid_1_icon_grid">Views/Grid/1. Icon Grid</string>
+
+    <string name="views_grid_2_photo_grid">Views/Grid/2. Photo Grid</string>
+
+    <string name="views_grid_3_selection_mode">Views/Grid/3. Selection Mode</string>
+
+    <string name="views_hover_events">Views/Hover Events</string>
+
+    <string name="views_imagebutton">Views/ImageButton</string>
+
+    <string name="views_imageview">Views/ImageView</string>
+
+    <string name="views_input_method_hintlocales">Views/Input Method/HintLocales</string>
+
+    <string name="views_input_method_showinputmethodandsubtypeenabler">Views/Input Method/ShowInputMethodAndSubtypeEnabler</string>
+
+    <string name="views_layout_animation_1_grid_fade">Views/Layout Animation/1. Grid Fade</string>
+
+    <string name="views_layout_animation_2_list_cascade">Views/Layout Animation/2. List Cascade</string>
+
+    <string name="views_layout_animation_3_reverse_order">Views/Layout Animation/3. Reverse Order</string>
+
+    <string name="views_layout_animation_4_randomize">Views/Layout Animation/4. Randomize</string>
+
+    <string name="views_layout_animation_5_grid_direction">Views/Layout Animation/5. Grid Direction</string>
+
+    <string name="views_layout_animation_6_wave_scale">Views/Layout Animation/6. Wave Scale</string>
+
+    <string name="views_layout_animation_7_nested_animations">Views/Layout Animation/7. Nested Animations</string>
+
+    <string name="views_layouts_baseline_1_top">Views/Layouts/Baseline/1. Top</string>
+
+    <string name="views_layouts_baseline_2_bottom">Views/Layouts/Baseline/2. Bottom</string>
+
+    <string name="views_layouts_baseline_3_center">Views/Layouts/Baseline/3. Center</string>
+
+    <string name="views_layouts_baseline_4_everywhere">Views/Layouts/Baseline/4. Everywhere</string>
+
+    <string name="views_layouts_baseline_5_multi_line">Views/Layouts/Baseline/5. Multi-line</string>
+
+    <string name="views_layouts_baseline_6_relative">Views/Layouts/Baseline/6. Relative</string>
+
+    <string name="views_layouts_baseline_nested_example_1">Views/Layouts/Baseline/Nested Example 1</string>
+
+    <string name="views_layouts_baseline_nested_example_2">Views/Layouts/Baseline/Nested Example 2</string>
+
+    <string name="views_layouts_baseline_nested_example_3">Views/Layouts/Baseline/Nested Example 3</string>
+
+    <string name="views_layouts_customlayout">Views/Layouts/CustomLayout</string>
+
+    <string name="views_layouts_gridlayout_1_simple_form">Views/Layouts/GridLayout/1. Simple Form</string>
+
+    <string name="views_layouts_gridlayout_2_form_xml">Views/Layouts/GridLayout/2. Form (XML)</string>
+
+    <string name="views_layouts_gridlayout_3_form_java">Views/Layouts/GridLayout/3. Form (Java)</string>
+
+    <string name="views_layouts_horizontalscrollview">Views/Layouts/HorizontalScrollView</string>
+
+    <string name="views_layouts_linearlayout_01_vertical">Views/Layouts/LinearLayout/01. Vertical</string>
+
+    <string name="views_layouts_linearlayout_02_vertical_fill_screen">Views/Layouts/LinearLayout/02. Vertical (Fill Screen)</string>
+
+    <string name="views_layouts_linearlayout_03_vertical_padded">Views/Layouts/LinearLayout/03. Vertical (Padded)</string>
+
+    <string name="views_layouts_linearlayout_04_horizontal">Views/Layouts/LinearLayout/04. Horizontal</string>
+
+    <string name="views_layouts_linearlayout_05_simple_form">Views/Layouts/LinearLayout/05. Simple Form</string>
+
+    <string name="views_layouts_linearlayout_06_uniform_size">Views/Layouts/LinearLayout/06. Uniform Size</string>
+
+    <string name="views_layouts_linearlayout_07_fill_parent">Views/Layouts/LinearLayout/07. Fill Parent</string>
+
+    <string name="views_layouts_linearlayout_08_gravity">Views/Layouts/LinearLayout/08. Gravity</string>
+
+    <string name="views_layouts_linearlayout_09_layout_weight">Views/Layouts/LinearLayout/09. Layout Weight</string>
+
+    <string name="views_layouts_linearlayout_10_background_image">Views/Layouts/LinearLayout/10. Background Image</string>
+
+    <string name="views_layouts_relativelayout_1_vertical">Views/Layouts/RelativeLayout/1. Vertical</string>
+
+    <string name="views_layouts_relativelayout_2_simple_form">Views/Layouts/RelativeLayout/2. Simple Form</string>
+
+    <string name="views_layouts_scrollview_1_short">Views/Layouts/ScrollView/1. Short</string>
+
+    <string name="views_layouts_scrollview_2_long">Views/Layouts/ScrollView/2. Long</string>
+
+    <string name="views_layouts_scrollview_3_internal_selection">Views/Layouts/ScrollView/3. Internal Selection</string>
+
+    <string name="views_layouts_tablelayout_01_basic">Views/Layouts/TableLayout/01. Basic</string>
+
+    <string name="views_layouts_tablelayout_02_empty_cells">Views/Layouts/TableLayout/02. Empty Cells</string>
+
+    <string name="views_layouts_tablelayout_03_long_content">Views/Layouts/TableLayout/03. Long Content</string>
+
+    <string name="views_layouts_tablelayout_04_stretchable">Views/Layouts/TableLayout/04. Stretchable</string>
+
+    <string name="views_layouts_tablelayout_05_spanning_and_stretchable">Views/Layouts/TableLayout/05. Spanning and Stretchable</string>
+
+    <string name="views_layouts_tablelayout_06_more_spanning_and_stretchable">Views/Layouts/TableLayout/06. More Spanning and Stretchable</string>
+
+    <string name="views_layouts_tablelayout_07_column_collapse">Views/Layouts/TableLayout/07. Column Collapse</string>
+
+    <string name="views_layouts_tablelayout_08_toggle_stretch">Views/Layouts/TableLayout/08. Toggle Stretch</string>
+
+    <string name="views_layouts_tablelayout_09_toggle_shrink">Views/Layouts/TableLayout/09. Toggle Shrink</string>
+
+    <string name="views_layouts_tablelayout_10_simple_form">Views/Layouts/TableLayout/10. Simple Form</string>
+
+    <string name="views_layouts_tablelayout_11_gravity">Views/Layouts/TableLayout/11. Gravity</string>
+
+    <string name="views_layouts_tablelayout_12_cell_spanning">Views/Layouts/TableLayout/12. Cell Spanning</string>
+
+    <string name="views_lists_01_array">Views/Lists/01. Array</string>
+
+    <string name="views_lists_02_cursor_people">Views/Lists/02. Cursor (People)</string>
+
+    <string name="views_lists_03_cursor_phones">Views/Lists/03. Cursor (Phones)</string>
+
+    <string name="views_lists_04_listadapter">Views/Lists/04. ListAdapter</string>
+
+    <string name="views_lists_05_separators">Views/Lists/05. Separators</string>
+
+    <string name="views_lists_06_listadapter_collapsed">Views/Lists/06. ListAdapter Collapsed</string>
+
+    <string name="views_lists_07_cursor_phones">Views/Lists/07. Cursor (Phones)</string>
+
+    <string name="views_lists_08_photos">Views/Lists/08. Photos</string>
+
+    <string name="views_lists_09_array_overlay">Views/Lists/09. Array (Overlay)</string>
+
+    <string name="views_lists_10_single_choice_list">Views/Lists/10. Single choice list</string>
+
+    <string name="views_lists_11_multiple_choice_list">Views/Lists/11. Multiple choice list</string>
+
+    <string name="views_lists_12_transcript">Views/Lists/12. Transcript</string>
+
+    <string name="views_lists_13_slow_adapter">Views/Lists/13. Slow Adapter</string>
+
+    <string name="views_lists_14_efficient_adapter">Views/Lists/14. Efficient Adapter</string>
+
+    <string name="views_lists_15_selection_mode">Views/Lists/15. Selection Mode</string>
+
+    <string name="views_lists_16_border_selection_mode">Views/Lists/16. Border selection mode</string>
+
+    <string name="views_lists_17_activate_items">Views/Lists/17. Activate items</string>
+
+    <string name="views_number_picker">Views/Number Picker</string>
+
+    <string name="views_overlay_window">Views/Overlay Window</string>
+
+    <string name="views_pointer_shapes">Views/Pointer shapes</string>
+
+    <string name="views_popup_menu">Views/Popup Menu</string>
+
+    <string name="views_progress_bar_1_incremental">Views/Progress Bar/1. Incremental</string>
+
+    <string name="views_progress_bar_2_smooth">Views/Progress Bar/2. Smooth</string>
+
+    <string name="views_progress_bar_3_dialogs">Views/Progress Bar/3. Dialogs</string>
+
+    <string name="views_radio_group">Views/Radio Group</string>
+
+    <string name="views_rating_bar">Views/Rating Bar</string>
+
+    <string name="views_requested_frame_rate">Views/Requested Frame Rate</string>
+
+    <string name="views_rotating_button">Views/Rotating Button</string>
+
+    <string name="views_scrollbars_1_basic">Views/ScrollBars/1. Basic</string>
+
+    <string name="views_scrollbars_2_fancy">Views/ScrollBars/2. Fancy</string>
+
+    <string name="views_scrollbars_3_style">Views/ScrollBars/3. Style</string>
+
+    <string name="views_search_view_action_bar">Views/Search View/Action Bar</string>
+
+    <string name="views_search_view_always_expanded">Views/Search View/Always Expanded</string>
+
+    <string name="views_search_view_filter">Views/Search View/Filter</string>
+
+    <string name="views_secure_view">Views/Secure View</string>
+
+    <string name="views_seek_bar">Views/Seek Bar</string>
+
+    <string name="views_spinner">Views/Spinner</string>
+
+    <string name="views_splitting_touches_across_views">Views/Splitting Touches across Views</string>
+
+    <string name="views_switches">Views/Switches</string>
+
+    <string name="views_system_ui_visibility_content_browser">Views/System UI Visibility/Content Browser</string>
+
+    <string name="views_system_ui_visibility_content_browser_nav_bar">Views/System UI Visibility/Content Browser Nav Bar</string>
+
+    <string name="views_system_ui_visibility_game">Views/System UI Visibility/Game</string>
+
+    <string name="views_system_ui_visibility_system_ui_modes">Views/System UI Visibility/System UI Modes</string>
+
+    <string name="views_system_ui_visibility_system_ui_modes_overlay">Views/System UI Visibility/System UI Modes Overlay</string>
+
+    <string name="views_system_ui_visibility_translucent_bars">Views/System UI Visibility/Translucent Bars</string>
+
+    <string name="views_system_ui_visibility_video_player">Views/System UI Visibility/Video Player</string>
+
+    <string name="views_tabs_1_content_by_id">Views/Tabs/1. Content By Id</string>
+
+    <string name="views_tabs_2_content_by_factory">Views/Tabs/2. Content By Factory</string>
+
+    <string name="views_tabs_3_content_by_intent">Views/Tabs/3. Content By Intent</string>
+
+    <string name="views_tabs_4_non_holo_theme">Views/Tabs/4. Non Holo theme</string>
+
+    <string name="views_tabs_5_scrollable">Views/Tabs/5. Scrollable</string>
+
+    <string name="views_tabs_6_right_aligned">Views/Tabs/6. Right aligned</string>
+
+    <string name="views_text_edittext">Views/Text/EditText</string>
+
+    <string name="views_text_linkify">Views/Text/Linkify</string>
+
+    <string name="views_text_logtextbox">Views/Text/LogTextBox</string>
+
+    <string name="views_text_marquee">Views/Text/Marquee</string>
+
+    <string name="views_text_textclock">Views/Text/TextClock</string>
+
+    <string name="views_text_textswitcher">Views/Text/TextSwitcher</string>
+
+    <string name="views_text_textview">Views/Text/TextView</string>
+
+    <string name="views_tooltips">Views/Tooltips</string>
+
+    <string name="views_visibility">Views/Visibility</string>
+
+    <string name="views_webview">Views/WebView</string>
+
+</resources>

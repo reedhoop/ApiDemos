@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-     Copyright (C) 2007 The Android Open Source Project
+<!-- Copyright (C) 2007 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -17,36 +16,36 @@
 
 <resources>
 
-    <!-- ===== M3 Semantic Colors (Light) ===== -->
-    <color name="app_color_primary">#FF1B6EF3</color>
-    <color name="app_color_on_primary">#FFFFFFFF</color>
-    <color name="app_color_primary_container">#FFD1E4FF</color>
-    <color name="app_color_on_primary_container">#FF001D36</color>
-    <color name="app_color_secondary">#FF535F70</color>
-    <color name="app_color_on_secondary">#FFFFFFFF</color>
-    <color name="app_color_secondary_container">#FFD7E3F7</color>
-    <color name="app_color_on_secondary_container">#FF101C2B</color>
-    <color name="app_color_tertiary">#FF6B5778</color>
-    <color name="app_color_on_tertiary">#FFFFFFFF</color>
-    <color name="app_color_tertiary_container">#FFF2DAFF</color>
-    <color name="app_color_on_tertiary_container">#FF261431</color>
-    <color name="app_color_error">#FFBA1A1A</color>
-    <color name="app_color_on_error">#FFFFFFFF</color>
-    <color name="app_color_error_container">#FFFFDAD6</color>
-    <color name="app_color_on_error_container">#FF410002</color>
-    <color name="app_color_background">#FFFDFBFF</color>
-    <color name="app_color_on_background">#FF1B1B1F</color>
-    <color name="app_color_surface">#FFFDFBFF</color>
-    <color name="app_color_on_surface">#FF1B1B1F</color>
-    <color name="app_color_surface_variant">#FFDFE2EB</color>
-    <color name="app_color_on_surface_variant">#FF43474E</color>
-    <color name="app_color_outline">#FF73777F</color>
-    <color name="app_color_outline_variant">#FFC3C7CF</color>
-    <color name="app_color_surface_container">#FFDFE2EB</color>
-    <color name="app_color_surface_container_high">#FFD9DCE4</color>
-    <color name="app_color_inverse_surface">#FF303034</color>
-    <color name="app_color_inverse_on_surface">#FFF2F0F4</color>
-    <color name="app_color_inverse_primary">#FF9ECAFF</color>
+    <!-- ===== M3 Semantic Colors (Light) - references palette ===== -->
+    <color name="app_color_primary">@color/md_theme_light_primary</color>
+    <color name="app_color_on_primary">@color/md_theme_light_on_primary</color>
+    <color name="app_color_primary_container">@color/md_theme_light_primary_container</color>
+    <color name="app_color_on_primary_container">@color/md_theme_light_on_primary_container</color>
+    <color name="app_color_secondary">@color/md_theme_light_secondary</color>
+    <color name="app_color_on_secondary">@color/md_theme_light_on_secondary</color>
+    <color name="app_color_secondary_container">@color/md_theme_light_secondary_container</color>
+    <color name="app_color_on_secondary_container">@color/md_theme_light_on_secondary_container</color>
+    <color name="app_color_tertiary">@color/md_theme_light_tertiary</color>
+    <color name="app_color_on_tertiary">@color/md_theme_light_on_tertiary</color>
+    <color name="app_color_tertiary_container">@color/md_theme_light_tertiary_container</color>
+    <color name="app_color_on_tertiary_container">@color/md_theme_light_on_tertiary_container</color>
+    <color name="app_color_error">@color/md_theme_light_error</color>
+    <color name="app_color_on_error">@color/md_theme_light_on_error</color>
+    <color name="app_color_error_container">@color/md_theme_light_error_container</color>
+    <color name="app_color_on_error_container">@color/md_theme_light_on_error_container</color>
+    <color name="app_color_background">@color/md_theme_light_background</color>
+    <color name="app_color_on_background">@color/md_theme_light_on_background</color>
+    <color name="app_color_surface">@color/md_theme_light_surface</color>
+    <color name="app_color_on_surface">@color/md_theme_light_on_surface</color>
+    <color name="app_color_surface_variant">@color/md_theme_light_surface_variant</color>
+    <color name="app_color_on_surface_variant">@color/md_theme_light_on_surface_variant</color>
+    <color name="app_color_outline">@color/md_theme_light_outline</color>
+    <color name="app_color_outline_variant">@color/md_theme_light_outline_variant</color>
+    <color name="app_color_surface_container">@color/md_theme_light_surface_container</color>
+    <color name="app_color_surface_container_high">@color/md_theme_light_surface_container_high</color>
+    <color name="app_color_inverse_surface">@color/md_theme_light_inverse_surface</color>
+    <color name="app_color_inverse_on_surface">@color/md_theme_light_inverse_on_surface</color>
+    <color name="app_color_inverse_primary">@color/md_theme_light_inverse_primary</color>
 
     <!-- ===== Demo-specific Colors (preserved from AOSP) ===== -->
     <!-- These colors are used by specific API demonstration activities. -->

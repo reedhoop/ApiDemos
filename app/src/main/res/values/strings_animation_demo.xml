@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Animation Module Strings ===== -->
+
+
+
+    <!-- ================================== -->
+    <!--  initial strings for layout files  -->
+    <!-- ================================== -->
+    <string name="animation_1_instructions">Please enter your password:</string>
+
+    <string name="animation_2_text_1">Freedom</string>
+
+    <string name="animation_2_text_2">is nothing else but</string>
+
+    <string name="animation_2_text_3">a chance to be better.</string>
+
+    <string name="animation_2_text_4">— Albert Camus</string>
+
+    <string name="animation_2_instructions">Select an animation:</string>
+
+    <string name="animation_3_text">Interpolators</string>
+
+
+    <!-- ===== Step 2: Manifest labels ===== -->
+    <string name="animation_activity_transition">Animation/Activity Transition</string>
+
+    <string name="animation_bouncing_balls">Animation/Bouncing Balls</string>
+
+    <string name="animation_cloning">Animation/Cloning</string>
+
+    <string name="animation_custom_evaluator">Animation/Custom Evaluator</string>
+
+    <string name="animation_default_layout_animations">Animation/Default Layout Animations</string>
+
+    <string name="animation_details_of_a_specific_thingy">Animation/Details of a specific thingy</string>
+
+    <string name="animation_events">Animation/Events</string>
+
+    <string name="animation_hide_show_animations">Animation/Hide-Show Animations</string>
+
+    <string name="animation_layout_animations">Animation/Layout Animations</string>
+
+    <string name="animation_loading">Animation/Loading</string>
+
+    <string name="animation_multiple_properties">Animation/Multiple Properties</string>
+
+    <string name="animation_path_animations">Animation/Path Animations</string>
+
+    <string name="animation_reversing">Animation/Reversing</string>
+
+    <string name="animation_seeking">Animation/Seeking</string>
+
+    <string name="animation_simple_transitions">Animation/Simple Transitions</string>
+
+    <string name="animation_view_flip">Animation/View Flip</string>
+
+</resources>

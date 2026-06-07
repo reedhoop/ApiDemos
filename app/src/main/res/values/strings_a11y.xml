@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Accessibility Strings (contentDescription / hint) ===== -->
+
+    <string name="search_hint">Search Demo Hint</string>
+
+    <string name="searchview_hint">Find something</string>
+
+    <string name="cheese_hunt_hint">Cheese hunt</string>
+
+    <string name="autocomplete_5_hint">Typing * will show all of your contacts.</string>
+
+    <string name="autocomplete_6_to_hint">To</string>
+
+    <string name="views_auto_complete_5_contacts_with_hint">Views/Auto Complete/5. Contacts with Hint</string>
+
+</resources>

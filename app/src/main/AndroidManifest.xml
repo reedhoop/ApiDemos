@@ -107,6 +107,13 @@
         </activity>
 
         <!-- Navigation 3 Compose-based demo browser -->
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== App Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".nav3.Nav3DemoActivity"
                 android:label="@string/app_nav3_title"
                 android:exported="true">
@@ -1012,9 +1019,14 @@
         <receiver android:name=".app.DoNothing"
                 android:process=":empty" android:exported="true" />
 
-        <!-- ============================ -->
         <!--  Accessibility examples      -->
-        <!-- ============================ -->
+
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Accessibility Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".accessibility.ClockBackActivity"
             android:label="@string/accessibility_service" android:exported="true">
@@ -1463,6 +1475,13 @@
         <!--        CONTENT PACKAGE SAMPLES        -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Content Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".content.ClipboardSample"
                 android:label="@string/activity_clipboard"
                 android:enabled="@bool/atLeastHoneycomb" android:exported="true">
@@ -1641,6 +1660,13 @@
         <!--     HARDWARE PACKAGE SAMPLES          -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Hardware Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".hardware.ConsumerIr" android:label="@string/hardware_consumer_ir" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1651,6 +1677,13 @@
         <!-- ************************************* -->
         <!--     OS PACKAGE SAMPLES                -->
         <!-- ************************************* -->
+
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== OS Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".os.MorseCode" android:label="@string/os_morse_code" android:exported="true">
             <intent-filter>
@@ -1747,6 +1780,13 @@
         <!-- ************************************* -->
         <!--     ANDROID.ANIMATION PACKAGE SAMPLES         -->
         <!-- ************************************* -->
+
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Animation Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".animation.ActivityTransition"
                 android:label="@string/animation_activity_transition"
@@ -1907,6 +1947,11 @@
         <!-- ************************************* -->
         <!--      VIEW/WIDGET PACKAGE SAMPLES      -->
         <!-- ************************************* -->
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Views Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".view.ChronometerDemo" android:label="@string/views_chronometer" android:exported="true">
             <intent-filter>
@@ -2483,6 +2528,13 @@
             </intent-filter>
         </activity>
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Input Method Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".inputmethod.ShowInputMethodAndSubtypeEnabler"
                   android:label="@string/views_input_method_showinputmethodandsubtypeenabler" android:exported="true">
             <intent-filter>
@@ -2506,6 +2558,13 @@
                 <category android:name="android.intent.category.SAMPLE_CODE" />
             </intent-filter>
         </activity>
+
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Text Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".text.Link"
                   android:label="@string/views_text_linkify" android:exported="true">
@@ -3068,6 +3127,13 @@
         <!--           GRAPHICS SAMPLES            -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Graphics Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".graphics.kube.Kube" android:label="@string/gfx_opengl_es_kube"
                 android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true">
             <intent-filter>
@@ -3491,6 +3557,13 @@
         <!--             MEDIA SAMPLES             -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Media Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".media.MediaPlayerDemo" android:label="@string/media_mediaplayer" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3536,6 +3609,13 @@
         <!--      APPWIDGET PACKAGE SAMPLES           -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== AppWidget Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <receiver android:name=".appwidget.ExampleAppWidgetProvider" android:exported="true">
             <meta-data android:name="android.appwidget.provider"
                     android:resource="@xml/appwidget_provider" />
@@ -3561,6 +3641,13 @@
         <!--             OTHER SAMPLES             -->
         <!-- ************************************* -->
 
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== NFC Module Activities ===== -->
+    <!-- ============================================================ -->
+
         <activity android:name=".nfc.ForegroundDispatch" android:label="@string/nfc_foregrounddispatch" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -3583,6 +3670,13 @@
                 android:resource="@xml/filter_nfc"
             />
         </activity>
+
+
+
+
+    <!-- ============================================================ -->
+    <!-- ===== Security Module Activities ===== -->
+    <!-- ============================================================ -->
 
         <activity android:name=".security.KeyStoreUsage" android:label="@string/security_keystore"
             android:windowSoftInputMode="adjustPan" android:exported="true">

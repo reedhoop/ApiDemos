@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Security Module Strings ===== -->
+
+
+    <!-- =========================== -->
+    <!--  Security API demo strings  -->
+    <!-- =========================== --> <skip />
+
+    <string name="keystore_entries_list">条目列表：</string>
+
+    <string name="keystore_key_ops_header">密钥操作</string>
+
+    <string name="keystore_plaintext">明文：</string>
+
+    <string name="keystore_ciphertext">密文：</string>
+
+    <string name="keystore_sign">签名</string>
+
+    <string name="keystore_verify">验证</string>
+
+    <string name="keystore_delete">删除</string>
+
+    <string name="keystore_generating_header">生成中</string>
+
+    <string name="keystore_entry_alias">条目别名：</string>
+
+    <string name="keystore_generate">生成</string>
+
+    <string name="keystore_no_alias_error">必须提供别名</string>
+
+    <string name="security_keystore">安全/密钥库</string>
+
+</resources>

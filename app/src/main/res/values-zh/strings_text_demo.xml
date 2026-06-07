@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Text Module Strings ===== -->
+
+    <string name="text_to_speech">应用/文字转语音</string>
+
+    <string name="text_undo_default_edit_msg">具有默认 Control-Z 撤销行为的 TextView。</string>
+
+    <string name="text_undo_set_text">设置文本</string>
+
+    <string name="text_undo_append_text">追加</string>
+
+    <string name="text_undo_insert_text">插入</string>
+
+    <string name="text_undo_undo_disabled_msg">已禁用撤销的 TextView。</string>
+
+    <string name="text_undo_length_limit_msg">具有长度限制 InputFilter 的 TextView。</string>
+
+    <string name="text_undo_credit_card_msg">带有 TextWatcher 的信用卡输入字段。</string>
+
+    <string name="text_switcher_1_next_text">下一个</string>
+
+    <string name="text_variable_font">文本/可变字体</string>
+
+</resources>

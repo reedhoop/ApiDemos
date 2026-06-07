@@ -53,14 +53,50 @@
 ```
 res/
 ├── values/
-│   └── strings.xml          # 默认英文（必须）
+│   ├── strings.xml              # 全局/通用字符串
+│   ├── strings_a11y.xml         # 无障碍字符串（_cd / _hint 后缀）
+│   ├── strings_app_demo.xml     # App 模块演示字符串
+│   ├── strings_animation_demo.xml  # Animation 模块字符串
+│   ├── strings_views_demo.xml   # Views 模块字符串
+│   ├── strings_graphics_demo.xml   # Graphics 模块字符串
+│   ├── strings_content_demo.xml    # Content 模块字符串
+│   ├── strings_media_demo.xml      # Media 模块字符串
+│   ├── strings_os_demo.xml         # OS 模块字符串
+│   ├── strings_text_demo.xml       # Text 模块字符串
+│   ├── strings_nfc_demo.xml        # NFC 模块字符串
+│   ├── strings_security_demo.xml   # Security 模块字符串
+│   ├── strings_hardware_demo.xml   # Hardware 模块字符串
+│   ├── strings_accessibility_demo.xml  # Accessibility 模块字符串
+│   ├── colors.xml               # 语义化颜色（引用 palette）
+│   ├── colors_m3_palette.xml    # M3 设计令牌色板值
+│   ├── dimens.xml               # 尺寸
+│   └── themes.xml               # 主题
+├── values-night/
+│   ├── colors.xml               # 暗色语义颜色（引用 dark palette）
+│   └── themes.xml               # 暗色主题
 ├── values-zh/
-│   └── strings.xml          # 中文翻译（必须）
+│   ├── strings.xml              # 中文翻译（全局）
+│   ├── strings_a11y.xml         # 中文无障碍翻译
+│   ├── strings_app_demo.xml     # 中文 App 模块翻译
+│   ├── strings_animation_demo.xml  # 中文 Animation 翻译
+│   ├── strings_views_demo.xml   # 中文 Views 翻译
+│   ├── strings_graphics_demo.xml   # 中文 Graphics 翻译
+│   ├── strings_content_demo.xml    # 中文 Content 翻译
+│   ├── strings_media_demo.xml      # 中文 Media 翻译
+│   ├── strings_os_demo.xml         # 中文 OS 翻译
+│   ├── strings_text_demo.xml       # 中文 Text 翻译
+│   ├── strings_nfc_demo.xml        # 中文 NFC 翻译
+│   ├── strings_security_demo.xml   # 中文 Security 翻译
+│   ├── strings_hardware_demo.xml   # 中文 Hardware 翻译
+│   └── strings_accessibility_demo.xml  # 中文 Accessibility 翻译
+├── drawable/                    # 矢量图 & 形状
+└── layout/                      # 布局（本次不修改）
 ```
 
-- 默认 `values/strings.xml` **必须**为英文。
-- `values-zh/strings.xml` **必须**包含所有默认资源的中文翻译，不得遗漏。
-- 两个文件的 key 集合**必须**完全一致。
+- 默认 `values/` 下的文件**必须**为英文。
+- `values-zh/` 下的文件**必须**包含所有默认资源的中文翻译，不得遗漏。
+- `values/` 和 `values-zh/` 对应文件的 key 集合**必须**完全一致。
+- Android 编译器会自动合并同目录下所有 XML 文件，因此拆分为多文件是安全的。
 
 ### 2.3 占位符
 
@@ -168,12 +204,19 @@ res/
 
   | 前缀 | 适用范围 | 示例 |
   |------|----------|------|
-  | `app_` | 全局通用资源 | `app_name`, `app_color_primary` |
+  | `app_` | 全局通用资源 / App 模块 | `app_name`, `app_color_primary`, `app_screenshot_detection` |
   | `views_` | Views/图形相关 | `views_surface_color`, `views_shape_radius` |
   | `gfx_` | 图形/渲染相关 | `gfx_vertex_shader`, `gfx_color_clear` |
+  | `animation_` | 动画相关 | `animation_cloning`, `animation_bouncing_balls` |
   | `media_` | 媒体/音频相关 | `media_play_label`, `media_color_waveform` |
+  | `content_` | 内容/Provider相关 | `content_clipboard`, `content_storage` |
+  | `os_` | 系统API相关 | `os_mms_messaging`, `os_rotation_vector` |
+  | `text_` | 文本相关 | `text_variable_font` |
+  | `nfc_` | NFC相关 | `nfc_foregrounddispatch` |
+  | `security_` | 安全相关 | `security_keystore` |
+  | `hardware_` | 硬件相关 | `hardware_consumer_ir` |
+  | `accessibility_` | 无障碍相关 | `accessibility_service` |
   | `nav_` | 导航相关 | `nav_destination_home`, `nav_color_indicator` |
-  | `sys_` | 系统API相关 | `sys_permission_label`, `sys_color_status` |
 
 - 同一模块内的资源**必须**使用相同前缀。
 - **严禁**无前缀的资源名。
@@ -191,11 +234,14 @@ res/
 
 - **必须**提供暗色模式变体：
   ```
-  res/values/colors.xml          # 亮色
-  res/values-night/colors.xml    # 暗色
+  res/values/colors.xml          # 亮色语义映射
+  res/values/colors_m3_palette.xml  # M3 色板原始值
+  res/values-night/colors.xml    # 暗色语义映射
   ```
 
-- 亮暗色文件**必须**包含完全相同的 key 集合。
+- 色板层 (`colors_m3_palette.xml`) 存储原始色值（`md_theme_light_*` / `md_theme_dark_*`）。
+- 语义层 (`colors.xml`) 通过 `@color/md_theme_*` 引用色板值。
+- 亮暗色语义文件**必须**包含完全相同的 key 集合。
 
 ### 4.4 尺寸资源
 
@@ -216,31 +262,18 @@ res/
 
 ### 4.5 资源文件组织
 
-```
-res/
-├── values/
-│   ├── strings.xml          # 所有字符串（按前缀分组，注释分隔）
-│   ├── colors.xml           # 语义化颜色
-│   ├── dimens.xml           # 尺寸
-│   └── themes.xml           # 主题
-├── values-night/
-│   ├── colors.xml           # 暗色颜色
-│   └── themes.xml           # 暗色主题
-├── values-zh/
-│   └── strings.xml          # 中文翻译
-├── drawable/                # 矢量图 & 形状
-└── layout/                  # 布局（本次不修改）
-```
-
-- `strings.xml` 内**必须**按前缀分组，用注释分隔：
+- 字符串文件按模块拆分，每个文件对应一个模块前缀。
+- 每个文件**必须**包含 Apache 2.0 许可证头。
+- 每个文件**必须**有 `<resources>` 根标签。
+- 文件内**必须**用注释分组：
 
   ```xml
-  <!-- ===== app: 全局通用 ===== -->
-  <string name="app_name">API Demos</string>
-
-  <!-- ===== views: Views 演示 ===== -->
-  <string name="views_drag_drop_title">Drag and Drop</string>
+  <!-- ===== Animation Module Strings ===== -->
+  <string name="animation_cloning">Animation/Cloning</string>
   ```
+
+- `strings.xml`（全局文件）保留 `xmlns:xliff` 声明。
+- 无模块前缀的字符串归入 `strings.xml`（全局）。
 
 ---
 
@@ -252,7 +285,7 @@ res/
 - [ ] 是否改变了控件调用方式？（如果是 → 回退）
 - [ ] Demo 豁免的硬编码是否加了 `// Demo:` 注释？
 - [ ] 所有用户可见文本是否已提取到 `strings.xml`？
-- [ ] `values/strings.xml` 和 `values-zh/strings.xml` 的 key 集合是否一致？
+- [ ] `values/` 和 `values-zh/` 对应文件的 key 集合是否一致？
 - [ ] 占位符是否使用了 `%1$s` / `%1$d` 格式？中文语序是否调整？
 - [ ] 数量词是否使用了 `<plurals>`？
 - [ ] 有语义图片是否添加了 `_cd` 结尾的 contentDescription？
@@ -261,6 +294,7 @@ res/
 - [ ] 资源命名是否使用了语义化名称 + 模块前缀？
 - [ ] 颜色是否语义化命名并提供了暗色变体？
 - [ ] 尺寸是否提取到了 `dimens.xml`？
+- [ ] 新增字符串是否放入了正确的模块文件？
 
 ---
 
@@ -278,3 +312,5 @@ res/
 | P8 | 使用控件类型命名资源 | 不兼容 Compose 复用 |
 | P9 | 省略暗色模式颜色 | 无障碍 & 体验 |
 | P10 | 在 strings.xml 中使用 `%s` / `%d` | 不支持语序调整 |
+| P11 | 将模块字符串放入全局 strings.xml | 违反模块拆分规则 |
+| P12 | 在 colors.xml 中硬编码色值而不引用 palette | 违反色板分层规则 |

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== App Module Demo Strings ===== -->
+
+    <string name="app_agsl_shader">App/AGSL Shader</string>
+
+    <string name="app_app_archiving">App/App Archiving</string>
+
+    <string name="app_app_links_verification">App/App Links Verification</string>
+
+    <string name="app_application_start_info">App/Application Start Info</string>
+
+    <string name="app_approximate_location">App/Approximate Location</string>
+
+    <string name="app_baseline_profiles">App/Baseline Profiles</string>
+
+    <string name="app_biometric">App/Biometric</string>
+
+    <string name="app_bluetooth_permission">App/Bluetooth Permission</string>
+
+    <string name="app_bubble_notification">App/Bubble Notification</string>
+
+    <string name="app_camerax">App/CameraX</string>
+
+    <string name="app_clipboard_privacy">App/Clipboard Privacy</string>
+
+    <string name="app_compose_animation">App/Compose Animation</string>
+
+    <string name="app_compose_navigation">App/Compose Navigation</string>
+
+    <string name="app_credential_manager">App/Credential Manager</string>
+
+    <string name="app_datastore">App/DataStore</string>
+
+    <string name="app_device_lock">App/Device Lock</string>
+
+    <string name="app_dynamic_color">App/Dynamic Color</string>
+
+    <string name="app_dynamic_shortcuts">App/Dynamic Shortcuts</string>
+
+    <string name="app_edge_to_edge">App/Edge-to-Edge</string>
+
+    <string name="app_embedded_photo_picker">App/Embedded Photo Picker</string>
+
+    <string name="app_exact_alarm_permission">App/Exact Alarm Permission</string>
+
+    <string name="app_foreground_service_types">App/Foreground Service Types</string>
+
+    <string name="app_full_screen_intent">App/Full Screen Intent</string>
+
+    <string name="app_glance_widget">App/Glance Widget</string>
+
+    <string name="app_health_connect">App/Health Connect</string>
+
+    <string name="app_health_connect_fhir">App/Health Connect FHIR</string>
+
+    <string name="app_hilt_di">App/Hilt DI</string>
+
+    <string name="app_kmp">App/KMP</string>
+
+    <string name="app_kotlin_flow">App/Kotlin Flow</string>
+
+    <string name="app_live_updates">App/Live Updates</string>
+
+    <string name="app_media3">App/Media3</string>
+
+    <string name="app_media_permission">App/Media Permission</string>
+
+    <string name="app_media_processing_fgs">App/Media Processing FGS</string>
+
+    <string name="app_mvvm_stateflow">App/MVVM StateFlow</string>
+
+    <string name="app_nearby_wi_fi_devices">App/Nearby Wi-Fi Devices</string>
+
+    <string name="app_notification_background_service">App/Notification/Background Service</string>
+
+    <string name="app_notification_channels">App/Notification Channels</string>
+
+    <string name="app_notification_incomingmessage">App/Notification/IncomingMessage</string>
+
+    <string name="app_notification_incomingmessageview">App/Notification/IncomingMessageView</string>
+
+    <string name="app_notification_notifying_service_controller">App/Notification/Notifying Service Controller</string>
+
+    <string name="app_notification_notifywithtext">App/Notification/NotifyWithText</string>
+
+    <string name="app_notification_permission">App/Notification Permission</string>
+
+    <string name="app_notification_status_bar">App/Notification/Status Bar</string>
+
+    <string name="app_paging_3">App/Paging 3</string>
+
+    <string name="app_partial_photo_access">App/Partial Photo Access</string>
+
+    <string name="app_pdf_renderer">App/PDF Renderer</string>
+
+    <string name="app_per_app_locale">App/Per-App Locale</string>
+
+    <string name="app_per_app_locale_advanced">App/Per-App Locale Advanced</string>
+
+    <string name="app_photo_picker">App/Photo Picker</string>
+
+    <string name="app_play_integrity">App/Play Integrity</string>
+
+    <string name="app_predictive_back">App/Predictive Back</string>
+
+    <string name="app_predictive_back_advanced">App/Predictive Back Advanced</string>
+
+    <string name="app_privacy_sandbox">App/Privacy Sandbox</string>
+
+    <string name="app_progress_notification">App/Progress Notification</string>
+
+    <string name="app_quick_settings_tile">App/Quick Settings Tile</string>
+
+    <string name="app_room_database">App/Room Database</string>
+
+    <string name="app_screen_recording_detection">App/Screen Recording Detection</string>
+
+    <string name="app_screenshot_detection">App/Screenshot Detection</string>
+
+    <string name="app_sdk_minor_version">App/SDK Minor Version</string>
+
+    <string name="app_sensor_discovery">App/Sensor Discovery</string>
+
+    <string name="app_share_target">App/Share Target</string>
+
+    <string name="app_splash_screen">App/Splash Screen</string>
+
+    <string name="app_splash_screen_branding">App/Splash Screen/Branding</string>
+
+    <string name="app_splash_screen_default">App/Splash Screen/Default</string>
+
+    <string name="app_splash_screen_keep_on">App/Splash Screen/Keep-On</string>
+
+    <string name="app_usb_host">App/USB Host</string>
+
+    <string name="app_vulkan">App/Vulkan</string>
+
+    <string name="app_window_manager_foldable">App/Window Manager Foldable</string>
+
+    <string name="app_workmanager">App/WorkManager</string>
+
+</resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-     Copyright (C) 2007 The Android Open Source Project
+<!-- Copyright (C) 2007 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -17,35 +16,35 @@
 
 <resources>
 
-    <!-- ===== M3 Semantic Colors (Dark) ===== -->
-    <color name="app_color_primary">#FF9ECAFF</color>
-    <color name="app_color_on_primary">#FF003258</color>
-    <color name="app_color_primary_container">#FF00497D</color>
-    <color name="app_color_on_primary_container">#FFD1E4FF</color>
-    <color name="app_color_secondary">#FFBBC7DB</color>
-    <color name="app_color_on_secondary">#FF253140</color>
-    <color name="app_color_secondary_container">#FF3C4858</color>
-    <color name="app_color_on_secondary_container">#FFD7E3F7</color>
-    <color name="app_color_tertiary">#FFD6BEE4</color>
-    <color name="app_color_on_tertiary">#FF3C2D47</color>
-    <color name="app_color_tertiary_container">#FF54435F</color>
-    <color name="app_color_on_tertiary_container">#FFF2DAFF</color>
-    <color name="app_color_error">#FFFFB4AB</color>
-    <color name="app_color_on_error">#FF690005</color>
-    <color name="app_color_error_container">#FF93000A</color>
-    <color name="app_color_on_error_container">#FFFFDAD6</color>
-    <color name="app_color_background">#FF1B1B1F</color>
-    <color name="app_color_on_background">#FFE3E2E6</color>
-    <color name="app_color_surface">#FF1B1B1F</color>
-    <color name="app_color_on_surface">#FFE3E2E6</color>
-    <color name="app_color_surface_variant">#FF43474E</color>
-    <color name="app_color_on_surface_variant">#FFC3C7CF</color>
-    <color name="app_color_outline">#FF8D9199</color>
-    <color name="app_color_outline_variant">#FF43474E</color>
-    <color name="app_color_surface_container">#FF37393F</color>
-    <color name="app_color_surface_container_high">#FF424349</color>
-    <color name="app_color_inverse_surface">#FFE3E2E6</color>
-    <color name="app_color_inverse_on_surface">#FF303034</color>
-    <color name="app_color_inverse_primary">#FF1B6EF3</color>
+    <!-- ===== M3 Semantic Colors (Dark) - references palette ===== -->
+    <color name="app_color_primary">@color/md_theme_dark_primary</color>
+    <color name="app_color_on_primary">@color/md_theme_dark_on_primary</color>
+    <color name="app_color_primary_container">@color/md_theme_dark_primary_container</color>
+    <color name="app_color_on_primary_container">@color/md_theme_dark_on_primary_container</color>
+    <color name="app_color_secondary">@color/md_theme_dark_secondary</color>
+    <color name="app_color_on_secondary">@color/md_theme_dark_on_secondary</color>
+    <color name="app_color_secondary_container">@color/md_theme_dark_secondary_container</color>
+    <color name="app_color_on_secondary_container">@color/md_theme_dark_on_secondary_container</color>
+    <color name="app_color_tertiary">@color/md_theme_dark_tertiary</color>
+    <color name="app_color_on_tertiary">@color/md_theme_dark_on_tertiary</color>
+    <color name="app_color_tertiary_container">@color/md_theme_dark_tertiary_container</color>
+    <color name="app_color_on_tertiary_container">@color/md_theme_dark_on_tertiary_container</color>
+    <color name="app_color_error">@color/md_theme_dark_error</color>
+    <color name="app_color_on_error">@color/md_theme_dark_on_error</color>
+    <color name="app_color_error_container">@color/md_theme_dark_error_container</color>
+    <color name="app_color_on_error_container">@color/md_theme_dark_on_error_container</color>
+    <color name="app_color_background">@color/md_theme_dark_background</color>
+    <color name="app_color_on_background">@color/md_theme_dark_on_background</color>
+    <color name="app_color_surface">@color/md_theme_dark_surface</color>
+    <color name="app_color_on_surface">@color/md_theme_dark_on_surface</color>
+    <color name="app_color_surface_variant">@color/md_theme_dark_surface_variant</color>
+    <color name="app_color_on_surface_variant">@color/md_theme_dark_on_surface_variant</color>
+    <color name="app_color_outline">@color/md_theme_dark_outline</color>
+    <color name="app_color_outline_variant">@color/md_theme_dark_outline_variant</color>
+    <color name="app_color_surface_container">@color/md_theme_dark_surface_container</color>
+    <color name="app_color_surface_container_high">@color/md_theme_dark_surface_container_high</color>
+    <color name="app_color_inverse_surface">@color/md_theme_dark_inverse_surface</color>
+    <color name="app_color_inverse_on_surface">@color/md_theme_dark_inverse_on_surface</color>
+    <color name="app_color_inverse_primary">@color/md_theme_dark_inverse_primary</color>
 
 </resources>

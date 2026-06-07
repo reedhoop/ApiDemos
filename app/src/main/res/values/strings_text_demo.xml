@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Text Module Strings ===== -->
+
+    <string name="text_to_speech">App/Text-To-Speech</string>
+
+    <string name="text_undo_default_edit_msg">TextView with the default Control-Z undo behavior.</string>
+
+    <string name="text_undo_set_text">SetText</string>
+
+    <string name="text_undo_append_text">Append</string>
+
+    <string name="text_undo_insert_text">Insert</string>
+
+    <string name="text_undo_undo_disabled_msg">TextView with undo disabled.</string>
+
+    <string name="text_undo_length_limit_msg">TextView with a length limit InputFilter.</string>
+
+    <string name="text_undo_credit_card_msg">Credit card input field with a TextWatcher.</string>
+
+    <string name="text_switcher_1_next_text">Next</string>
+
+    <string name="text_variable_font">Text/Variable Font</string>
+
+</resources>

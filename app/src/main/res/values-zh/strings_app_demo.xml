@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== App Module Demo Strings ===== -->
+
+    <string name="app_agsl_shader">应用/AGSL 着色器</string>
+
+    <string name="app_app_archiving">应用/应用归档</string>
+
+    <string name="app_app_links_verification">应用/应用链接验证</string>
+
+    <string name="app_application_start_info">应用/应用启动信息</string>
+
+    <string name="app_approximate_location">应用/大致位置</string>
+
+    <string name="app_baseline_profiles">应用/基准配置</string>
+
+    <string name="app_biometric">应用/生物识别</string>
+
+    <string name="app_bluetooth_permission">应用/蓝牙权限</string>
+
+    <string name="app_bubble_notification">应用/气泡通知</string>
+
+    <string name="app_camerax">应用/CameraX</string>
+
+    <string name="app_clipboard_privacy">应用/剪贴板隐私</string>
+
+    <string name="app_compose_animation">应用/Compose 动画</string>
+
+    <string name="app_compose_navigation">应用/Compose 导航</string>
+
+    <string name="app_credential_manager">应用/凭据管理器</string>
+
+    <string name="app_datastore">应用/DataStore</string>
+
+    <string name="app_device_lock">应用/设备锁定</string>
+
+    <string name="app_dynamic_color">应用/动态颜色</string>
+
+    <string name="app_dynamic_shortcuts">应用/动态快捷方式</string>
+
+    <string name="app_edge_to_edge">应用/边到边</string>
+
+    <string name="app_embedded_photo_picker">应用/内嵌照片选择器</string>
+
+    <string name="app_exact_alarm_permission">应用/精确闹钟权限</string>
+
+    <string name="app_foreground_service_types">应用/前台服务类型</string>
+
+    <string name="app_full_screen_intent">应用/全屏意图</string>
+
+    <string name="app_glance_widget">应用/Glance 小部件</string>
+
+    <string name="app_health_connect">应用/健康连接</string>
+
+    <string name="app_health_connect_fhir">应用/健康连接 FHIR</string>
+
+    <string name="app_hilt_di">应用/Hilt 依赖注入</string>
+
+    <string name="app_kmp">应用/KMP</string>
+
+    <string name="app_kotlin_flow">应用/Kotlin Flow</string>
+
+    <string name="app_live_updates">应用/实时更新</string>
+
+    <string name="app_media3">应用/Media3</string>
+
+    <string name="app_media_permission">应用/媒体权限</string>
+
+    <string name="app_media_processing_fgs">应用/媒体处理前台服务</string>
+
+    <string name="app_mvvm_stateflow">应用/MVVM StateFlow</string>
+
+    <string name="app_nearby_wi_fi_devices">应用/附近 Wi-Fi 设备</string>
+
+    <string name="app_notification_background_service">应用/通知/后台服务</string>
+
+    <string name="app_notification_channels">应用/通知渠道</string>
+
+    <string name="app_notification_incomingmessage">应用/通知/收到的消息</string>
+
+    <string name="app_notification_incomingmessageview">应用/通知/收到的消息视图</string>
+
+    <string name="app_notification_notifying_service_controller">应用/通知/通知服务控制器</string>
+
+    <string name="app_notification_notifywithtext">应用/通知/文本通知</string>
+
+    <string name="app_notification_permission">应用/通知权限</string>
+
+    <string name="app_notification_status_bar">应用/通知/状态栏</string>
+
+    <string name="app_paging_3">应用/分页 3</string>
+
+    <string name="app_partial_photo_access">应用/部分照片访问</string>
+
+    <string name="app_pdf_renderer">应用/PDF 渲染器</string>
+
+    <string name="app_per_app_locale">应用/按应用语言</string>
+
+    <string name="app_per_app_locale_advanced">应用/按应用语言高级</string>
+
+    <string name="app_photo_picker">应用/照片选择器</string>
+
+    <string name="app_play_integrity">应用/Play 完整性</string>
+
+    <string name="app_predictive_back">应用/预测性返回</string>
+
+    <string name="app_predictive_back_advanced">应用/预测性返回高级</string>
+
+    <string name="app_privacy_sandbox">应用/隐私沙盒</string>
+
+    <string name="app_progress_notification">应用/进度通知</string>
+
+    <string name="app_quick_settings_tile">应用/快速设置磁贴</string>
+
+    <string name="app_room_database">应用/Room 数据库</string>
+
+    <string name="app_screen_recording_detection">应用/屏幕录制检测</string>
+
+    <string name="app_screenshot_detection">应用/截屏检测</string>
+
+    <string name="app_sdk_minor_version">应用/SDK 次版本</string>
+
+    <string name="app_sensor_discovery">应用/传感器发现</string>
+
+    <string name="app_share_target">应用/分享目标</string>
+
+    <string name="app_splash_screen">应用/启动画面</string>
+
+    <string name="app_splash_screen_branding">应用/启动画面/品牌</string>
+
+    <string name="app_splash_screen_default">应用/启动画面/默认</string>
+
+    <string name="app_splash_screen_keep_on">应用/启动画面/保持显示</string>
+
+    <string name="app_usb_host">应用/USB 主机</string>
+
+    <string name="app_vulkan">应用/Vulkan</string>
+
+    <string name="app_window_manager_foldable">应用/窗口管理器折叠屏</string>
+
+    <string name="app_workmanager">应用/WorkManager</string>
+
+</resources>

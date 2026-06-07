@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Content Module Strings ===== -->
+
+    <string name="process_text_title">内容/处理文本 Intent</string>
+
+    <string name="process_text_received_text_title">收到的文本选择</string>
+
+    <string name="process_text_finish_readonly">完成</string>
+
+    <string name="process_text_finish">替换</string>
+
+    <string name="process_text_no_text_received">未收到文本。</string>
+
+    <string name="process_text_no_text_process_intent_received">尝试在其他应用中选择一些文本，并在其选择菜单的选项列表中找到此应用的名称。</string>
+
+    <string name="process_text_send_title">选择要处理的文本</string>
+
+    <string name="process_text_send_description">从此文本框中选择一段文本以触发文本选择操作模式。在那里，您会找到 \"ApiDemos\"。那是因为此应用声明它可以处理文本处理 Intent。尝试选择该操作以将选中的文本发送到该 Activity 并取回处理后的文本。</string>
+
+</resources>

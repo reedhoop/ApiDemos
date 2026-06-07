@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <!-- ===== Views Module Strings ===== -->
+
+    <string name="views_animation_3d_transition">视图/动画/3D 过渡</string>
+
+    <string name="views_animation_interpolators">视图/动画/插值器</string>
+
+    <string name="views_animation_push">视图/动画/推入</string>
+
+    <string name="views_animation_shake">视图/动画/摇晃</string>
+
+    <string name="views_auto_complete_1_screen_top">视图/自动完成/1. 屏幕顶部</string>
+
+    <string name="views_auto_complete_2_screen_bottom">视图/自动完成/2. 屏幕底部</string>
+
+    <string name="views_auto_complete_3_scroll">视图/自动完成/3. 滚动</string>
+
+    <string name="views_auto_complete_4_contacts">视图/自动完成/4. 联系人</string>
+
+    <string name="views_auto_complete_6_multiple_items">视图/自动完成/6. 多个条目</string>
+
+    <string name="views_buttons">视图/按钮</string>
+
+    <string name="views_chronometer">视图/计时器</string>
+
+    <string name="views_controls_1_light_theme">视图/控件/1. 浅色主题</string>
+
+    <string name="views_controls_2_dark_theme">视图/控件/2. 深色主题</string>
+
+    <string name="views_controls_3_holo_light_theme">视图/控件/3. Holo 浅色主题</string>
+
+    <string name="views_controls_4_holo_dark_theme">视图/控件/4. Holo 深色主题</string>
+
+    <string name="views_controls_5_material_light_theme">视图/控件/5. Material 浅色主题</string>
+
+    <string name="views_controls_6_material_dark_theme">视图/控件/6. Material 深色主题</string>
+
+    <string name="views_controls_7_custom_theme">视图/控件/7. 自定义主题</string>
+
+    <string name="views_controls_8_current_or_old_theme">视图/控件/8. 当前或旧主题</string>
+
+    <string name="views_controls_9_default_theme">视图/控件/9. 默认主题</string>
+
+    <string name="views_custom">视图/自定义</string>
+
+    <string name="views_date_widgets_1_dialog">视图/日期控件/1. 对话框</string>
+
+    <string name="views_date_widgets_2_inline">视图/日期控件/2. 内嵌</string>
+
+    <string name="views_drag_and_drop">视图/拖放</string>
+
+    <string name="views_expandable_lists_1_custom_adapter">视图/可展开列表/1. 自定义适配器</string>
+
+    <string name="views_expandable_lists_2_cursor_people">视图/可展开列表/2. 游标（联系人）</string>
+
+    <string name="views_expandable_lists_3_simple_adapter">视图/可展开列表/3. 简单适配器</string>
+
+    <string name="views_focus_1_vertical">视图/焦点/1. 垂直</string>
+
+    <string name="views_focus_2_horizontal">视图/焦点/2. 水平</string>
+
+    <string name="views_focus_3_circular">视图/焦点/3. 环形</string>
+
+    <string name="views_focus_4_internal_selection">视图/焦点/4. 内部选择</string>
+
+    <string name="views_focus_5_sequential_tab_order">视图/焦点/5. 顺序（Tab 序）</string>
+
+    <string name="views_focus_6_window_focus_observer">视图/焦点/6. 窗口焦点观察器</string>
+
+    <string name="views_game_controller_input">视图/游戏控制器输入</string>
+
+    <string name="views_grid_1_icon_grid">视图/网格/1. 图标网格</string>
+
+    <string name="views_grid_2_photo_grid">视图/网格/2. 照片网格</string>
+
+    <string name="views_grid_3_selection_mode">视图/网格/3. 选择模式</string>
+
+    <string name="views_hover_events">视图/悬停事件</string>
+
+    <string name="views_imagebutton">视图/图片按钮</string>
+
+    <string name="views_imageview">视图/图片视图</string>
+
+    <string name="views_input_method_hintlocales">视图/输入法/提示语言区域</string>
+
+    <string name="views_input_method_showinputmethodandsubtypeenabler">视图/输入法/显示输入法和子类型启用器</string>
+
+    <string name="views_layout_animation_1_grid_fade">视图/布局动画/1. 网格淡入</string>
+
+    <string name="views_layout_animation_2_list_cascade">视图/布局动画/2. 列表级联</string>
+
+    <string name="views_layout_animation_3_reverse_order">视图/布局动画/3. 反序</string>
+
+    <string name="views_layout_animation_4_randomize">视图/布局动画/4. 随机</string>
+
+    <string name="views_layout_animation_5_grid_direction">视图/布局动画/5. 网格方向</string>
+
+    <string name="views_layout_animation_6_wave_scale">视图/布局动画/6. 波浪缩放</string>
+
+    <string name="views_layout_animation_7_nested_animations">视图/布局动画/7. 嵌套动画</string>
+
+    <string name="views_layouts_baseline_1_top">视图/布局/基线/1. 顶部</string>
+
+    <string name="views_layouts_baseline_2_bottom">视图/布局/基线/2. 底部</string>
+
+    <string name="views_layouts_baseline_3_center">视图/布局/基线/3. 居中</string>
+
+    <string name="views_layouts_baseline_4_everywhere">视图/布局/基线/4. 全部</string>
+
+    <string name="views_layouts_baseline_5_multi_line">视图/布局/基线/5. 多行</string>
+
+    <string name="views_layouts_baseline_6_relative">视图/布局/基线/6. 相对</string>
+
+    <string name="views_layouts_baseline_nested_example_1">视图/布局/基线/嵌套示例 1</string>
+
+    <string name="views_layouts_baseline_nested_example_2">视图/布局/基线/嵌套示例 2</string>
+
+    <string name="views_layouts_baseline_nested_example_3">视图/布局/基线/嵌套示例 3</string>
+
+    <string name="views_layouts_customlayout">视图/布局/自定义布局</string>
+
+    <string name="views_layouts_gridlayout_1_simple_form">视图/布局/网格布局/1. 简单表单</string>
+
+    <string name="views_layouts_gridlayout_2_form_xml">视图/布局/网格布局/2. 表单 (XML)</string>
+
+    <string name="views_layouts_gridlayout_3_form_java">视图/布局/网格布局/3. 表单 (Java)</string>
+
+    <string name="views_layouts_horizontalscrollview">视图/布局/水平滚动视图</string>
+
+    <string name="views_layouts_linearlayout_01_vertical">视图/布局/线性布局/01. 垂直</string>
+
+    <string name="views_layouts_linearlayout_02_vertical_fill_screen">视图/布局/线性布局/02. 垂直（填充屏幕）</string>
+
+    <string name="views_layouts_linearlayout_03_vertical_padded">视图/布局/线性布局/03. 垂直（带内边距）</string>
+
+    <string name="views_layouts_linearlayout_04_horizontal">视图/布局/线性布局/04. 水平</string>
+
+    <string name="views_layouts_linearlayout_05_simple_form">视图/布局/线性布局/05. 简单表单</string>
+
+    <string name="views_layouts_linearlayout_06_uniform_size">视图/布局/线性布局/06. 统一大小</string>
+
+    <string name="views_layouts_linearlayout_07_fill_parent">视图/布局/线性布局/07. 填充父容器</string>
+
+    <string name="views_layouts_linearlayout_08_gravity">视图/布局/线性布局/08. 对齐方式</string>
+
+    <string name="views_layouts_linearlayout_09_layout_weight">视图/布局/线性布局/09. 布局权重</string>
+
+    <string name="views_layouts_linearlayout_10_background_image">视图/布局/线性布局/10. 背景图片</string>
+
+    <string name="views_layouts_relativelayout_1_vertical">视图/布局/相对布局/1. 垂直</string>
+
+    <string name="views_layouts_relativelayout_2_simple_form">视图/布局/相对布局/2. 简单表单</string>
+
+    <string name="views_layouts_scrollview_1_short">视图/布局/滚动视图/1. 短</string>
+
+    <string name="views_layouts_scrollview_2_long">视图/布局/滚动视图/2. 长</string>
+
+    <string name="views_layouts_scrollview_3_internal_selection">视图/布局/滚动视图/3. 内部选择</string>
+
+    <string name="views_layouts_tablelayout_01_basic">视图/布局/表格布局/01. 基本</string>
+
+    <string name="views_layouts_tablelayout_02_empty_cells">视图/布局/表格布局/02. 空单元格</string>
+
+    <string name="views_layouts_tablelayout_03_long_content">视图/布局/表格布局/03. 长内容</string>
+
+    <string name="views_layouts_tablelayout_04_stretchable">视图/布局/表格布局/04. 可拉伸</string>
+
+    <string name="views_layouts_tablelayout_05_spanning_and_stretchable">视图/布局/表格布局/05. 跨列与可拉伸</string>
+
+    <string name="views_layouts_tablelayout_06_more_spanning_and_stretchable">视图/布局/表格布局/06. 更多跨列与可拉伸</string>
+
+    <string name="views_layouts_tablelayout_07_column_collapse">视图/布局/表格布局/07. 列折叠</string>
+
+    <string name="views_layouts_tablelayout_08_toggle_stretch">视图/布局/表格布局/08. 切换拉伸</string>
+
+    <string name="views_layouts_tablelayout_09_toggle_shrink">视图/布局/表格布局/09. 切换收缩</string>
+
+    <string name="views_layouts_tablelayout_10_simple_form">视图/布局/表格布局/10. 简单表单</string>
+
+    <string name="views_layouts_tablelayout_11_gravity">视图/布局/表格布局/11. 对齐方式</string>
+
+    <string name="views_layouts_tablelayout_12_cell_spanning">视图/布局/表格布局/12. 单元格跨列</string>
+
+    <string name="views_lists_01_array">视图/列表/01. 数组</string>
+
+    <string name="views_lists_02_cursor_people">视图/列表/02. 游标（联系人）</string>
+
+    <string name="views_lists_03_cursor_phones">视图/列表/03. 游标（电话）</string>
+
+    <string name="views_lists_04_listadapter">视图/列表/04. 列表适配器</string>
+
+    <string name="views_lists_05_separators">视图/列表/05. 分隔符</string>
+
+    <string name="views_lists_06_listadapter_collapsed">视图/列表/06. 列表适配器折叠</string>
+
+    <string name="views_lists_07_cursor_phones">视图/列表/07. 游标（电话）</string>
+
+    <string name="views_lists_08_photos">视图/列表/08. 照片</string>
+
+    <string name="views_lists_09_array_overlay">视图/列表/09. 数组（叠加）</string>
+
+    <string name="views_lists_10_single_choice_list">视图/列表/10. 单选列表</string>
+
+    <string name="views_lists_11_multiple_choice_list">视图/列表/11. 多选列表</string>
+
+    <string name="views_lists_12_transcript">视图/列表/12. 文字记录</string>
+
+    <string name="views_lists_13_slow_adapter">视图/列表/13. 慢速适配器</string>
+
+    <string name="views_lists_14_efficient_adapter">视图/列表/14. 高效适配器</string>
+
+    <string name="views_lists_15_selection_mode">视图/列表/15. 选择模式</string>
+
+    <string name="views_lists_16_border_selection_mode">视图/列表/16. 边框选择模式</string>
+
+    <string name="views_lists_17_activate_items">视图/列表/17. 激活条目</string>
+
+    <string name="views_number_picker">视图/数字选择器</string>
+
+    <string name="views_overlay_window">视图/叠加窗口</string>
+
+    <string name="views_pointer_shapes">视图/指针形状</string>
+
+    <string name="views_popup_menu">视图/弹出菜单</string>
+
+    <string name="views_progress_bar_1_incremental">视图/进度条/1. 递增</string>
+
+    <string name="views_progress_bar_2_smooth">视图/进度条/2. 平滑</string>
+
+    <string name="views_progress_bar_3_dialogs">视图/进度条/3. 对话框</string>
+
+    <string name="views_radio_group">视图/单选组</string>
+
+    <string name="views_rating_bar">视图/评分条</string>
+
+    <string name="views_requested_frame_rate">视图/请求帧率</string>
+
+    <string name="views_rotating_button">视图/旋转按钮</string>
+
+    <string name="views_scrollbars_1_basic">视图/滚动条/1. 基本</string>
+
+    <string name="views_scrollbars_2_fancy">视图/滚动条/2. 花式</string>
+
+    <string name="views_scrollbars_3_style">视图/滚动条/3. 样式</string>
+
+    <string name="views_search_view_action_bar">视图/搜索视图/操作栏</string>
+
+    <string name="views_search_view_always_expanded">视图/搜索视图/始终展开</string>
+
+    <string name="views_search_view_filter">视图/搜索视图/过滤器</string>
+
+    <string name="views_secure_view">视图/安全视图</string>
+
+    <string name="views_seek_bar">视图/拖动条</string>
+
+    <string name="views_spinner">视图/下拉列表</string>
+
+    <string name="views_splitting_touches_across_views">视图/跨视图拆分触摸</string>
+
+    <string name="views_switches">视图/开关</string>
+
+    <string name="views_system_ui_visibility_content_browser">视图/系统 UI 可见性/内容浏览器</string>
+
+    <string name="views_system_ui_visibility_content_browser_nav_bar">视图/系统 UI 可见性/内容浏览器导航栏</string>
+
+    <string name="views_system_ui_visibility_game">视图/系统 UI 可见性/游戏</string>
+
+    <string name="views_system_ui_visibility_system_ui_modes">视图/系统 UI 可见性/系统 UI 模式</string>
+
+    <string name="views_system_ui_visibility_system_ui_modes_overlay">视图/系统 UI 可见性/系统 UI 模式叠加</string>
+
+    <string name="views_system_ui_visibility_translucent_bars">视图/系统 UI 可见性/半透明栏</string>
+
+    <string name="views_system_ui_visibility_video_player">视图/系统 UI 可见性/视频播放器</string>
+
+    <string name="views_tabs_1_content_by_id">视图/标签页/1. 按 ID 获取内容</string>
+
+    <string name="views_tabs_2_content_by_factory">视图/标签页/2. 按工厂获取内容</string>
+
+    <string name="views_tabs_3_content_by_intent">视图/标签页/3. 按 Intent 获取内容</string>
+
+    <string name="views_tabs_4_non_holo_theme">视图/标签页/4. 非 Holo 主题</string>
+
+    <string name="views_tabs_5_scrollable">视图/标签页/5. 可滚动</string>
+
+    <string name="views_tabs_6_right_aligned">视图/标签页/6. 右对齐</string>
+
+    <string name="views_text_edittext">视图/文本/编辑框</string>
+
+    <string name="views_text_linkify">视图/文本/链接化</string>
+
+    <string name="views_text_logtextbox">视图/文本/日志文本框</string>
+
+    <string name="views_text_marquee">视图/文本/跑马灯</string>
+
+    <string name="views_text_textclock">视图/文本/文本时钟</string>
+
+    <string name="views_text_textswitcher">视图/文本/文本切换器</string>
+
+    <string name="views_text_textview">视图/文本/文本视图</string>
+
+    <string name="views_tooltips">视图/工具提示</string>
+
+    <string name="views_visibility">视图/可见性</string>
+
+    <string name="views_webview">视图/WebView</string>
+
+</resources>
