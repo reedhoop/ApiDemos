@@ -102,8 +102,12 @@ public class FragmentLayout extends Activity {
             super.onActivityCreated(savedInstanceState);
 
             // Populate list with our static array of titles.
+            String[] titles = new String[Shakespeare.TITLES.length];
+            for (int i = 0; i < Shakespeare.TITLES.length; i++) {
+                titles[i] = getString(Shakespeare.TITLES[i]);
+            }
             setListAdapter(new ArrayAdapter<String>(getActivity(),
-                    android.R.layout.simple_list_item_activated_1, Shakespeare.TITLES));
+                    android.R.layout.simple_list_item_activated_1, titles));
 
             // Check to see if we have a frame in which to embed the details
             // fragment directly in the containing UI.
@@ -223,7 +227,7 @@ public class FragmentLayout extends Activity {
                     4, getActivity().getResources().getDisplayMetrics());
             text.setPadding(padding, padding, padding, padding);
             scroller.addView(text);
-            text.setText(Shakespeare.DIALOGUE[getShownIndex()]);
+            text.setText(getString(Shakespeare.DIALOGUE[getShownIndex()]));
             return scroller;
         }
     }

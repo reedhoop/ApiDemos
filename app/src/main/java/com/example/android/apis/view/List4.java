@@ -92,12 +92,12 @@ public class List4 extends ListActivity {
         public View getView(int position, View convertView, ViewGroup parent) {
             SpeechView sv;
             if (convertView == null) {
-                sv = new SpeechView(mContext, Shakespeare.TITLES[position],
-                        Shakespeare.DIALOGUE[position]);
+                sv = new SpeechView(mContext, mContext.getString(Shakespeare.TITLES[position]),
+                        mContext.getString(Shakespeare.DIALOGUE[position]));
             } else {
                 sv = (SpeechView) convertView;
-                sv.setTitle(Shakespeare.TITLES[position]);
-                sv.setDialogue(Shakespeare.DIALOGUE[position]);
+                sv.setTitle(mContext.getString(Shakespeare.TITLES[position]));
+                sv.setDialogue(mContext.getString(Shakespeare.DIALOGUE[position]));
             }
 
             return sv;

@@ -48,8 +48,12 @@ public class FragmentListArray extends Activity {
         @Override
         public void onActivityCreated(Bundle savedInstanceState) {
             super.onActivityCreated(savedInstanceState);
+            String[] titles = new String[Shakespeare.TITLES.length];
+            for (int i = 0; i < Shakespeare.TITLES.length; i++) {
+                titles[i] = getString(Shakespeare.TITLES[i]);
+            }
             setListAdapter(new ArrayAdapter<String>(getActivity(),
-                    android.R.layout.simple_list_item_1, Shakespeare.TITLES));
+                    android.R.layout.simple_list_item_1, titles));
         }
 
         @Override
