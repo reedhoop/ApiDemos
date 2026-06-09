@@ -89,7 +89,7 @@ public class Xfermodes extends GraphicsActivity {
             new PorterDuffXfermode(PorterDuff.Mode.SCREEN)
         };
 
-        private static final String[] sLabels = {
+        private static final String[] sLabels = { // Demo: PorterDuff mode names
             "Clear", "Src", "Dst", "SrcOver",
             "DstOver", "SrcIn", "DstIn", "SrcOut",
             "DstOut", "SrcATop", "DstATop", "Xor",

@@ -16,6 +16,8 @@
 
 package com.example.android.apis.graphics;
 
+import com.example.android.apis.R;
+
 import android.os.Bundle;
 import android.app.Dialog;
 import android.content.Context;
@@ -228,6 +230,6 @@ public class ColorPickerDialog extends Dialog {
         };
 
         setContentView(new ColorPickerView(getContext(), l, mInitialColor));
-        setTitle("Pick a Color");
+        setTitle(R.string.gfx_pick_a_color);
     }
 }

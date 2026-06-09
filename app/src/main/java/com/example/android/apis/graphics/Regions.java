@@ -103,22 +103,22 @@ public class Regions extends GraphicsActivity {
 
             canvas.save();
             canvas.translate(0, 140);
-            drawRgn(canvas, Color.RED, "Union", Region.Op.UNION);
+            drawRgn(canvas, Color.RED, "Union", Region.Op.UNION); // Demo: Region.Op label
             canvas.restore();
 
             canvas.save();
             canvas.translate(0, 280);
-            drawRgn(canvas, Color.BLUE, "Xor", Region.Op.XOR);
+            drawRgn(canvas, Color.BLUE, "Xor", Region.Op.XOR); // Demo: Region.Op label
             canvas.restore();
 
             canvas.save();
             canvas.translate(160, 140);
-            drawRgn(canvas, Color.GREEN, "Difference", Region.Op.DIFFERENCE);
+            drawRgn(canvas, Color.GREEN, "Difference", Region.Op.DIFFERENCE); // Demo: Region.Op label
             canvas.restore();
 
             canvas.save();
             canvas.translate(160, 280);
-            drawRgn(canvas, Color.WHITE, "Intersect", Region.Op.INTERSECT);
+            drawRgn(canvas, Color.WHITE, "Intersect", Region.Op.INTERSECT); // Demo: Region.Op label
             canvas.restore();
         }
     }

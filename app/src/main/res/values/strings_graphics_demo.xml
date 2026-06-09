@@ -123,4 +123,46 @@
 
     <string name="gfx_xfermodes">Graphics/Xfermodes</string>
 
+    <!-- ===== Graphics Module UI Strings ===== -->
+
+    <!-- ColorPickerDialog -->
+    <string name="gfx_pick_a_color">Pick a Color</string>
+
+    <!-- DensityActivity labels -->
+    <string name="gfx_density_prescaled_bitmap_in_drawable">Prescaled bitmap in drawable</string>
+    <string name="gfx_density_autoscaled_bitmap_in_drawable">Autoscaled bitmap in drawable</string>
+    <string name="gfx_density_prescaled_resource_drawable">Prescaled resource drawable</string>
+    <string name="gfx_density_inflated_layout">Inflated layout</string>
+    <string name="gfx_density_inflated_styled_layout">Inflated styled layout</string>
+    <string name="gfx_density_prescaled_bitmap">Prescaled bitmap</string>
+    <string name="gfx_density_autoscaled_bitmap">Autoscaled bitmap</string>
+    <string name="gfx_density_no_dpi_resource_drawable">No-dpi resource drawable</string>
+    <string name="gfx_density_prescaled_9patch_resource_drawable">Prescaled 9-patch resource drawable</string>
+
+    <!-- FingerPaint menu items -->
+    <string name="gfx_fingerpaint_color">Color</string>
+    <string name="gfx_fingerpaint_emboss">Emboss</string>
+    <string name="gfx_fingerpaint_blur">Blur</string>
+    <string name="gfx_fingerpaint_erase">Erase</string>
+    <string name="gfx_fingerpaint_srcatop">SrcATop</string>
+
+    <!-- TouchPaint menu items -->
+    <string name="gfx_touchpaint_clear">Clear</string>
+    <string name="gfx_touchpaint_fade">Fade</string>
+
+    <!-- CameraPreview dialog button -->
+    <string name="gfx_camera_close">Close</string>
+
+    <!-- PathInterpolationDemo -->
+    <string name="gfx_path_interpolation_title">Path Interpolation Demo (API 34+)</string>
+    <string name="gfx_path_interpolation_drag_label">Drag to interpolate: Star ← → Heart</string>
+
+    <!-- ShadowCardStack -->
+    <string name="gfx_card_number">Card number %1$d</string>
+
+    <!-- PurgeableBitmap dialog -->
+    <string name="gfx_purgeablebitmap_out_of_memory">Out of memory occurs when the %1$dth Bitmap is decoded.</string>
+    <string name="gfx_purgeablebitmap_complete">Complete decoding %1$d bitmaps without running out of memory.</string>
+    <string name="gfx_purgeablebitmap_yes">Yes</string>
+
 </resources>

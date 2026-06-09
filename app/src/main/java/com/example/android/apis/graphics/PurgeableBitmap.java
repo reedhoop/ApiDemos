@@ -16,6 +16,8 @@
 
 package com.example.android.apis.graphics;
 
+import com.example.android.apis.R;
+
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
@@ -89,24 +91,18 @@ public class PurgeableBitmap extends GraphicsActivity {
     }
 
     private String getDialogMessage(boolean isOutOfMemory, int index) {
-         StringBuilder sb = new StringBuilder();
          if (isOutOfMemory) {
-             sb.append("Out of memery occurs when the ");
-             sb.append(index);
-             sb.append("th Bitmap is decoded.");
+             return getString(R.string.gfx_purgeablebitmap_out_of_memory, index);
          } else {
-             sb.append("Complete decoding ")
-               .append(index)
-               .append(" bitmaps without running out of memory.");
+             return getString(R.string.gfx_purgeablebitmap_complete, index);
          }
-         return sb.toString();
     }
 
     private void showAlertDialog(String message) {
       AlertDialog.Builder builder = new AlertDialog.Builder(this);
       builder.setMessage(message)
              .setCancelable(false)
-             .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+             .setPositiveButton(R.string.gfx_purgeablebitmap_yes, new DialogInterface.OnClickListener() {
                  public void onClick(DialogInterface dialog, int id) {
                                  }
              });

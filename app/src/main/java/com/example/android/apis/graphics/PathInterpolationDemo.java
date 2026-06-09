@@ -30,6 +30,7 @@ import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import com.example.android.apis.R;
 import com.example.android.apis.EdgeToEdgeHelper;
 
 import java.util.Locale;
@@ -74,7 +75,7 @@ public class PathInterpolationDemo extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         TextView label = new TextView(this);
-        label.setText("Drag to interpolate: Star ← → Heart");
+        label.setText(R.string.gfx_path_interpolation_drag_label);
         label.setPadding(0, 8, 0, 4);
         layout.addView(label);
 
@@ -182,7 +183,7 @@ public class PathInterpolationDemo extends Activity {
             canvas.restore();
 
             // Draw info text
-            String info = String.format(Locale.getDefault(),
+            String info = String.format(Locale.getDefault(), // Demo: dynamic Canvas text
                     "Interpolation: %.0f%%  |  API %s: %s",
                     mInterpolation * 100,
                     Build.VERSION.SDK_INT >= 34 ? "34+ (Path.interpolate)" : "<34 (fallback)",
@@ -198,7 +199,7 @@ public class PathInterpolationDemo extends Activity {
                     iterator.next();
                     segmentCount++;
                 }
-                canvas.drawText("Path segments: " + segmentCount, 20, h - 40, mTextPaint);
+                canvas.drawText("Path segments: " + segmentCount, 20, h - 40, mTextPaint); // Demo: dynamic Canvas text
             }
         }
     }

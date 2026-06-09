@@ -58,7 +58,7 @@ public class Clipping extends GraphicsActivity {
             canvas.drawCircle(30, 70, 30, mPaint);
 
             mPaint.setColor(Color.BLUE);
-            canvas.drawText("Clipping", 100, 30, mPaint);
+            canvas.drawText("Clipping", 100, 30, mPaint); // Demo: drawText API usage
         }
 
         @Override protected void onDraw(Canvas canvas) {

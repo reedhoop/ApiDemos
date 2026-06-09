@@ -16,6 +16,8 @@
 
 package com.example.android.apis.graphics;
 
+import com.example.android.apis.R;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -112,8 +114,8 @@ public class TouchPaint extends GraphicsActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, CLEAR_ID, 0, "Clear");
-        menu.add(0, FADE_ID, 0, "Fade").setCheckable(true);
+        menu.add(0, CLEAR_ID, 0, R.string.gfx_touchpaint_clear);
+        menu.add(0, FADE_ID, 0, R.string.gfx_touchpaint_fade).setCheckable(true);
         return super.onCreateOptionsMenu(menu);
     }
 

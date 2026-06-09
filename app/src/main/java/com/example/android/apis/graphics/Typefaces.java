@@ -47,12 +47,12 @@ public class Typefaces extends GraphicsActivity {
         protected void onDraw(Canvas canvas) {
             canvas.drawColor(Color.WHITE);
             mPaint.setTypeface(null);
-            canvas.drawText("Draw with Default:", 10, 100, mPaint);
-            canvas.drawText("  SAMPLE TEXT", 10, 200, mPaint);
-            canvas.drawText("Draw with Custom Font", 10, 400, mPaint);
-            canvas.drawText("(Custom Font draws 'A' with solid triangle.)", 10, 500, mPaint);
+            canvas.drawText("Draw with Default:", 10, 100, mPaint); // Demo: drawText API usage
+            canvas.drawText("  SAMPLE TEXT", 10, 200, mPaint); // Demo: drawText API usage
+            canvas.drawText("Draw with Custom Font", 10, 400, mPaint); // Demo: drawText API usage
+            canvas.drawText("(Custom Font draws 'A' with solid triangle.)", 10, 500, mPaint); // Demo: drawText API usage
             mPaint.setTypeface(mFace);
-            canvas.drawText("  SAMPLE TEXT", 10, 600, mPaint);
+            canvas.drawText("  SAMPLE TEXT", 10, 600, mPaint); // Demo: drawText API usage
         }
     }
 }

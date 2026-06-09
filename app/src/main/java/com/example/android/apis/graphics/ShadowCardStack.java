@@ -69,7 +69,7 @@ public class ShadowCardStack extends Activity {
         final int max = cardParent.getChildCount();
         for (int i = 0; i < max; i++) {
             TextView card = (TextView) cardParent.getChildAt(i);
-            card.setText("Card number " + i);
+            card.setText(getString(R.string.gfx_card_number, i));
 
             float targetY = (i - (max-1) / 2.0f) * Y;
             Animator expand = ObjectAnimator.ofFloat(card, "translationY", targetY);

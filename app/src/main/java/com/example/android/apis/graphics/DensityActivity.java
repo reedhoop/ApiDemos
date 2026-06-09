@@ -57,57 +57,57 @@ public class DensityActivity extends Activity {
         addBitmapDrawable(layout, R.drawable.logo120dpi, true);
         addBitmapDrawable(layout, R.drawable.logo160dpi, true);
         addBitmapDrawable(layout, R.drawable.logo240dpi, true);
-        addLabelToRoot(root, "Prescaled bitmap in drawable");
+        addLabelToRoot(root, getString(R.string.gfx_density_prescaled_bitmap_in_drawable));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addBitmapDrawable(layout, R.drawable.logo120dpi, false);
         addBitmapDrawable(layout, R.drawable.logo160dpi, false);
         addBitmapDrawable(layout, R.drawable.logo240dpi, false);
-        addLabelToRoot(root, "Autoscaled bitmap in drawable");
+        addLabelToRoot(root, getString(R.string.gfx_density_autoscaled_bitmap_in_drawable));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addResourceDrawable(layout, R.drawable.logo120dpi);
         addResourceDrawable(layout, R.drawable.logo160dpi);
         addResourceDrawable(layout, R.drawable.logo240dpi);
-        addLabelToRoot(root, "Prescaled resource drawable");
+        addLabelToRoot(root, getString(R.string.gfx_density_prescaled_resource_drawable));
         addChildToRoot(root, layout);
 
         layout = (LinearLayout)li.inflate(R.layout.density_image_views, null);
-        addLabelToRoot(root, "Inflated layout");
+        addLabelToRoot(root, getString(R.string.gfx_density_inflated_layout));
         addChildToRoot(root, layout);
 
         layout = (LinearLayout)li.inflate(R.layout.density_styled_image_views, null);
-        addLabelToRoot(root, "Inflated styled layout");
+        addLabelToRoot(root, getString(R.string.gfx_density_inflated_styled_layout));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addCanvasBitmap(layout, R.drawable.logo120dpi, true);
         addCanvasBitmap(layout, R.drawable.logo160dpi, true);
         addCanvasBitmap(layout, R.drawable.logo240dpi, true);
-        addLabelToRoot(root, "Prescaled bitmap");
+        addLabelToRoot(root, getString(R.string.gfx_density_prescaled_bitmap));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addCanvasBitmap(layout, R.drawable.logo120dpi, false);
         addCanvasBitmap(layout, R.drawable.logo160dpi, false);
         addCanvasBitmap(layout, R.drawable.logo240dpi, false);
-        addLabelToRoot(root, "Autoscaled bitmap");
+        addLabelToRoot(root, getString(R.string.gfx_density_autoscaled_bitmap));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addResourceDrawable(layout, R.drawable.logonodpi120);
         addResourceDrawable(layout, R.drawable.logonodpi160);
         addResourceDrawable(layout, R.drawable.logonodpi240);
-        addLabelToRoot(root, "No-dpi resource drawable");
+        addLabelToRoot(root, getString(R.string.gfx_density_no_dpi_resource_drawable));
         addChildToRoot(root, layout);
 
         layout = new LinearLayout(this);
         addNinePatchResourceDrawable(layout, R.drawable.smlnpatch120dpi);
         addNinePatchResourceDrawable(layout, R.drawable.smlnpatch160dpi);
         addNinePatchResourceDrawable(layout, R.drawable.smlnpatch240dpi);
-        addLabelToRoot(root, "Prescaled 9-patch resource drawable");
+        addLabelToRoot(root, getString(R.string.gfx_density_prescaled_9patch_resource_drawable));
         addChildToRoot(root, layout);
 
         setContentView(scrollWrap(root));

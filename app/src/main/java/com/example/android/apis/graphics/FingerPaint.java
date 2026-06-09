@@ -16,6 +16,8 @@
 
 package com.example.android.apis.graphics;
 
+import com.example.android.apis.R;
+
 import android.content.Context;
 import android.graphics.*;
 import android.os.Bundle;
@@ -147,11 +149,11 @@ public class FingerPaint extends GraphicsActivity
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
 
-        menu.add(0, COLOR_MENU_ID, 0, "Color").setShortcut('3', 'c');
-        menu.add(0, EMBOSS_MENU_ID, 0, "Emboss").setShortcut('4', 's');
-        menu.add(0, BLUR_MENU_ID, 0, "Blur").setShortcut('5', 'z');
-        menu.add(0, ERASE_MENU_ID, 0, "Erase").setShortcut('5', 'z');
-        menu.add(0, SRCATOP_MENU_ID, 0, "SrcATop").setShortcut('5', 'z');
+        menu.add(0, COLOR_MENU_ID, 0, R.string.gfx_fingerpaint_color).setShortcut('3', 'c');
+        menu.add(0, EMBOSS_MENU_ID, 0, R.string.gfx_fingerpaint_emboss).setShortcut('4', 's');
+        menu.add(0, BLUR_MENU_ID, 0, R.string.gfx_fingerpaint_blur).setShortcut('5', 'z');
+        menu.add(0, ERASE_MENU_ID, 0, R.string.gfx_fingerpaint_erase).setShortcut('5', 'z');
+        menu.add(0, SRCATOP_MENU_ID, 0, R.string.gfx_fingerpaint_srcatop).setShortcut('5', 'z');
 
         /****   Is this the mechanism to extend with filter effects?
         Intent intent = new Intent(null, getIntent().getData());

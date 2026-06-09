@@ -123,4 +123,46 @@
 
     <string name="gfx_xfermodes">图形/混合模式</string>
 
+    <!-- ===== Graphics Module UI Strings ===== -->
+
+    <!-- ColorPickerDialog -->
+    <string name="gfx_pick_a_color">选择颜色</string>
+
+    <!-- DensityActivity labels -->
+    <string name="gfx_density_prescaled_bitmap_in_drawable">预缩放位图（drawable 中）</string>
+    <string name="gfx_density_autoscaled_bitmap_in_drawable">自动缩放位图（drawable 中）</string>
+    <string name="gfx_density_prescaled_resource_drawable">预缩放资源 Drawable</string>
+    <string name="gfx_density_inflated_layout">填充布局</string>
+    <string name="gfx_density_inflated_styled_layout">填充样式布局</string>
+    <string name="gfx_density_prescaled_bitmap">预缩放位图</string>
+    <string name="gfx_density_autoscaled_bitmap">自动缩放位图</string>
+    <string name="gfx_density_no_dpi_resource_drawable">无 dpi 资源 Drawable</string>
+    <string name="gfx_density_prescaled_9patch_resource_drawable">预缩放 .9 资源 Drawable</string>
+
+    <!-- FingerPaint menu items -->
+    <string name="gfx_fingerpaint_color">颜色</string>
+    <string name="gfx_fingerpaint_emboss">浮雕</string>
+    <string name="gfx_fingerpaint_blur">模糊</string>
+    <string name="gfx_fingerpaint_erase">擦除</string>
+    <string name="gfx_fingerpaint_srcatop">SrcATop</string>
+
+    <!-- TouchPaint menu items -->
+    <string name="gfx_touchpaint_clear">清除</string>
+    <string name="gfx_touchpaint_fade">渐隐</string>
+
+    <!-- CameraPreview dialog button -->
+    <string name="gfx_camera_close">关闭</string>
+
+    <!-- PathInterpolationDemo -->
+    <string name="gfx_path_interpolation_title">路径插值演示（API 34+）</string>
+    <string name="gfx_path_interpolation_drag_label">拖动以插值：星形 ← → 心形</string>
+
+    <!-- ShadowCardStack -->
+    <string name="gfx_card_number">卡片编号 %1$d</string>
+
+    <!-- PurgeableBitmap dialog -->
+    <string name="gfx_purgeablebitmap_out_of_memory">解码第 %1$d 张位图时内存不足。</string>
+    <string name="gfx_purgeablebitmap_complete">成功解码 %1$d 张位图，未出现内存不足。</string>
+    <string name="gfx_purgeablebitmap_yes">确定</string>
+
 </resources>

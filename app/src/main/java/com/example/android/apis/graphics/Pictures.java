@@ -45,7 +45,7 @@ public class Pictures extends GraphicsActivity {
 
             p.setColor(Color.GREEN);
             p.setTextSize(30);
-            canvas.drawText("Pictures", 60, 60, p);
+            canvas.drawText("Pictures", 60, 60, p); // Demo: drawText API usage
         }
 
         public SampleView(Context context) {

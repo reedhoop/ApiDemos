@@ -44,7 +44,7 @@ public class ScaleToFit extends GraphicsActivity {
             Matrix.ScaleToFit.END
         };
 
-        private static final String[] sFitLabels = new String[] {
+        private static final String[] sFitLabels = new String[] { // Demo: ScaleToFit enum names
             "FILL", "START", "CENTER", "END"
         };
 

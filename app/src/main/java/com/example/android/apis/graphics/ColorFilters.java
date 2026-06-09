@@ -131,8 +131,8 @@ public class ColorFilters extends GraphicsActivity {
 
             mDrawable.setColorFilter(filter);
             mDrawable.draw(canvas);
-            canvas.drawText("Label", x+1, y+1, mPaint2);
-            canvas.drawText("Label", x, y, mPaint);
+            canvas.drawText("Label", x+1, y+1, mPaint2); // Demo: drawText API usage
+            canvas.drawText("Label", x, y, mPaint); // Demo: drawText API usage
 
             for (Drawable dr : mDrawables) {
                 dr.setColorFilter(filter);

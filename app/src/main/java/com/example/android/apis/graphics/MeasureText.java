@@ -102,11 +102,11 @@ public class MeasureText extends GraphicsActivity {
 
             canvas.translate(mOriginX, mOriginY);
 
-            showText(canvas, "Measure", Paint.Align.LEFT);
+            showText(canvas, "Measure", Paint.Align.LEFT); // Demo: drawText API usage
             canvas.translate(0, 80);
-            showText(canvas, "wiggy!", Paint.Align.CENTER);
+            showText(canvas, "wiggy!", Paint.Align.CENTER); // Demo: drawText API usage
             canvas.translate(0, 80);
-            showText(canvas, "Text", Paint.Align.RIGHT);
+            showText(canvas, "Text", Paint.Align.RIGHT); // Demo: drawText API usage
         }
     }
 }

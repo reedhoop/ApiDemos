@@ -54,7 +54,7 @@ public class AlphaBitmap extends GraphicsActivity {
             p.setTextSize(60);
             p.setTextAlign(Paint.Align.CENTER);
             Paint.FontMetrics fm = p.getFontMetrics();
-            c.drawText("Alpha", x/2, (y-fm.ascent)/2, p);
+            c.drawText("Alpha", x/2, (y-fm.ascent)/2, p); // Demo: drawText API usage
         }
 
         public SampleView(Context context) {

@@ -56,7 +56,7 @@ public class PolyToPoly extends GraphicsActivity {
             float x = 64/2;
             // centering in Y, we need to measure ascent/descent first
             float y = 64/2 - (mFontMetrics.ascent + mFontMetrics.descent)/2;
-            canvas.drawText(src.length/2 + "", x, y, mPaint);
+            canvas.drawText(src.length/2 + "", x, y, mPaint); // Demo: numeric label for poly point count
 
             canvas.restore();
         }

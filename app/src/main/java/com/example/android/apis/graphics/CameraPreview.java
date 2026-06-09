@@ -116,7 +116,7 @@ public class CameraPreview extends Activity {
             if (numberOfCameras == 1) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setMessage(this.getString(R.string.camera_alert))
-                       .setNeutralButton("Close", null);
+                       .setNeutralButton(R.string.gfx_camera_close, null);
                 AlertDialog alert = builder.create();
                 alert.show();
                 return true;

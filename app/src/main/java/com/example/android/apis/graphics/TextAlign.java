@@ -38,11 +38,11 @@ public class TextAlign extends GraphicsActivity {
         private Paint   mPathPaint;
 
         private static final int DY = 30;
-        private static final String TEXT_L = "Left";
-        private static final String TEXT_C = "Center";
-        private static final String TEXT_R = "Right";
-        private static final String POSTEXT = "Positioned";
-        private static final String TEXTONPATH = "Along a path";
+        private static final String TEXT_L = "Left"; // Demo: drawText alignment demo
+        private static final String TEXT_C = "Center"; // Demo: drawText alignment demo
+        private static final String TEXT_R = "Right"; // Demo: drawText alignment demo
+        private static final String POSTEXT = "Positioned"; // Demo: drawPosText demo
+        private static final String TEXTONPATH = "Along a path"; // Demo: drawTextOnPath demo
 
         private static void makePath(Path p) {
             p.moveTo(10, 0);

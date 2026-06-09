@@ -118,10 +118,10 @@ public class SpriteTextRenderer implements GLSurfaceView.Renderer{
         }
         mLabels.initialize(gl);
         mLabels.beginAdding(gl);
-        mLabelA = mLabels.add(gl, "A", mLabelPaint);
-        mLabelB = mLabels.add(gl, "B", mLabelPaint);
-        mLabelC = mLabels.add(gl, "C", mLabelPaint);
-        mLabelMsPF = mLabels.add(gl, "ms/f", mLabelPaint);
+        mLabelA = mLabels.add(gl, "A", mLabelPaint); // Demo: LabelMaker API usage
+        mLabelB = mLabels.add(gl, "B", mLabelPaint); // Demo: LabelMaker API usage
+        mLabelC = mLabels.add(gl, "C", mLabelPaint); // Demo: LabelMaker API usage
+        mLabelMsPF = mLabels.add(gl, "ms/f", mLabelPaint); // Demo: LabelMaker API usage
         mLabels.endAdding(gl);
 
         if (mNumericSprite != null) {
