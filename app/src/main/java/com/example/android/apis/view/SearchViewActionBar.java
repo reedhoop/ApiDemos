@@ -99,17 +99,17 @@ public class SearchViewActionBar extends Activity implements SearchView.OnQueryT
     }
 
     public boolean onQueryTextChange(String newText) {
-        mStatusView.setText("Query = " + newText);
+        mStatusView.setText(getString(R.string.views_search_query, newText));
         return false;
     }
 
     public boolean onQueryTextSubmit(String query) {
-        mStatusView.setText("Query = " + query + " : submitted");
+        mStatusView.setText(getString(R.string.views_search_query_submitted, query));
         return false;
     }
 
     public boolean onClose() {
-        mStatusView.setText("Closed!");
+        mStatusView.setText(R.string.views_search_closed);
         return false;
     }
 

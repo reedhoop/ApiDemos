@@ -15,7 +15,8 @@
     <EditText
         android:id="@+id/process_text_received_text_editable"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:hint="@string/views_process_text_edit_hint" />
 
     <Button
         android:id="@+id/process_text_finish_button"

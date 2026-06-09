@@ -41,7 +41,7 @@
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:gravity="left"
             android:padding="16dp"
-            android:text="A title goes here"
+            android:text="@string/views_content_browser_title"
             />
         <Button
             android:id="@+id/play"

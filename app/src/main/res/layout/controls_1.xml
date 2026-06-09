@@ -70,12 +70,14 @@
                 android:id="@+id/edit"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_controls_edit_hint"
                 android:layout_weight="1" />
 
             <EditText
                 android:id="@+id/edit2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_controls_edit_hint"
                 android:layout_weight="1" />
         </LinearLayout>
 
@@ -170,7 +172,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="400dip"
-            android:text="(And all inside of a ScrollView!)"
+            android:text="@string/views_controls_scrollview_note"
             android:textAppearance="?android:attr/textAppearanceLarge" />
     </LinearLayout>
 

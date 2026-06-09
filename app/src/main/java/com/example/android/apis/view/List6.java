@@ -26,6 +26,8 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.android.apis.R;
+
 
 /**
  * A list view example where the 
@@ -126,16 +128,7 @@ public class List6 extends ListActivity
          * Our data, part 1.
          */
         private String[] mTitles = 
-        {
-                "Henry IV (1)",   
-                "Henry V",
-                "Henry VIII",       
-                "Richard II",
-                "Richard III",
-                "Merchant of Venice",  
-                "Othello",
-                "King Lear"
-        };
+                getResources().getStringArray(R.array.views_list6_titles);
         
         /**
          * Our data, part 2.

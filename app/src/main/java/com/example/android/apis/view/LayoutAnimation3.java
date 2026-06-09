@@ -33,16 +33,6 @@ public class LayoutAnimation3 extends ListActivity {
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
         setListAdapter(new ArrayAdapter<String>(this,
-                android.R.layout.simple_list_item_1, mStrings));
+                android.R.layout.simple_list_item_1, getResources().getStringArray(R.array.views_layout_animation_cities)));
     }
-
-    private String[] mStrings = {
-        "Bordeaux",
-        "Lyon",
-        "Marseille",
-        "Nancy",
-        "Paris",
-        "Toulouse",
-        "Strasbourg"
-    };
 }

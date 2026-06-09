@@ -21,6 +21,8 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
+import com.example.android.apis.R;
+
 /**
  * This example shows how to use choice mode on a list. This list is 
  * in CHOICE_MODE_SINGLE mode, which means the items behave like
@@ -33,7 +35,7 @@ public class List10 extends ListActivity {
         super.onCreate(savedInstanceState);
 
         setListAdapter(new ArrayAdapter<String>(this,
-                android.R.layout.simple_list_item_single_choice, GENRES));
+                android.R.layout.simple_list_item_single_choice, getResources().getStringArray(R.array.views_list_genres)));
         
         final ListView listView = getListView();
 
@@ -41,9 +43,4 @@ public class List10 extends ListActivity {
         listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
     }
 
-
-    private static final String[] GENRES = new String[] {
-        "Action", "Adventure", "Animation", "Children", "Comedy", "Documentary", "Drama",
-        "Foreign", "History", "Independent", "Romance", "Sci-Fi", "Television", "Thriller"
-    };
 }

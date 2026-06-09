@@ -23,7 +23,7 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_weight="0" android:paddingBottom="4dip"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Demonstration of WindowInputToken.FocusObserver to monitor the focus state of a window."/>
+        android:text="@string/views_focus_observer_description"/>
 
     <TextView android:id="@+id/focus_state"
         android:layout_width="match_parent" android:layout_height="wrap_content"

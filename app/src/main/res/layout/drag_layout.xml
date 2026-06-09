@@ -46,7 +46,7 @@
         android:padding="15dp"
         android:layout_below="@id/drag_explanation"
         android:layout_toRightOf="@id/drag_dot_1"
-        dot:legend="Drag ANR"
+        dot:legend="@string/views_drag_dot_legend_drag_anr"
         dot:anr="thumbnail"
         />
 
@@ -58,7 +58,7 @@
         android:padding="15dp"
         android:layout_below="@id/drag_dot_1"
         android:layout_alignLeft="@id/drag_dot_1"
-        dot:legend="Drop ANR"
+        dot:legend="@string/views_drag_dot_legend_drop_anr"
         dot:anr="drop"
         />
 
@@ -71,7 +71,7 @@
         android:layout_toRightOf="@id/drag_dot_3"
         android:layout_alignTop="@id/drag_dot_3"
         android:visibility="invisible"
-        dot:legend="Surprise!"
+        dot:legend="@string/views_drag_dot_legend_surprise"
         />
 
     <TextView android:id="@+id/drag_result_text"

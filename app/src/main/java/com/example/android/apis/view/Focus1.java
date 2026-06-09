@@ -39,13 +39,11 @@ public class Focus1 extends Activity {
         EdgeToEdgeHelper.enable(this);
 
         WebView webView = (WebView) findViewById(R.id.rssWebView);
-        webView.loadData(
-                        "<html><body>Can I focus?<br /><a href=\"#\">No I cannot!</a>.</body></html>",
-                        "text/html", null);
+        webView.loadData(getString(R.string.views_focus_1_web_content), "text/html", null); // Demo: href="#" is a demo URI
 
         ListView listView = (ListView) findViewById(R.id.rssListView);
         listView.setAdapter(new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1, 
-                new String[] {"Ars Technica", "Slashdot", "GameKult"}));
+                getResources().getStringArray(R.array.views_focus_1_sites)));
     }
 }

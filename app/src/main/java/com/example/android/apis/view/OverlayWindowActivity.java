@@ -104,7 +104,7 @@ public class OverlayWindowActivity extends Activity {
         }
 
         TextView textView = new TextView(this);
-        textView.setText("I'm an overlay");
+        textView.setText(R.string.views_overlay_text);
         textView.setBackgroundColor(Color.WHITE);
         textView.setTextColor(Color.BLACK);
         textView.setPadding(10, 10, 10, 10);

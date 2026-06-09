@@ -36,6 +36,7 @@
 
         <AutoCompleteTextView android:id="@+id/edit"
             android:completionThreshold="1"
+            android:hint="@string/views_autocomplete_name_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 

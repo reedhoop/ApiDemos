@@ -66,6 +66,7 @@ public class LayoutAnimation4 extends Activity {
             i.setScaleType(ImageView.ScaleType.FIT_CENTER);
             final int w = (int) (36 * getResources().getDisplayMetrics().density + 0.5f);
             i.setLayoutParams(new GridView.LayoutParams(w, w));
+            i.setContentDescription(null);
             return i;
         }
 

@@ -66,6 +66,7 @@
             <EditText android:id="@+id/txt_query_prefill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_search_query_prefill_hint"
                 android:maxEms="10"
                 android:minEms="10" />
         </LinearLayout>
@@ -87,6 +88,7 @@
             <EditText android:id="@+id/txt_query_appdata"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_search_query_appdata_hint"
                 android:maxEms="10"
                 android:minEms="10" />
         </LinearLayout>

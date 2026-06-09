@@ -82,7 +82,7 @@ public class ChronometerDemo extends Activity {
 
     View.OnClickListener mSetFormatListener = new OnClickListener() {
         public void onClick(View v) {
-            mChronometer.setFormat("Formatted time (%s)");
+            mChronometer.setFormat("Formatted time (%s)"); // Demo: demonstrating setFormat API
         }
     };
 

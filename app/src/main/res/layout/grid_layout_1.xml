@@ -34,6 +34,7 @@
         android:layout_column="0"
         android:layout_columnSpan="4"
         android:layout_gravity="fill_horizontal"
+        android:hint="@string/views_grid_layout_1_hint"
     />
     <Button
         android:layout_column="2"

@@ -54,11 +54,11 @@ public class Spinner1 extends Activity {
                 new OnItemSelectedListener() {
                     public void onItemSelected(
                             AdapterView<?> parent, View view, int position, long id) {
-                        showToast("Spinner1: position=" + position + " id=" + id);
+                        showToast("Spinner1: position=" + position + " id=" + id); // Demo: displaying API parameters
                     }
 
                     public void onNothingSelected(AdapterView<?> parent) {
-                        showToast("Spinner1: unselected");
+                        showToast("Spinner1: unselected"); // Demo: displaying spinner state
                     }
                 });
 
@@ -71,11 +71,11 @@ public class Spinner1 extends Activity {
                 new OnItemSelectedListener() {
                     public void onItemSelected(
                             AdapterView<?> parent, View view, int position, long id) {
-                        showToast("Spinner2: position=" + position + " id=" + id);
+                        showToast("Spinner2: position=" + position + " id=" + id); // Demo: displaying API parameters
                     }
 
                     public void onNothingSelected(AdapterView<?> parent) {
-                        showToast("Spinner2: unselected");
+                        showToast("Spinner2: unselected"); // Demo: displaying spinner state
                     }
                 });
     }

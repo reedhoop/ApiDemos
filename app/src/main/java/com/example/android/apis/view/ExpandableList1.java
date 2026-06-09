@@ -54,7 +54,7 @@ public class ExpandableList1 extends ExpandableListActivity {
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo menuInfo) {
-        menu.setHeaderTitle("Sample menu");
+        menu.setHeaderTitle(R.string.views_expandable_list_sample_menu);
         menu.add(0, 0, 0, R.string.expandable_list_sample_action);
     }
     
@@ -68,12 +68,12 @@ public class ExpandableList1 extends ExpandableListActivity {
         if (type == ExpandableListView.PACKED_POSITION_TYPE_CHILD) {
             int groupPos = ExpandableListView.getPackedPositionGroup(info.packedPosition); 
             int childPos = ExpandableListView.getPackedPositionChild(info.packedPosition); 
-            Toast.makeText(this, title + ": Child " + childPos + " clicked in group " + groupPos,
+            Toast.makeText(this, getString(R.string.views_expandable_list_child_clicked, title, childPos, groupPos),
                     Toast.LENGTH_SHORT).show();
             return true;
         } else if (type == ExpandableListView.PACKED_POSITION_TYPE_GROUP) {
             int groupPos = ExpandableListView.getPackedPositionGroup(info.packedPosition); 
-            Toast.makeText(this, title + ": Group " + groupPos + " clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.views_expandable_list_group_clicked, title, groupPos), Toast.LENGTH_SHORT).show();
             return true;
         }
         
@@ -88,12 +88,12 @@ public class ExpandableList1 extends ExpandableListActivity {
      */
     public class MyExpandableListAdapter extends BaseExpandableListAdapter {
         // Sample data set.  children[i] contains the children (String[]) for groups[i].
-        private String[] groups = { "People Names", "Dog Names", "Cat Names", "Fish Names" };
+        private String[] groups = getResources().getStringArray(R.array.views_expandable_list_groups);
         private String[][] children = {
-                { "Arnold", "Barry", "Chuck", "David" },
-                { "Ace", "Bandit", "Cha-Cha", "Deuce" },
-                { "Fluffy", "Snuggles" },
-                { "Goldy", "Bubbles" }
+                getResources().getStringArray(R.array.views_expandable_list_children_people),
+                getResources().getStringArray(R.array.views_expandable_list_children_dogs),
+                getResources().getStringArray(R.array.views_expandable_list_children_cats),
+                getResources().getStringArray(R.array.views_expandable_list_children_fish)
         };
         
         public Object getChild(int groupPosition, int childPosition) {

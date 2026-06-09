@@ -45,4 +45,91 @@
     <string name="animation_item_scissors_cd">Scissors image</string>
     <string name="animation_item_woot_cd">Woot image</string>
 
+    <!-- Views module contentDescription -->
+    <string name="views_image_button_call_cd">Call</string>
+    <string name="views_image_button_chat_cd">Chat</string>
+    <string name="views_image_button_email_cd">Email</string>
+    <string name="views_image_view_sample_cd">Sample image</string>
+    <string name="views_image_view_happy_cd">Happy icon</string>
+
+    <!-- Views module hints -->
+    <string name="views_controls_edit_hint">Type here</string>
+    <string name="views_edit_text_flag_no_fullscreen_hint">Enter text</string>
+    <string name="views_edit_text_action_search_hint">Search</string>
+
+    <!-- Phase 11b: GridLayout email form hints -->
+    <string name="views_grid_layout_email_hint">email@example.com</string>
+    <string name="views_grid_layout_password_hint">Enter password</string>
+
+    <!-- Phase 11d: Shape drawable contentDescription -->
+    <string name="views_shape_1_cd">Shape 1</string>
+    <string name="views_shape_2_cd">Shape 2</string>
+    <string name="views_shape_3_cd">Shape 3</string>
+    <string name="views_shape_4_cd">Shape 4</string>
+    <string name="views_shape_5_cd">Shape 5</string>
+
+    <!-- Phase 11d: Presentation contentDescription -->
+    <string name="views_presentation_photo_cd">Photo</string>
+
+    <!-- Phase 11d: Overscan contentDescription -->
+    <string name="views_overscan_image_cd">Overscan demo image</string>
+
+    <!-- Phase 11d: LinearLayout10 favorite button contentDescription -->
+    <string name="views_favorite_button_cd">Favorite</string>
+
+    <!-- Phase 11d: Incoming message contact photo contentDescription -->
+    <string name="views_contact_photo_cd">Contact photo</string>
+
+    <!-- Phase 11d: Density demo contentDescription -->
+    <string name="views_density_logo_120_cd">120dpi logo</string>
+    <string name="views_density_logo_160_cd">160dpi logo</string>
+    <string name="views_density_logo_240_cd">240dpi logo</string>
+    <string name="views_density_styled_120_cd">120dpi styled image</string>
+    <string name="views_density_styled_160_cd">160dpi styled image</string>
+    <string name="views_density_styled_240_cd">240dpi styled image</string>
+
+    <!-- Phase 11d: Action bar settings contentDescription -->
+    <string name="views_settings_button_cd">Settings</string>
+
+    <!-- Phase 11d: Wallpaper contentDescription -->
+    <string name="views_wallpaper_image_cd">Wallpaper image</string>
+
+    <!-- Phase 11d: Path animations frog contentDescription -->
+    <string name="views_animated_frog_cd">Animated frog</string>
+
+    <!-- Phase 11d: EditText hints -->
+    <string name="views_text_undo_default_hint">Type text to test undo</string>
+    <string name="views_text_undo_disabled_hint">Type text (undo disabled)</string>
+    <string name="views_text_undo_length_hint">Type text (length limit)</string>
+    <string name="views_text_undo_credit_card_hint">Enter credit card number</string>
+    <string name="views_sms_recipient_hint">Phone number</string>
+    <string name="views_sms_content_hint">Message</string>
+    <string name="views_search_query_prefill_hint">Search query prefill</string>
+    <string name="views_search_query_appdata_hint">Search query appdata</string>
+    <string name="views_relative_layout_entry_hint">Enter text</string>
+    <string name="views_redirect_text_hint">Enter text</string>
+    <string name="views_process_text_edit_hint">Processed text</string>
+    <string name="views_morse_code_hint">Enter text to vibrate</string>
+    <string name="views_mms_recipients_hint">Recipients</string>
+    <string name="views_mms_subject_hint">Subject</string>
+    <string name="views_mms_text_hint">Message</string>
+    <string name="views_list_chat_hint">Enter message</string>
+    <string name="views_linear_layout_5_hint">Enter text</string>
+    <string name="views_linear_layout_10_from_hint">From address</string>
+    <string name="views_linear_layout_10_to_hint">To address</string>
+    <string name="views_layout_animation_name_hint">First name</string>
+    <string name="views_layout_animation_lastname_hint">Last name</string>
+    <string name="views_layout_animation_phone_hint">Phone number</string>
+    <string name="views_layout_animation_address_hint">Address</string>
+    <string name="views_keystore_plaintext_hint">Plain text</string>
+    <string name="views_keystore_ciphertext_hint">Cipher text</string>
+    <string name="views_keystore_entry_name_hint">Key alias</string>
+    <string name="views_grid_layout_1_hint">Enter text</string>
+    <string name="views_autocomplete_country_hint">Enter country</string>
+    <string name="views_autocomplete_name_hint">Enter name</string>
+    <string name="views_appwidget_prefix_hint">Widget prefix</string>
+    <string name="views_alert_dialog_username_hint">Username</string>
+    <string name="views_alert_dialog_password_hint">Password</string>
+    <string name="views_animation_password_hint">Password</string>
+
 </resources>

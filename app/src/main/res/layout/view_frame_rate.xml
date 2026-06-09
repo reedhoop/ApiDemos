@@ -24,7 +24,7 @@
 
         <RadioButton
             android:id="@+id/vectorDrawable"
-            android:text="Vector Drawable"
+            android:text="@string/views_frame_rate_vector_drawable"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
@@ -32,7 +32,7 @@
 
         <RadioButton
             android:id="@+id/view"
-            android:text="View"
+            android:text="@string/views_frame_rate_view"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content" />
@@ -45,7 +45,7 @@
 
         <RadioButton
             android:id="@+id/noPreference"
-            android:text="No Pref"
+            android:text="@string/views_frame_rate_no_pref"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
@@ -53,21 +53,21 @@
 
         <RadioButton
             android:id="@+id/low"
-            android:text="Low"
+            android:text="@string/views_frame_rate_low"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content" />
 
         <RadioButton
             android:id="@+id/normal"
-            android:text="Normal"
+            android:text="@string/views_frame_rate_normal"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content" />
 
         <RadioButton
             android:id="@+id/high"
-            android:text="High"
+            android:text="@string/views_frame_rate_high"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content" />
@@ -93,7 +93,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="No Pref" />
+            android:text="@string/views_frame_rate_no_pref" />
     </LinearLayout>
 
     <FrameLayout

@@ -124,7 +124,7 @@ public class DraggableDot extends View {
 
         setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) {
-                ClipData data = ClipData.newPlainText("dot", "Dot : " + v.toString());
+                ClipData data = ClipData.newPlainText("dot", "Dot : " + v.toString()); // Demo: ClipData API parameters
                 v.startDrag(data, new ANRShadowBuilder(v, mAnrType == ANR_SHADOW),
                         (Object)v, 0);
                 return true;
@@ -228,7 +228,7 @@ public class DraggableDot extends View {
             if (mReportView != null) {
                 String text = item.coerceToText(getContext()).toString();
                 if (event.getLocalState() == (Object) this) {
-                    text += " : Dropped on self!";
+                    text += getContext().getString(R.string.views_drag_dropped_on_self);
                 }
                 mReportView.setText(text);
             }

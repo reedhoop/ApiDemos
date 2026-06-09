@@ -47,6 +47,7 @@
                 android:id="@+id/mms_recipients_input"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_mms_recipients_hint"
                 android:layout_weight="1"/>
     </LinearLayout>
     <LinearLayout
@@ -62,6 +63,7 @@
                 android:id="@+id/mms_subject_input"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_mms_subject_hint"
                 android:layout_weight="1"/>
     </LinearLayout>
     <LinearLayout
@@ -77,6 +79,7 @@
                 android:id="@+id/mms_text_input"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:hint="@string/views_mms_text_hint"
                 android:layout_weight="1"/>
     </LinearLayout>
     <Button

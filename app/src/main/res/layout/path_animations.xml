@@ -45,6 +45,7 @@
         <ImageView android:id="@+id/moved_item"
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
+                   android:contentDescription="@string/views_animated_frog_cd"
                    android:src="@drawable/frog"/>
     </view>
 </LinearLayout>

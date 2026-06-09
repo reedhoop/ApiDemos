@@ -25,6 +25,7 @@
 
     <ImageButton android:id="@+id/button"
         android:background="@drawable/ic_launcher_settings"
+        android:contentDescription="@string/views_settings_button_cd"
         android:layout_width="32dip"
         android:layout_height="32dip"
         android:layout_gravity="center"

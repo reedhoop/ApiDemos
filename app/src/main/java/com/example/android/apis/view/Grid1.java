@@ -72,6 +72,7 @@ public class Grid1 extends Activity {
                 i = new ImageView(Grid1.this);
                 i.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 i.setLayoutParams(new GridView.LayoutParams(50, 50));
+                i.setContentDescription(null);
             } else {
                 i = (ImageView) convertView;
             }

@@ -46,7 +46,7 @@ public class List16 extends ListActivity {
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        getActionBar().setSubtitle("Long press to start selection");
+        getActionBar().setSubtitle(R.string.views_list_long_press_to_start);
     }
     
     private class ModeCallback implements ListView.MultiChoiceModeListener {
@@ -54,7 +54,7 @@ public class List16 extends ListActivity {
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
             MenuInflater inflater = getMenuInflater();
             inflater.inflate(R.menu.list_select_menu, menu);
-            mode.setTitle("Select Items");
+            mode.setTitle(R.string.views_list_select_items);
             return true;
         }
 
@@ -64,11 +64,11 @@ public class List16 extends ListActivity {
 
         public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
             if (item.getItemId() == R.id.share) {
-                Toast.makeText(List16.this, "Shared " + getListView().getCheckedItemCount() +
-                        " items", Toast.LENGTH_SHORT).show();
+                Toast.makeText(List16.this, getString(R.string.views_list_shared_items, getListView().getCheckedItemCount()),
+                        Toast.LENGTH_SHORT).show();
                 mode.finish();
             } else {
-                Toast.makeText(List16.this, "Clicked " + item.getTitle(),
+                Toast.makeText(List16.this, getString(R.string.views_list_clicked, item.getTitle()),
                         Toast.LENGTH_SHORT).show();
             }
             return true;
@@ -85,10 +85,10 @@ public class List16 extends ListActivity {
                     mode.setSubtitle(null);
                     break;
                 case 1:
-                    mode.setSubtitle("One item selected");
+                    mode.setSubtitle(R.string.views_list_one_item_selected);
                     break;
                 default:
-                    mode.setSubtitle("" + checkedCount + " items selected");
+                    mode.setSubtitle(getString(R.string.views_list_items_selected, checkedCount));
                     break;
             }
         }

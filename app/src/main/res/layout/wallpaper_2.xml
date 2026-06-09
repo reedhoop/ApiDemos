@@ -6,6 +6,7 @@
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/views_wallpaper_image_cd"
         android:id="@+id/imageview" />
     <LinearLayout
         android:orientation="horizontal"

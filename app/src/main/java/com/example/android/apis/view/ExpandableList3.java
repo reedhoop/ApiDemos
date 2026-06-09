@@ -21,6 +21,8 @@ import android.os.Bundle;
 import android.widget.ExpandableListAdapter;
 import android.widget.SimpleExpandableListAdapter;
 
+import com.example.android.apis.R;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,15 +47,15 @@ public class ExpandableList3 extends ExpandableListActivity {
         for (int i = 0; i < 20; i++) {
             Map<String, String> curGroupMap = new HashMap<String, String>();
             groupData.add(curGroupMap);
-            curGroupMap.put(NAME, "Group " + i);
-            curGroupMap.put(IS_EVEN, (i % 2 == 0) ? "This group is even" : "This group is odd");
+            curGroupMap.put(NAME, getString(R.string.views_expandable_list_group_name, i));
+            curGroupMap.put(IS_EVEN, (i % 2 == 0) ? getString(R.string.views_expandable_list_group_even) : getString(R.string.views_expandable_list_group_odd));
             
             List<Map<String, String>> children = new ArrayList<Map<String, String>>();
             for (int j = 0; j < 15; j++) {
                 Map<String, String> curChildMap = new HashMap<String, String>();
                 children.add(curChildMap);
-                curChildMap.put(NAME, "Child " + j);
-                curChildMap.put(IS_EVEN, (j % 2 == 0) ? "This child is even" : "This child is odd");
+                curChildMap.put(NAME, getString(R.string.views_expandable_list_child_name, j));
+                curChildMap.put(IS_EVEN, (j % 2 == 0) ? getString(R.string.views_expandable_list_child_even) : getString(R.string.views_expandable_list_child_odd));
             }
             childData.add(children);
         }

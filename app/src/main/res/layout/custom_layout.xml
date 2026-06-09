@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             app:layout_position="left"
             android:layout_gravity="fill_vertical|center_horizontal"
-            android:text="l1"/>
+            android:text="@string/views_custom_layout_l1"/>
 
     <!-- stack second view to left. -->
     <TextView
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             app:layout_position="left"
             android:layout_gravity="fill_vertical|center_horizontal"
-            android:text="l2"/>
+            android:text="@string/views_custom_layout_l2"/>
 
     <!-- also put a view on the right. -->
     <TextView
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             app:layout_position="right"
             android:layout_gravity="fill_vertical|center_horizontal"
-            android:text="r1"/>
+            android:text="@string/views_custom_layout_r1"/>
 
     <!-- by default views go in the middle; use fill vertical gravity -->
     <TextView
@@ -56,7 +56,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="fill_vertical|center_horizontal"
-            android:text="fill-vert"/>
+            android:text="@string/views_custom_layout_fill_vert"/>
 
     <!-- by default views go in the middle; use fill horizontal gravity -->
     <TextView
@@ -64,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical|fill_horizontal"
-            android:text="fill-horiz"/>
+            android:text="@string/views_custom_layout_fill_horiz"/>
 
     <!-- by default views go in the middle; use top-left gravity -->
     <TextView
@@ -72,7 +72,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|left"
-            android:text="top-left"/>
+            android:text="@string/views_custom_layout_top_left"/>
 
     <!-- by default views go in the middle; use center gravity -->
     <TextView
@@ -80,7 +80,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="center"/>
+            android:text="@string/views_custom_layout_center"/>
 
     <!-- by default views go in the middle; use bottom-right -->
     <TextView
@@ -88,7 +88,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|right"
-            android:text="bottom-right"/>
+            android:text="@string/views_custom_layout_bottom_right"/>
 
 </com.example.android.apis.view.CustomLayout>
 <!-- END_INCLUDE(Complete) -->

@@ -45,4 +45,91 @@
     <string name="animation_item_scissors_cd">剪刀图片</string>
     <string name="animation_item_woot_cd">哇哦图片</string>
 
+    <!-- Views module contentDescription -->
+    <string name="views_image_button_call_cd">拨打电话</string>
+    <string name="views_image_button_chat_cd">聊天</string>
+    <string name="views_image_button_email_cd">电子邮件</string>
+    <string name="views_image_view_sample_cd">示例图片</string>
+    <string name="views_image_view_happy_cd">开心图标</string>
+
+    <!-- Views module hints -->
+    <string name="views_controls_edit_hint">在此输入</string>
+    <string name="views_edit_text_flag_no_fullscreen_hint">输入文本</string>
+    <string name="views_edit_text_action_search_hint">搜索</string>
+
+    <!-- Phase 11b: GridLayout email form hints -->
+    <string name="views_grid_layout_email_hint">email@example.com</string>
+    <string name="views_grid_layout_password_hint">输入密码</string>
+
+    <!-- Phase 11d: Shape drawable contentDescription -->
+    <string name="views_shape_1_cd">形状 1</string>
+    <string name="views_shape_2_cd">形状 2</string>
+    <string name="views_shape_3_cd">形状 3</string>
+    <string name="views_shape_4_cd">形状 4</string>
+    <string name="views_shape_5_cd">形状 5</string>
+
+    <!-- Phase 11d: Presentation contentDescription -->
+    <string name="views_presentation_photo_cd">照片</string>
+
+    <!-- Phase 11d: Overscan contentDescription -->
+    <string name="views_overscan_image_cd">过扫描演示图片</string>
+
+    <!-- Phase 11d: LinearLayout10 favorite button contentDescription -->
+    <string name="views_favorite_button_cd">收藏</string>
+
+    <!-- Phase 11d: Incoming message contact photo contentDescription -->
+    <string name="views_contact_photo_cd">联系人照片</string>
+
+    <!-- Phase 11d: Density demo contentDescription -->
+    <string name="views_density_logo_120_cd">120dpi 标志</string>
+    <string name="views_density_logo_160_cd">160dpi 标志</string>
+    <string name="views_density_logo_240_cd">240dpi 标志</string>
+    <string name="views_density_styled_120_cd">120dpi 样式图片</string>
+    <string name="views_density_styled_160_cd">160dpi 样式图片</string>
+    <string name="views_density_styled_240_cd">240dpi 样式图片</string>
+
+    <!-- Phase 11d: Action bar settings contentDescription -->
+    <string name="views_settings_button_cd">设置</string>
+
+    <!-- Phase 11d: Wallpaper contentDescription -->
+    <string name="views_wallpaper_image_cd">壁纸图片</string>
+
+    <!-- Phase 11d: Path animations frog contentDescription -->
+    <string name="views_animated_frog_cd">动画青蛙</string>
+
+    <!-- Phase 11d: EditText hints -->
+    <string name="views_text_undo_default_hint">输入文本以测试撤销</string>
+    <string name="views_text_undo_disabled_hint">输入文本（撤销已禁用）</string>
+    <string name="views_text_undo_length_hint">输入文本（长度限制）</string>
+    <string name="views_text_undo_credit_card_hint">输入信用卡号</string>
+    <string name="views_sms_recipient_hint">电话号码</string>
+    <string name="views_sms_content_hint">消息</string>
+    <string name="views_search_query_prefill_hint">搜索查询预填充</string>
+    <string name="views_search_query_appdata_hint">搜索查询应用数据</string>
+    <string name="views_relative_layout_entry_hint">输入文本</string>
+    <string name="views_redirect_text_hint">输入文本</string>
+    <string name="views_process_text_edit_hint">已处理文本</string>
+    <string name="views_morse_code_hint">输入文本以振动</string>
+    <string name="views_mms_recipients_hint">收件人</string>
+    <string name="views_mms_subject_hint">主题</string>
+    <string name="views_mms_text_hint">消息</string>
+    <string name="views_list_chat_hint">输入消息</string>
+    <string name="views_linear_layout_5_hint">输入文本</string>
+    <string name="views_linear_layout_10_from_hint">发件人地址</string>
+    <string name="views_linear_layout_10_to_hint">收件人地址</string>
+    <string name="views_layout_animation_name_hint">名字</string>
+    <string name="views_layout_animation_lastname_hint">姓氏</string>
+    <string name="views_layout_animation_phone_hint">电话号码</string>
+    <string name="views_layout_animation_address_hint">地址</string>
+    <string name="views_keystore_plaintext_hint">明文</string>
+    <string name="views_keystore_ciphertext_hint">密文</string>
+    <string name="views_keystore_entry_name_hint">密钥别名</string>
+    <string name="views_grid_layout_1_hint">输入文本</string>
+    <string name="views_autocomplete_country_hint">输入国家</string>
+    <string name="views_autocomplete_name_hint">输入姓名</string>
+    <string name="views_appwidget_prefix_hint">小组件前缀</string>
+    <string name="views_alert_dialog_username_hint">用户名</string>
+    <string name="views_alert_dialog_password_hint">密码</string>
+    <string name="views_animation_password_hint">密码</string>
+
 </resources>

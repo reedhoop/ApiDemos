@@ -47,7 +47,7 @@ public class Animation2 extends Activity implements
 
         Spinner s = (Spinner) findViewById(R.id.spinner);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
-                android.R.layout.simple_spinner_item, mStrings);
+                android.R.layout.simple_spinner_item, getResources().getStringArray(R.array.views_animation_2_transitions));
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         s.setAdapter(adapter);
         s.setOnItemSelectedListener(this);
@@ -85,9 +85,6 @@ public class Animation2 extends Activity implements
 
     public void onNothingSelected(AdapterView<?> parent) {
     }
-
-    private String[] mStrings = {
-            "Push up", "Push left", "Cross fade", "Hyperspace"};
 
     private ViewFlipper mFlipper;
 

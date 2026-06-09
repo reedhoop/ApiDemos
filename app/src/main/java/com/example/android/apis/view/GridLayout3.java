@@ -28,6 +28,7 @@ import static android.text.InputType.*;
 import static android.widget.GridLayout.*;
 import static android.widget.GridLayout.LayoutParams;
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 /**
  * A form, showing use of the GridLayout API. Here we demonstrate use of the row/column order
@@ -65,45 +66,47 @@ public class GridLayout3 extends Activity {
         {
             TextView c = new TextView(context);
             c.setTextSize(32);
-            c.setText("Email setup");
+            c.setText(R.string.views_grid_layout_email_setup);
             p.addView(c, new LayoutParams(titleRow, centerInAllColumns));
         }
         {
             TextView c = new TextView(context);
             c.setTextSize(16);
-            c.setText("You can configure email in a few simple steps:");
+            c.setText(R.string.views_grid_layout_email_intro);
             p.addView(c, new LayoutParams(introRow, leftAlignInAllColumns));
         }
         {
             TextView c = new TextView(context);
-            c.setText("Email address:");
+            c.setText(R.string.views_grid_layout_email_address);
             p.addView(c, new LayoutParams(emailRow, labelColumn));
         }
         {
             EditText c = new EditText(context);
             c.setEms(10);
             c.setInputType(TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+            c.setHint(R.string.views_grid_layout_email_hint);
             p.addView(c, new LayoutParams(emailRow, fieldColumn));
         }
         {
             TextView c = new TextView(context);
-            c.setText("Password:");
+            c.setText(R.string.views_grid_layout_password);
             p.addView(c, new LayoutParams(passwordRow, labelColumn));
         }
         {
             TextView c = new EditText(context);
             c.setEms(8);
             c.setInputType(TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PASSWORD);
+            c.setHint(R.string.views_grid_layout_password_hint);
             p.addView(c, new LayoutParams(passwordRow, fieldColumn));
         }
         {
             Button c = new Button(context);
-            c.setText("Manual setup");
+            c.setText(R.string.views_grid_layout_manual_setup);
             p.addView(c, new LayoutParams(button1Row, defineLastColumn));
         }
         {
             Button c = new Button(context);
-            c.setText("Next");
+            c.setText(R.string.views_grid_layout_next);
             p.addView(c, new LayoutParams(button2Row, fillLastColumn));
         }
 

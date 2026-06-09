@@ -38,7 +38,7 @@ public class Tabs5 extends TabActivity implements TabHost.TabContentFactory {
         final TabHost tabHost = getTabHost();
 
         for (int i=1; i <= 30; i++) {
-            String name = "Tab " + i;
+            String name = getString(R.string.views_tabs_scrollable_name, i);
             tabHost.addTab(tabHost.newTabSpec(name)
                     .setIndicator(name)
                     .setContent(this));
@@ -48,7 +48,7 @@ public class Tabs5 extends TabActivity implements TabHost.TabContentFactory {
     /** {@inheritDoc} */
     public View createTabContent(String tag) {
         final TextView tv = new TextView(this);
-        tv.setText("Content for tab with tag " + tag);
+        tv.setText(getString(R.string.views_tabs_content_for_tag, tag));
         return tv;
     }
 }

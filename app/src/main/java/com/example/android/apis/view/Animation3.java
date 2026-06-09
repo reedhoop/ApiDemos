@@ -32,11 +32,6 @@ import android.widget.Spinner;
 import com.example.android.apis.EdgeToEdgeHelper;
 
 public class Animation3 extends Activity implements AdapterView.OnItemSelectedListener {
-    private static final String[] INTERPOLATORS = {
-            "Accelerate", "Decelerate", "Accelerate/Decelerate",
-            "Anticipate", "Overshoot", "Anticipate/Overshoot",
-            "Bounce"
-    };
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -48,7 +43,7 @@ public class Animation3 extends Activity implements AdapterView.OnItemSelectedLi
 
         Spinner s = (Spinner) findViewById(R.id.spinner);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
-                android.R.layout.simple_spinner_item, INTERPOLATORS);
+                android.R.layout.simple_spinner_item, getResources().getStringArray(R.array.views_animation_3_interpolators));
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         s.setAdapter(adapter);
         s.setOnItemSelectedListener(this);

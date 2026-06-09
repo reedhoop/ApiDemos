@@ -35,6 +35,6 @@ public class Tooltips extends Activity {
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
 
-        findViewById(R.id.tooltips_code).setTooltipText("This tooltip is set in code");
+        findViewById(R.id.tooltips_code).setTooltipText(getString(R.string.views_tooltips_code_tooltip));
     }
 }

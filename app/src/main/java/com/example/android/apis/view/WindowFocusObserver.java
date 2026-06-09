@@ -39,12 +39,12 @@ public class WindowFocusObserver extends Activity implements SearchView.OnQueryT
 
         @Override
         public void onFocusGained(WindowId token) {
-            mState.setText("Gained focus");
+            mState.setText(R.string.views_focus_gained);
         }
 
         @Override
         public void onFocusLost(WindowId token) {
-            mState.setText("Lost focus");
+            mState.setText(R.string.views_focus_lost);
         }
     };
 
@@ -90,7 +90,7 @@ public class WindowFocusObserver extends Activity implements SearchView.OnQueryT
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        Toast.makeText(this, "Searching for: " + query + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.views_searching_for, query), Toast.LENGTH_SHORT).show();
         return true;
     }
 
@@ -99,7 +99,7 @@ public class WindowFocusObserver extends Activity implements SearchView.OnQueryT
         super.onAttachedToWindow();
         WindowId token = getWindow().getDecorView().getWindowId();
         token.registerFocusObserver(mObserver);
-        mState.setText(token.isFocused() ? "Focused" : "Not focused");
+        mState.setText(token.isFocused() ? getString(R.string.views_focus_focused) : getString(R.string.views_focus_not_focused));
     }
 
     @Override

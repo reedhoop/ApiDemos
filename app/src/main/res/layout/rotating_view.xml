@@ -33,7 +33,7 @@
             android:paddingLeft="5dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="TX"
+            android:text="@string/views_rotating_tx"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -48,7 +48,7 @@
             android:paddingLeft="15dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="TY"
+            android:text="@string/views_rotating_ty"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -71,7 +71,7 @@
             android:paddingLeft="5dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="SX"
+            android:text="@string/views_rotating_sx"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -86,7 +86,7 @@
             android:paddingLeft="15dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="SY"
+            android:text="@string/views_rotating_sy"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -109,7 +109,7 @@
             android:paddingLeft="5dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="X"
+            android:text="@string/views_rotating_x"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -124,7 +124,7 @@
             android:paddingLeft="15dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="Y"
+            android:text="@string/views_rotating_y"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -139,7 +139,7 @@
             android:paddingLeft="15dip"
             android:paddingRight="5dip"
             android:textStyle="bold"
-            android:text="Z"
+            android:text="@string/views_rotating_z"
             />
         <SeekBar
             android:orientation="horizontal"
@@ -154,7 +154,7 @@
         android:layout_height="150dip"
         android:layout_marginLeft="50dip"
         android:layout_marginTop="50dip"
-        android:text="Rotating Button"
+        android:text="@string/views_rotating_button_label"
         android:id="@+id/rotatingButton"
         />
 </LinearLayout>

@@ -22,15 +22,18 @@
     <ImageButton
     	android:layout_width="100dip"
     	android:layout_height="50dip"
+    	android:contentDescription="@string/views_image_button_call_cd"
     	android:src="@android:drawable/sym_action_call" />
-    	
+
    	<ImageButton
     	android:layout_width="wrap_content"
     	android:layout_height="wrap_content"
-    	android:src="@android:drawable/sym_action_chat" />	
-    	
+    	android:contentDescription="@string/views_image_button_chat_cd"
+    	android:src="@android:drawable/sym_action_chat" />
+
    	<ImageButton
     	android:layout_width="wrap_content"
     	android:layout_height="wrap_content"
+    	android:contentDescription="@string/views_image_button_email_cd"
     	android:src="@android:drawable/sym_action_email" />	
 </LinearLayout>

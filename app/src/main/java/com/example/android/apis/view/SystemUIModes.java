@@ -77,11 +77,11 @@ public class SystemUIModes extends Activity
 
         private class MyActionModeCallback implements ActionMode.Callback {
             @Override public boolean onCreateActionMode(ActionMode mode, Menu menu) {
-                mode.setTitle("My Action Mode!");
+                mode.setTitle(R.string.views_system_ui_my_action_mode);
                 mode.setSubtitle(null);
                 mode.setTitleOptionalHint(false);
-                menu.add("Sort By Size").setIcon(android.R.drawable.ic_menu_sort_by_size);
-                menu.add("Sort By Alpha").setIcon(android.R.drawable.ic_menu_sort_alphabetically);
+                menu.add(R.string.views_system_ui_sort_by_size).setIcon(android.R.drawable.ic_menu_sort_by_size);
+                menu.add(R.string.views_system_ui_sort_by_alpha).setIcon(android.R.drawable.ic_menu_sort_alphabetically);
                 return true;
             }
 
@@ -316,7 +316,7 @@ public class SystemUIModes extends Activity
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        Toast.makeText(this, "Searching for: " + query + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.views_searching_for, query), Toast.LENGTH_SHORT).show();
         return true;
     }
 

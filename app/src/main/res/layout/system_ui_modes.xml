@@ -48,42 +48,42 @@
                     android:textSize="16dp"
                     android:textStyle="bold"
                     android:gravity="left"
-                    android:text="Mode:"
+                    android:text="@string/views_system_ui_mode_label"
                     />
                 <CheckBox
                     android:id="@+id/modeFullscreen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="FULLSCRN"
+                    android:text="@string/views_system_ui_fullscrn"
                     />
                 <CheckBox
                     android:id="@+id/modeLowProfile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="LOW_PROFILE"
+                    android:text="@string/views_system_ui_low_profile"
                     />
                 <CheckBox
                     android:id="@+id/modeHideNavigation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="HIDE_NAV"
+                    android:text="@string/views_system_ui_hide_nav"
                     />
                 <CheckBox
                     android:id="@+id/modeImmersive"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="IMMERSIVE"
+                    android:text="@string/views_system_ui_immersive"
                     />
                 <CheckBox
                     android:id="@+id/modeImmersiveSticky"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="IMM_STICKY"
+                    android:text="@string/views_system_ui_imm_sticky"
                     />
 
                 <TextView
@@ -93,28 +93,28 @@
                     android:textSize="16dp"
                     android:textStyle="bold"
                     android:gravity="left"
-                    android:text="Layout:"
+                    android:text="@string/views_system_ui_layout_label"
                     />
                 <CheckBox
                     android:id="@+id/layoutFullscreen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="FULLSCRN"
+                    android:text="@string/views_system_ui_fullscrn"
                     />
                 <CheckBox
                     android:id="@+id/layoutStable"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="STABLE"
+                    android:text="@string/views_system_ui_stable"
                     />
                 <CheckBox
                     android:id="@+id/layoutHideNavigation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="HIDE_NAV"
+                    android:text="@string/views_system_ui_hide_nav"
                     />
 
                 <TextView
@@ -125,49 +125,49 @@
                     android:textSize="16dp"
                     android:textStyle="bold"
                     android:gravity="left"
-                    android:text="Window:"
+                    android:text="@string/views_system_ui_window_label"
                     />
                 <CheckBox
                     android:id="@+id/windowHideActionBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="No ActionBar"
+                    android:text="@string/views_system_ui_no_actionbar"
                     />
                 <CheckBox
                     android:id="@+id/windowFullscreen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="FULLSCRN"
+                    android:text="@string/views_system_ui_fullscrn"
                     />
                 <CheckBox
                     android:id="@+id/windowActionMode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="Action Mode"
+                    android:text="@string/views_system_ui_action_mode"
                     />
                 <CheckBox
                     android:id="@+id/windowOverscan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="OVERSCAN"
+                    android:text="@string/views_system_ui_overscan"
                     />
                 <CheckBox
                     android:id="@+id/windowTranslucentStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="TRANS_STATUS"
+                    android:text="@string/views_system_ui_trans_status"
                     />
                 <CheckBox
                     android:id="@+id/windowTranslucentNav"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="#FFFFFFFF"
-                    android:text="TRANS_NAV"
+                    android:text="@string/views_system_ui_trans_nav"
                     />
 
                 <TextView

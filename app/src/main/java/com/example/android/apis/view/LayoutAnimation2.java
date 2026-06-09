@@ -26,13 +26,15 @@ import android.view.animation.TranslateAnimation;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
+import com.example.android.apis.R;
+
 public class LayoutAnimation2 extends ListActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setListAdapter(new ArrayAdapter<String>(this,
-                android.R.layout.simple_list_item_1, mStrings));
+                android.R.layout.simple_list_item_1, getResources().getStringArray(R.array.views_layout_animation_cities)));
 
         AnimationSet set = new AnimationSet(true);
 
@@ -51,14 +53,4 @@ public class LayoutAnimation2 extends ListActivity {
         ListView listView = getListView();        
         listView.setLayoutAnimation(controller);
     }
-
-    private String[] mStrings = {
-        "Bordeaux",
-        "Lyon",
-        "Marseille",
-        "Nancy",
-        "Paris",
-        "Toulouse",
-        "Strasbourg"
-    };
 }

@@ -46,7 +46,7 @@ public class PopupMenu1 extends Activity {
 
         popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             public boolean onMenuItemClick(MenuItem item) {
-                Toast.makeText(PopupMenu1.this, "Clicked popup menu item " + item.getTitle(),
+                Toast.makeText(PopupMenu1.this, getString(R.string.views_popup_menu_clicked, item.getTitle()),
                         Toast.LENGTH_SHORT).show();
                 return true;
             }

@@ -24,39 +24,41 @@
     android:columnCount="4"
     >
     <TextView
-        android:text="Email setup"
+        android:text="@string/views_grid_layout_email_setup"
         android:textSize="32dip"
         android:layout_columnSpan="4"
         android:layout_gravity="center_horizontal"
     />
     <TextView
-        android:text="You can configure email in a few simple steps:"
+        android:text="@string/views_grid_layout_email_intro"
         android:textSize="16dip"
         android:layout_columnSpan="4"
         android:layout_gravity="left"
     />
     <TextView
-        android:text="Email address:"
+        android:text="@string/views_grid_layout_email_address"
         android:layout_gravity="right"
     />
     <EditText
         android:ems="10"
+        android:hint="@string/views_grid_layout_email_hint"
     />
     <TextView
-        android:text="Password:"
+        android:text="@string/views_grid_layout_password"
         android:layout_column="0"
         android:layout_gravity="right"
     />
     <EditText
         android:ems="8"
+        android:hint="@string/views_grid_layout_password_hint"
     />
     <Button
-        android:text="Manual setup"
+        android:text="@string/views_grid_layout_manual_setup"
         android:layout_row="5"
         android:layout_column="3"
     />
     <Button
-        android:text="Next"
+        android:text="@string/views_grid_layout_next"
         android:layout_column="3"
         android:layout_gravity="fill_horizontal"
     />

@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import com.example.android.apis.R;
 import com.example.android.apis.EdgeToEdgeHelper;
 
 /**
@@ -53,17 +54,17 @@ public class InternalSelectionFocus extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.MATCH_PARENT, 1);
 
-        final InternalSelectionView leftColumn = new InternalSelectionView(this, 5, "left column");
+        final InternalSelectionView leftColumn = new InternalSelectionView(this, 5, getString(R.string.views_internal_selection_left));
         leftColumn.setLayoutParams(params);
         leftColumn.setPadding(10, 10, 10, 10);
         layout.addView(leftColumn);
 
-        final InternalSelectionView middleColumn = new InternalSelectionView(this, 5, "middle column");
+        final InternalSelectionView middleColumn = new InternalSelectionView(this, 5, getString(R.string.views_internal_selection_middle));
         middleColumn.setLayoutParams(params);
         middleColumn.setPadding(10, 10, 10, 10);
         layout.addView(middleColumn);
 
-        final InternalSelectionView rightColumn = new InternalSelectionView(this, 5, "right column");
+        final InternalSelectionView rightColumn = new InternalSelectionView(this, 5, getString(R.string.views_internal_selection_right));
         rightColumn.setLayoutParams(params);
         rightColumn.setPadding(10, 10, 10, 10);
         layout.addView(rightColumn);

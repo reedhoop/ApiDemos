@@ -38,20 +38,20 @@ public class Tabs2 extends TabActivity implements TabHost.TabContentFactory {
 
         final TabHost tabHost = getTabHost();
         tabHost.addTab(tabHost.newTabSpec("tab1")
-                .setIndicator("tab1", getResources().getDrawable(R.drawable.star_big_on))
+                .setIndicator(getString(R.string.views_tabs_tab1), getResources().getDrawable(R.drawable.star_big_on))
                 .setContent(this));
         tabHost.addTab(tabHost.newTabSpec("tab2")
-                .setIndicator("tab2")
+                .setIndicator(getString(R.string.views_tabs_tab2))
                 .setContent(this));
         tabHost.addTab(tabHost.newTabSpec("tab3")
-                .setIndicator("tab3")
+                .setIndicator(getString(R.string.views_tabs_tab3))
                 .setContent(this));
     }
 
     /** {@inheritDoc} */
     public View createTabContent(String tag) {
         final TextView tv = new TextView(this);
-        tv.setText("Content for tab with tag " + tag);
+        tv.setText(getString(R.string.views_tabs_content_for_tag, tag));
         return tv;
     }
 }

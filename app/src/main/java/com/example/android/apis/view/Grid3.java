@@ -80,6 +80,7 @@ public class Grid3 extends Activity {
                 i = new ImageView(Grid3.this);
                 i.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 i.setLayoutParams(new ViewGroup.LayoutParams(50, 50));
+                i.setContentDescription(null);
                 l = new CheckableLayout(Grid3.this);
                 l.setLayoutParams(new GridView.LayoutParams(GridView.LayoutParams.WRAP_CONTENT,
                         GridView.LayoutParams.WRAP_CONTENT));
@@ -135,8 +136,8 @@ public class Grid3 extends Activity {
 
     public class MultiChoiceModeListener implements GridView.MultiChoiceModeListener {
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
-            mode.setTitle("Select Items");
-            mode.setSubtitle("One item selected");
+            mode.setTitle(R.string.views_grid_select_items);
+            mode.setSubtitle(R.string.views_grid_one_item_selected);
             return true;
         }
 
@@ -156,10 +157,10 @@ public class Grid3 extends Activity {
             int selectCount = mGrid.getCheckedItemCount();
             switch (selectCount) {
             case 1:
-                mode.setSubtitle("One item selected");
+                mode.setSubtitle(R.string.views_grid_one_item_selected);
                 break;
             default:
-                mode.setSubtitle("" + selectCount + " items selected");
+                mode.setSubtitle(getString(R.string.views_grid_items_selected, selectCount));
                 break;
             }
         }

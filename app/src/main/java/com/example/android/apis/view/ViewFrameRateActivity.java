@@ -92,7 +92,7 @@ public class ViewFrameRateActivity extends Activity {
         noPreference.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);
         noPreference.setOnCheckedChangeListener((v, isChecked) -> {
             if (isChecked) {
-                frameRateText.setText("No Pref");
+                frameRateText.setText(R.string.views_frame_rate_no_pref);
                 updateFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);
             }
         });
@@ -101,7 +101,7 @@ public class ViewFrameRateActivity extends Activity {
         low.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);
         low.setOnCheckedChangeListener((v, isChecked) -> {
             if (isChecked) {
-                frameRateText.setText("Low");
+                frameRateText.setText(R.string.views_frame_rate_low);
                 updateFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_LOW);
             }
         });
@@ -110,7 +110,7 @@ public class ViewFrameRateActivity extends Activity {
         normal.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);
         normal.setOnCheckedChangeListener((v, isChecked) -> {
             if (isChecked) {
-                frameRateText.setText("Normal");
+                frameRateText.setText(R.string.views_frame_rate_normal);
                 updateFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NORMAL);
             }
         });
@@ -119,7 +119,7 @@ public class ViewFrameRateActivity extends Activity {
         high.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_NO_PREFERENCE);
         high.setOnCheckedChangeListener((v, isChecked) -> {
             if (isChecked) {
-                frameRateText.setText("High");
+                frameRateText.setText(R.string.views_frame_rate_high);
                 updateFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH);
             }
         });

@@ -48,10 +48,12 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:src="@drawable/frantic"
+            android:contentDescription="@string/views_overscan_image_cd"
             android:scaleType="fitXY" />
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:contentDescription="@null"
             android:background="@drawable/box_white" />
         <TextView
             android:layout_width="wrap_content"

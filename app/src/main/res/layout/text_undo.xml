@@ -30,6 +30,7 @@
         <EditText android:id="@+id/default_text"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:hint="@string/views_text_undo_default_hint"
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:freezesText="true">
         </EditText>
@@ -71,6 +72,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:hint="@string/views_text_undo_disabled_hint"
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:freezesText="true"
             android:allowUndo="false">
@@ -88,6 +90,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:hint="@string/views_text_undo_length_hint"
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:freezesText="true">
         </EditText>
@@ -104,6 +107,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:hint="@string/views_text_undo_credit_card_hint"
             android:textAppearance="?android:attr/textAppearanceMedium"
             android:freezesText="true">
         </EditText>

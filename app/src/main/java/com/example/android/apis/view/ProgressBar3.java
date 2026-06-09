@@ -69,15 +69,15 @@ public class ProgressBar3 extends Activity {
         switch (id) {
             case DIALOG1_KEY: {
                 ProgressDialog dialog = new ProgressDialog(this);
-                dialog.setTitle("Indeterminate");
-                dialog.setMessage("Please wait while loading...");
+                dialog.setTitle(R.string.views_progress_bar_indeterminate_title);
+                dialog.setMessage(getString(R.string.views_progress_bar_loading_message));
                 dialog.setIndeterminate(true);
                 dialog.setCancelable(true);
                 return dialog;
             }
             case DIALOG2_KEY: {
                 ProgressDialog dialog = new ProgressDialog(this);
-                dialog.setMessage("Please wait while loading...");
+                dialog.setMessage(getString(R.string.views_progress_bar_loading_message));
                 dialog.setIndeterminate(true);
                 dialog.setCancelable(true);
                 return dialog;

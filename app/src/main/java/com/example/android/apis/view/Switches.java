@@ -46,7 +46,7 @@ public class Switches extends Activity implements CompoundButton.OnCheckedChange
 
     @Override
     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-       Toast.makeText(this, "Monitored switch is " + (isChecked ? "on" : "off"),
-               Toast.LENGTH_SHORT).show();
+       Toast.makeText(this, isChecked ? R.string.views_switches_monitored_on
+               : R.string.views_switches_monitored_off, Toast.LENGTH_SHORT).show();
     }
 }

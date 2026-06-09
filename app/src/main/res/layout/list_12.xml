@@ -30,6 +30,7 @@
         
     <EditText android:id="@+id/userText"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:hint="@string/views_list_chat_hint" />
         
 </LinearLayout>

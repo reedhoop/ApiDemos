@@ -28,7 +28,8 @@
         <TextView
             android:gravity="right"
             android:text="@string/layout_animation_name" />
-        <EditText />
+        <EditText
+            android:hint="@string/views_layout_animation_name_hint" />
     </TableRow>
 
     <TableRow
@@ -36,7 +37,8 @@
         <TextView
             android:gravity="right"
             android:text="@string/layout_animation_lastname" />
-        <EditText />
+        <EditText
+            android:hint="@string/views_layout_animation_lastname_hint" />
     </TableRow>
 
     <TableRow
@@ -44,7 +46,8 @@
         <TextView
             android:gravity="right"
             android:text="@string/layout_animation_phone" />
-        <EditText />
+        <EditText
+            android:hint="@string/views_layout_animation_phone_hint" />
     </TableRow>
 
     <TableRow
@@ -52,6 +55,7 @@
         <TextView
             android:gravity="right"
             android:text="@string/layout_animation_address" />
-        <EditText android:lines="3" />
+        <EditText android:lines="3"
+            android:hint="@string/views_layout_animation_address_hint" />
     </TableRow>
 </TableLayout>

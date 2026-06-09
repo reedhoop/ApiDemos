@@ -66,7 +66,8 @@ public class DragAndDropDemo extends Activity {
 
                         // Report the drop/no-drop result to the user
                         final boolean dropped = event.getResult();
-                        mResultText.setText(dropped ? "Dropped!" : "No drop");
+                        mResultText.setText(dropped ? getString(R.string.views_drag_dropped)
+                                : getString(R.string.views_drag_no_drop));
                     } break;
                 }
                 return false;

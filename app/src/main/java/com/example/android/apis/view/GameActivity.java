@@ -140,7 +140,7 @@ public class GameActivity extends Activity {
                 getHandler().removeCallbacks(mFader);
                 if (!paused) {
                     mFader.run();
-                    text("Draw!");
+                    text(mActivity.getString(R.string.views_game_draw));
                 }
             }
         }

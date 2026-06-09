@@ -28,46 +28,55 @@
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="50dip"
+			android:contentDescription="@string/views_shape_1_cd"
 			android:src="@drawable/shape_1" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:contentDescription="@null"
 			android:src="@drawable/line" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="50dip"
+			android:contentDescription="@string/views_shape_2_cd"
 			android:src="@drawable/shape_2" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:contentDescription="@null"
 			android:src="@drawable/line" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="50dip"
+			android:contentDescription="@string/views_shape_3_cd"
 			android:src="@drawable/shape_3" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:contentDescription="@null"
 			android:src="@drawable/line" />
 					
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="50dip"
+			android:contentDescription="@string/views_shape_4_cd"
 			android:src="@drawable/shape_4" />
 			
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:contentDescription="@null"
 			android:src="@drawable/line" />
 							
 		<ImageView
 			android:layout_width="match_parent"
 			android:layout_height="50dip"
+			android:contentDescription="@string/views_shape_5_cd"
 			android:src="@drawable/shape_5" />
 	</LinearLayout>
 </ScrollView>

@@ -72,6 +72,7 @@ public class Grid2 extends Activity {
                 imageView.setAdjustViewBounds(false);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setPadding(8, 8, 8, 8);
+                imageView.setContentDescription(null);
             } else {
                 imageView = (ImageView) convertView;
             }

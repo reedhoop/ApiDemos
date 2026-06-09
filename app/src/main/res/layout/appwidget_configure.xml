@@ -30,6 +30,7 @@
         android:id="@+id/appwidget_prefix"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:hint="@string/views_appwidget_prefix_hint"
     />
 
     <Button

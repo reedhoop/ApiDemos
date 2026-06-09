@@ -16,6 +16,8 @@
 
 package com.example.android.apis.view;
 
+import com.example.android.apis.R;
+
 import android.app.TabActivity;
 import android.os.Bundle;
 import android.widget.TabHost;
@@ -33,17 +35,17 @@ public class Tabs3 extends TabActivity {
         final TabHost tabHost = getTabHost();
 
         tabHost.addTab(tabHost.newTabSpec("tab1")
-                .setIndicator("list")
+                .setIndicator(getString(R.string.views_tabs_list))
                 .setContent(new Intent(this, List1.class)));
 
         tabHost.addTab(tabHost.newTabSpec("tab2")
-                .setIndicator("photo list")
+                .setIndicator(getString(R.string.views_tabs_photo_list))
                 .setContent(new Intent(this, List8.class)));
         
         // This tab sets the intent flag so that it is recreated each time
         // the tab is clicked.
         tabHost.addTab(tabHost.newTabSpec("tab3")
-                .setIndicator("destroy")
+                .setIndicator(getString(R.string.views_tabs_destroy))
                 .setContent(new Intent(this, Controls1.class)
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)));
     }

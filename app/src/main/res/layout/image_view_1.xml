@@ -33,9 +33,10 @@
         <ImageView
             android:src="@drawable/sample_1"
             android:adjustViewBounds="true"
+            android:contentDescription="@string/views_image_view_sample_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
-            
+
         <!-- 2. Limit to at most 50x50 -->
         <TextView
             android:layout_width="match_parent"
@@ -47,6 +48,7 @@
             android:adjustViewBounds="true"
             android:maxWidth="50dip"
             android:maxHeight="50dip"
+            android:contentDescription="@string/views_image_view_sample_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 
@@ -63,9 +65,10 @@
             android:maxWidth="70dip"
             android:maxHeight="70dip"
             android:padding="10dip"
+            android:contentDescription="@string/views_image_view_sample_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
-            
+
         <!-- 4. Limit to exactly 70x70, with 10 pixels of padding all around -->
         <TextView
             android:layout_width="match_parent"
@@ -77,6 +80,7 @@
             android:background="#66FFFFFF"
             android:scaleType="centerInside"
             android:padding="10dip"
+            android:contentDescription="@string/views_image_view_sample_cd"
             android:layout_width="70dip"
             android:layout_height="70dip" />
 
@@ -91,9 +95,10 @@
             android:src="@drawable/stat_happy"
             android:background="#FFFFFFFF"
             android:adjustViewBounds="true"
+            android:contentDescription="@string/views_image_view_happy_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
-            
+
         <!-- 2. Limit to at most 50x50 -->
         <TextView
             android:layout_width="match_parent"
@@ -106,6 +111,7 @@
             android:adjustViewBounds="true"
             android:maxWidth="50dip"
             android:maxHeight="50dip"
+            android:contentDescription="@string/views_image_view_happy_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 
@@ -122,9 +128,10 @@
             android:maxWidth="70dip"
             android:maxHeight="70dip"
             android:padding="10dip"
+            android:contentDescription="@string/views_image_view_happy_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
-            
+
         <!-- 4. Limit to exactly 70x70, with 10 pixels of padding all around -->
         <TextView
             android:layout_width="match_parent"
@@ -136,6 +143,7 @@
             android:background="#FFFFFFFF"
             android:scaleType="centerInside"
             android:padding="10dip"
+            android:contentDescription="@string/views_image_view_happy_cd"
             android:layout_width="70dip"
             android:layout_height="70dip" />
 

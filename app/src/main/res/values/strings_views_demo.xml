@@ -321,4 +321,288 @@
 
     <string name="views_webview">Views/WebView</string>
 
+    <!-- ===== Control-type Views: Layout Strings ===== -->
+
+    <!-- Switches -->
+    <string name="views_switches_standard">Standard switch</string>
+    <string name="views_switches_default_on">Default is on</string>
+    <string name="views_switches_monitored">Monitored switch</string>
+    <string name="views_switches_customized">Customized text</string>
+    <string name="views_switches_text_on">YES</string>
+    <string name="views_switches_text_off">NO</string>
+    <string name="views_switches_long_text_top">This is an example of a switch with a lot of text in it. It may end up wrapping to another line. The switch will be pinned at the top.</string>
+    <string name="views_switches_long_text_center">This is an example of a switch with a lot of text in it. It may end up wrapping to another line. The switch will be vertically centered.</string>
+    <string name="views_switches_long_text_bottom">This is an example of a switch with a lot of text in it. It may end up wrapping to another line. The switch will be pinned at the bottom.</string>
+    <string name="views_switches_match_parent">Switch with match_parent width</string>
+    <string name="views_switches_standalone_label">Standalone switch below:</string>
+    <string name="views_switches_monitored_on">Monitored switch is on</string>
+    <string name="views_switches_monitored_off">Monitored switch is off</string>
+
+    <!-- EditText Demo -->
+    <string name="views_edit_text_flag_no_fullscreen">EditText imeOptions=flagNoFullscreen</string>
+    <string name="views_edit_text_action_search">EditText imeOptions=actionSearch</string>
+
+    <!-- TextView Demo -->
+    <string name="views_text_view_small">Small</string>
+    <string name="views_text_view_medium">Medium</string>
+    <string name="views_text_view_large">Large</string>
+    <string name="views_text_view_selectable">Selectable</string>
+    <string name="views_text_view_invisible">Invisibible</string>
+    <string name="views_text_view_background_color">View background color</string>
+
+    <!-- Controls -->
+    <string name="views_controls_scrollview_note">(And all inside of a ScrollView!)</string>
+
+    <!-- ProgressBar3 Dialog -->
+    <string name="views_progress_bar_indeterminate_title">Indeterminate</string>
+    <string name="views_progress_bar_loading_message">Please wait while loading\u2026</string>
+
+    <!-- DragAndDrop -->
+    <string name="views_drag_dropped">Dropped!</string>
+    <string name="views_drag_no_drop">No drop</string>
+    <string name="views_drag_dropped_on_self"> : Dropped on self!</string>
+    <string name="views_drag_dot_legend_drag_anr">Drag ANR</string>
+    <string name="views_drag_dot_legend_drop_anr">Drop ANR</string>
+    <string name="views_drag_dot_legend_surprise">Surprise!</string>
+
+    <!-- Tooltips -->
+    <string name="views_tooltips_code_tooltip">This tooltip is set in code</string>
+
+    <!-- Game -->
+    <string name="views_game_draw">Draw!</string>
+
+    <!-- ===== Phase 11b: List and Layout-type Views ===== -->
+
+    <!-- List10/11 Genres -->
+    <string-array name="views_list_genres">
+        <item>Action</item>
+        <item>Adventure</item>
+        <item>Animation</item>
+        <item>Children</item>
+        <item>Comedy</item>
+        <item>Documentary</item>
+        <item>Drama</item>
+        <item>Foreign</item>
+        <item>History</item>
+        <item>Independent</item>
+        <item>Romance</item>
+        <item>Sci-Fi</item>
+        <item>Television</item>
+        <item>Thriller</item>
+    </string-array>
+
+    <!-- List6 Shakespeare Titles -->
+    <string-array name="views_list6_titles">
+        <item>Henry IV (1)</item>
+        <item>Henry V</item>
+        <item>Henry VIII</item>
+        <item>Richard II</item>
+        <item>Richard III</item>
+        <item>Merchant of Venice</item>
+        <item>Othello</item>
+        <item>King Lear</item>
+    </string-array>
+
+    <!-- List13 Slow Adapter -->
+    <string name="views_list_loading">Loading\u2026</string>
+    <string name="views_list_idle">Idle</string>
+    <string name="views_list_touch_scroll">Touch scroll</string>
+    <string name="views_list_fling">Fling</string>
+
+    <!-- List15/16 Selection Mode -->
+    <string name="views_list_long_press_to_start">Long press to start selection</string>
+    <string name="views_list_select_items">Select Items</string>
+    <string name="views_list_shared_items">Shared %1$d items</string>
+    <string name="views_list_clicked">Clicked %1$s</string>
+    <string name="views_list_one_item_selected">One item selected</string>
+    <string name="views_list_items_selected">%1$d items selected</string>
+
+    <!-- ExpandableList1 -->
+    <string name="views_expandable_list_sample_menu">Sample menu</string>
+    <string name="views_expandable_list_child_clicked">%1$s: Child %2$d clicked in group %3$d</string>
+    <string name="views_expandable_list_group_clicked">%1$s: Group %2$d clicked</string>
+    <string-array name="views_expandable_list_groups">
+        <item>People Names</item>
+        <item>Dog Names</item>
+        <item>Cat Names</item>
+        <item>Fish Names</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_people">
+        <item>Arnold</item>
+        <item>Barry</item>
+        <item>Chuck</item>
+        <item>David</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_dogs">
+        <item>Ace</item>
+        <item>Bandit</item>
+        <item>Cha-Cha</item>
+        <item>Deuce</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_cats">
+        <item>Fluffy</item>
+        <item>Snuggles</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_fish">
+        <item>Goldy</item>
+        <item>Bubbles</item>
+    </string-array>
+
+    <!-- ExpandableList3 -->
+    <string name="views_expandable_list_group_name">Group %1$d</string>
+    <string name="views_expandable_list_group_even">This group is even</string>
+    <string name="views_expandable_list_group_odd">This group is odd</string>
+    <string name="views_expandable_list_child_name">Child %1$d</string>
+    <string name="views_expandable_list_child_even">This child is even</string>
+    <string name="views_expandable_list_child_odd">This child is odd</string>
+
+    <!-- Grid3 Selection Mode -->
+    <string name="views_grid_select_items">Select Items</string>
+    <string name="views_grid_one_item_selected">One item selected</string>
+    <string name="views_grid_items_selected">%1$d items selected</string>
+
+    <!-- GridLayout2/3 Email Setup Form -->
+    <string name="views_grid_layout_email_setup">Email setup</string>
+    <string name="views_grid_layout_email_intro">You can configure email in a few simple steps:</string>
+    <string name="views_grid_layout_email_address">Email address:</string>
+    <string name="views_grid_layout_password">Password:</string>
+    <string name="views_grid_layout_manual_setup">Manual setup</string>
+    <string name="views_grid_layout_next">Next</string>
+
+    <!-- Animation2 Transitions -->
+    <string-array name="views_animation_2_transitions">
+        <item>Push up</item>
+        <item>Push left</item>
+        <item>Cross fade</item>
+        <item>Hyperspace</item>
+    </string-array>
+
+    <!-- Animation3 Interpolators -->
+    <string-array name="views_animation_3_interpolators">
+        <item>Accelerate</item>
+        <item>Decelerate</item>
+        <item>Accelerate/Decelerate</item>
+        <item>Anticipate</item>
+        <item>Overshoot</item>
+        <item>Anticipate/Overshoot</item>
+        <item>Bounce</item>
+    </string-array>
+
+    <!-- Focus1 -->
+    <string name="views_focus_1_web_content"><![CDATA[<html><body>Can I focus?<br /><a href="#">No I cannot!</a>.</body></html>]]></string>
+    <string-array name="views_focus_1_sites">
+        <item>Ars Technica</item>
+        <item>Slashdot</item>
+        <item>GameKult</item>
+    </string-array>
+
+    <!-- LayoutAnimation2/3 Cities -->
+    <string-array name="views_layout_animation_cities">
+        <item>Bordeaux</item>
+        <item>Lyon</item>
+        <item>Marseille</item>
+        <item>Nancy</item>
+        <item>Paris</item>
+        <item>Toulouse</item>
+        <item>Strasbourg</item>
+    </string-array>
+
+    <!-- Custom Layout Labels -->
+    <string name="views_custom_layout_l1">l1</string>
+    <string name="views_custom_layout_l2">l2</string>
+    <string name="views_custom_layout_r1">r1</string>
+    <string name="views_custom_layout_fill_vert">fill-vert</string>
+    <string name="views_custom_layout_fill_horiz">fill-horiz</string>
+    <string name="views_custom_layout_top_left">top-left</string>
+    <string name="views_custom_layout_center">center</string>
+    <string name="views_custom_layout_bottom_right">bottom-right</string>
+
+    <!-- ===== Phase 11c: Tab/Navigation and Special-type Views ===== -->
+
+    <!-- Tabs1 tab indicators -->
+    <string name="views_tabs_tab1">tab1</string>
+    <string name="views_tabs_tab2">tab2</string>
+    <string name="views_tabs_tab3">tab3</string>
+
+    <!-- Tabs2/5/6 content factory -->
+    <string name="views_tabs_content_for_tag">Content for tab with tag %1$s</string>
+
+    <!-- Tabs3 tab indicators -->
+    <string name="views_tabs_list">list</string>
+    <string name="views_tabs_photo_list">photo list</string>
+    <string name="views_tabs_destroy">destroy</string>
+
+    <!-- Tabs5 scrollable tab name -->
+    <string name="views_tabs_scrollable_name">Tab %1$d</string>
+
+    <!-- SearchViewActionBar -->
+    <string name="views_search_query">Query = %1$s</string>
+    <string name="views_search_query_submitted">Query = %1$s : submitted</string>
+    <string name="views_search_closed">Closed!</string>
+
+    <!-- PopupMenu1 -->
+    <string name="views_popup_menu_clicked">Clicked popup menu item %1$s</string>
+
+    <!-- ContentBrowser/VideoPlayer tab labels -->
+    <string name="views_content_browser_tab1">Tab 1</string>
+    <string name="views_content_browser_tab2">Tab 2</string>
+    <string name="views_content_browser_tab3">Tab 3</string>
+    <string name="views_content_browser_title">A title goes here</string>
+    <string name="views_searching_for">Searching for: %1$s\u2026</string>
+
+    <!-- SystemUIModes -->
+    <string name="views_system_ui_mode_label">Mode:</string>
+    <string name="views_system_ui_fullscrn">FULLSCRN</string>
+    <string name="views_system_ui_low_profile">LOW_PROFILE</string>
+    <string name="views_system_ui_hide_nav">HIDE_NAV</string>
+    <string name="views_system_ui_immersive">IMMERSIVE</string>
+    <string name="views_system_ui_imm_sticky">IMM_STICKY</string>
+    <string name="views_system_ui_layout_label">Layout:</string>
+    <string name="views_system_ui_stable">STABLE</string>
+    <string name="views_system_ui_window_label">Window:</string>
+    <string name="views_system_ui_no_actionbar">No ActionBar</string>
+    <string name="views_system_ui_action_mode">Action Mode</string>
+    <string name="views_system_ui_overscan">OVERSCAN</string>
+    <string name="views_system_ui_trans_status">TRANS_STATUS</string>
+    <string name="views_system_ui_trans_nav">TRANS_NAV</string>
+    <string name="views_system_ui_my_action_mode">My Action Mode!</string>
+    <string name="views_system_ui_sort_by_size">Sort By Size</string>
+    <string name="views_system_ui_sort_by_alpha">Sort By Alpha</string>
+
+    <!-- OverlayWindow -->
+    <string name="views_overlay_description">Demonstrates displaying overlay windows (on top of other apps).</string>
+    <string name="views_overlay_show">Show Overlay</string>
+    <string name="views_overlay_hide">Hide Overlay</string>
+    <string name="views_overlay_text">I\'m an overlay</string>
+
+    <!-- ViewFrameRate -->
+    <string name="views_frame_rate_vector_drawable">Vector Drawable</string>
+    <string name="views_frame_rate_view">View</string>
+    <string name="views_frame_rate_no_pref">No Pref</string>
+    <string name="views_frame_rate_low">Low</string>
+    <string name="views_frame_rate_normal">Normal</string>
+    <string name="views_frame_rate_high">High</string>
+
+    <!-- WindowFocusObserver -->
+    <string name="views_focus_gained">Gained focus</string>
+    <string name="views_focus_lost">Lost focus</string>
+    <string name="views_focus_focused">Focused</string>
+    <string name="views_focus_not_focused">Not focused</string>
+    <string name="views_focus_observer_description">Demonstration of WindowInputToken.FocusObserver to monitor the focus state of a window.</string>
+
+    <!-- RotatingButton layout labels -->
+    <string name="views_rotating_tx">TX</string>
+    <string name="views_rotating_ty">TY</string>
+    <string name="views_rotating_sx">SX</string>
+    <string name="views_rotating_sy">SY</string>
+    <string name="views_rotating_x">X</string>
+    <string name="views_rotating_y">Y</string>
+    <string name="views_rotating_z">Z</string>
+    <string name="views_rotating_button_label">Rotating Button</string>
+
+    <!-- InternalSelectionFocus labels -->
+    <string name="views_internal_selection_left">left column</string>
+    <string name="views_internal_selection_middle">middle column</string>
+    <string name="views_internal_selection_right">right column</string>
+
 </resources>

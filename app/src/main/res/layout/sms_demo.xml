@@ -45,11 +45,13 @@
             android:stretchColumns="1">
             <TableRow android:layout_width="match_parent">
                 <TextView android:text="@string/sms_recipient_label" />
-                <EditText android:id="@+id/sms_recipient" />
+                <EditText android:id="@+id/sms_recipient"
+                    android:hint="@string/views_sms_recipient_hint" />
             </TableRow>
             <TableRow>
                 <TextView android:text="@string/sms_content_label" />
-                <EditText android:id="@+id/sms_content" />
+                <EditText android:id="@+id/sms_content"
+                    android:hint="@string/views_sms_content_hint" />
             </TableRow>
             <TableRow>
                 <Button

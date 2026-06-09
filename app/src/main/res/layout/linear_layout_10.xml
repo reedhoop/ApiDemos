@@ -51,6 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:singleLine="true"
+            android:hint="@string/views_linear_layout_10_from_hint"
             android:background="@null"
         />
 
@@ -60,6 +61,7 @@
         <ImageButton
             style="@android:style/Widget.Button.Inset"
             android:src="@android:drawable/star_big_on"
+            android:contentDescription="@string/views_favorite_button_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dip"
@@ -100,6 +102,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:singleLine="true"
+            android:hint="@string/views_linear_layout_10_to_hint"
             android:background="@null"
         />
 
@@ -109,6 +112,7 @@
         <ImageButton
             style="@android:style/Widget.Button.Inset"
             android:src="@android:drawable/star_big_on"
+            android:contentDescription="@string/views_favorite_button_cd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dip"

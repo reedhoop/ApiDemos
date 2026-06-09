@@ -17,6 +17,8 @@
 package com.example.android.apis.view;
 
 
+// Demo: This class provides sample cheese names used as demo data for ListView adapters.
+// These are proper nouns (types of cheese) that are the same across locales and do not require translation.
 public class Cheeses {
 
     public static final String[] sCheeseStrings = {

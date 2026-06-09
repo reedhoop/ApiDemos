@@ -32,6 +32,7 @@
         android:layout_height="wrap_content"
         android:clickable="true"
         android:singleLine="true"
+        android:hint="@string/views_animation_password_hint"
         android:password="true"
     />
 

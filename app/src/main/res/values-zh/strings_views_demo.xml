@@ -321,4 +321,288 @@
 
     <string name="views_webview">视图/WebView</string>
 
+    <!-- ===== Control-type Views: Layout Strings ===== -->
+
+    <!-- Switches -->
+    <string name="views_switches_standard">标准开关</string>
+    <string name="views_switches_default_on">默认开启</string>
+    <string name="views_switches_monitored">已监控开关</string>
+    <string name="views_switches_customized">自定义文本</string>
+    <string name="views_switches_text_on">是</string>
+    <string name="views_switches_text_off">否</string>
+    <string name="views_switches_long_text_top">这是一个包含大量文本的开关示例。文本可能会换行显示。开关将固定在顶部。</string>
+    <string name="views_switches_long_text_center">这是一个包含大量文本的开关示例。文本可能会换行显示。开关将垂直居中。</string>
+    <string name="views_switches_long_text_bottom">这是一个包含大量文本的开关示例。文本可能会换行显示。开关将固定在底部。</string>
+    <string name="views_switches_match_parent">宽度匹配父容器的开关</string>
+    <string name="views_switches_standalone_label">独立开关如下：</string>
+    <string name="views_switches_monitored_on">已监控开关已开启</string>
+    <string name="views_switches_monitored_off">已监控开关已关闭</string>
+
+    <!-- EditText Demo -->
+    <string name="views_edit_text_flag_no_fullscreen">EditText imeOptions=flagNoFullscreen</string>
+    <string name="views_edit_text_action_search">EditText imeOptions=actionSearch</string>
+
+    <!-- TextView Demo -->
+    <string name="views_text_view_small">小</string>
+    <string name="views_text_view_medium">中</string>
+    <string name="views_text_view_large">大</string>
+    <string name="views_text_view_selectable">可选择</string>
+    <string name="views_text_view_invisible">不可见</string>
+    <string name="views_text_view_background_color">视图背景色</string>
+
+    <!-- Controls -->
+    <string name="views_controls_scrollview_note">（全部在一个 ScrollView 中！）</string>
+
+    <!-- ProgressBar3 Dialog -->
+    <string name="views_progress_bar_indeterminate_title">不确定进度</string>
+    <string name="views_progress_bar_loading_message">正在加载，请稍候\u2026</string>
+
+    <!-- DragAndDrop -->
+    <string name="views_drag_dropped">已放下！</string>
+    <string name="views_drag_no_drop">未放下</string>
+    <string name="views_drag_dropped_on_self"> ：已放到自身！</string>
+    <string name="views_drag_dot_legend_drag_anr">拖拽 ANR</string>
+    <string name="views_drag_dot_legend_drop_anr">放下 ANR</string>
+    <string name="views_drag_dot_legend_surprise">惊喜！</string>
+
+    <!-- Tooltips -->
+    <string name="views_tooltips_code_tooltip">此工具提示在代码中设置</string>
+
+    <!-- Game -->
+    <string name="views_game_draw">画画！</string>
+
+    <!-- ===== Phase 11b: List and Layout-type Views ===== -->
+
+    <!-- List10/11 Genres -->
+    <string-array name="views_list_genres">
+        <item>动作</item>
+        <item>冒险</item>
+        <item>动画</item>
+        <item>儿童</item>
+        <item>喜剧</item>
+        <item>纪录片</item>
+        <item>剧情</item>
+        <item>外语</item>
+        <item>历史</item>
+        <item>独立</item>
+        <item>爱情</item>
+        <item>科幻</item>
+        <item>电视</item>
+        <item>惊悚</item>
+    </string-array>
+
+    <!-- List6 Shakespeare Titles -->
+    <string-array name="views_list6_titles">
+        <item>亨利四世 (1)</item>
+        <item>亨利五世</item>
+        <item>亨利八世</item>
+        <item>理查二世</item>
+        <item>理查三世</item>
+        <item>威尼斯商人</item>
+        <item>奥赛罗</item>
+        <item>李尔王</item>
+    </string-array>
+
+    <!-- List13 Slow Adapter -->
+    <string name="views_list_loading">加载中\u2026</string>
+    <string name="views_list_idle">空闲</string>
+    <string name="views_list_touch_scroll">触摸滚动</string>
+    <string name="views_list_fling">快速滑动</string>
+
+    <!-- List15/16 Selection Mode -->
+    <string name="views_list_long_press_to_start">长按开始选择</string>
+    <string name="views_list_select_items">选择项目</string>
+    <string name="views_list_shared_items">已分享 %1$d 个项目</string>
+    <string name="views_list_clicked">已点击 %1$s</string>
+    <string name="views_list_one_item_selected">已选择一个项目</string>
+    <string name="views_list_items_selected">已选择 %1$d 个项目</string>
+
+    <!-- ExpandableList1 -->
+    <string name="views_expandable_list_sample_menu">示例菜单</string>
+    <string name="views_expandable_list_child_clicked">%1$s：组 %3$d 中的子项 %2$d 被点击</string>
+    <string name="views_expandable_list_group_clicked">%1$s：组 %2$d 被点击</string>
+    <string-array name="views_expandable_list_groups">
+        <item>人名</item>
+        <item>狗名</item>
+        <item>猫名</item>
+        <item>鱼名</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_people">
+        <item>阿诺德</item>
+        <item>巴里</item>
+        <item>查克</item>
+        <item>大卫</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_dogs">
+        <item>艾斯</item>
+        <item>班迪特</item>
+        <item>恰恰</item>
+        <item>丢斯</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_cats">
+        <item>毛毛</item>
+        <item>抱抱</item>
+    </string-array>
+    <string-array name="views_expandable_list_children_fish">
+        <item>金金</item>
+        <item>泡泡</item>
+    </string-array>
+
+    <!-- ExpandableList3 -->
+    <string name="views_expandable_list_group_name">组 %1$d</string>
+    <string name="views_expandable_list_group_even">此组为偶数</string>
+    <string name="views_expandable_list_group_odd">此组为奇数</string>
+    <string name="views_expandable_list_child_name">子项 %1$d</string>
+    <string name="views_expandable_list_child_even">此子项为偶数</string>
+    <string name="views_expandable_list_child_odd">此子项为奇数</string>
+
+    <!-- Grid3 Selection Mode -->
+    <string name="views_grid_select_items">选择项目</string>
+    <string name="views_grid_one_item_selected">已选择一个项目</string>
+    <string name="views_grid_items_selected">已选择 %1$d 个项目</string>
+
+    <!-- GridLayout2/3 Email Setup Form -->
+    <string name="views_grid_layout_email_setup">电子邮件设置</string>
+    <string name="views_grid_layout_email_intro">您可以通过几个简单的步骤配置电子邮件：</string>
+    <string name="views_grid_layout_email_address">电子邮件地址：</string>
+    <string name="views_grid_layout_password">密码：</string>
+    <string name="views_grid_layout_manual_setup">手动设置</string>
+    <string name="views_grid_layout_next">下一步</string>
+
+    <!-- Animation2 Transitions -->
+    <string-array name="views_animation_2_transitions">
+        <item>向上推入</item>
+        <item>向左推入</item>
+        <item>交叉淡入淡出</item>
+        <item>超空间</item>
+    </string-array>
+
+    <!-- Animation3 Interpolators -->
+    <string-array name="views_animation_3_interpolators">
+        <item>加速</item>
+        <item>减速</item>
+        <item>加速/减速</item>
+        <item>预期</item>
+        <item>过冲</item>
+        <item>预期/过冲</item>
+        <item>弹跳</item>
+    </string-array>
+
+    <!-- Focus1 -->
+    <string name="views_focus_1_web_content"><![CDATA[<html><body>我能获得焦点吗？<br /><a href="#">我不能！</a>.</body></html>]]></string>
+    <string-array name="views_focus_1_sites">
+        <item>Ars Technica</item>
+        <item>Slashdot</item>
+        <item>GameKult</item>
+    </string-array>
+
+    <!-- LayoutAnimation2/3 Cities -->
+    <string-array name="views_layout_animation_cities">
+        <item>波尔多</item>
+        <item>里昂</item>
+        <item>马赛</item>
+        <item>南锡</item>
+        <item>巴黎</item>
+        <item>图卢兹</item>
+        <item>斯特拉斯堡</item>
+    </string-array>
+
+    <!-- Custom Layout Labels -->
+    <string name="views_custom_layout_l1">l1</string>
+    <string name="views_custom_layout_l2">l2</string>
+    <string name="views_custom_layout_r1">r1</string>
+    <string name="views_custom_layout_fill_vert">垂直填充</string>
+    <string name="views_custom_layout_fill_horiz">水平填充</string>
+    <string name="views_custom_layout_top_left">左上</string>
+    <string name="views_custom_layout_center">居中</string>
+    <string name="views_custom_layout_bottom_right">右下</string>
+
+    <!-- ===== Phase 11c: Tab/Navigation and Special-type Views ===== -->
+
+    <!-- Tabs1 tab indicators -->
+    <string name="views_tabs_tab1">标签1</string>
+    <string name="views_tabs_tab2">标签2</string>
+    <string name="views_tabs_tab3">标签3</string>
+
+    <!-- Tabs2/5/6 content factory -->
+    <string name="views_tabs_content_for_tag">标签 %1$s 的内容</string>
+
+    <!-- Tabs3 tab indicators -->
+    <string name="views_tabs_list">列表</string>
+    <string name="views_tabs_photo_list">照片列表</string>
+    <string name="views_tabs_destroy">销毁</string>
+
+    <!-- Tabs5 scrollable tab name -->
+    <string name="views_tabs_scrollable_name">标签 %1$d</string>
+
+    <!-- SearchViewActionBar -->
+    <string name="views_search_query">查询 = %1$s</string>
+    <string name="views_search_query_submitted">查询 = %1$s ：已提交</string>
+    <string name="views_search_closed">已关闭！</string>
+
+    <!-- PopupMenu1 -->
+    <string name="views_popup_menu_clicked">已点击弹出菜单项 %1$s</string>
+
+    <!-- ContentBrowser/VideoPlayer tab labels -->
+    <string name="views_content_browser_tab1">标签 1</string>
+    <string name="views_content_browser_tab2">标签 2</string>
+    <string name="views_content_browser_tab3">标签 3</string>
+    <string name="views_content_browser_title">标题在此</string>
+    <string name="views_searching_for">正在搜索：%1$s\u2026</string>
+
+    <!-- SystemUIModes -->
+    <string name="views_system_ui_mode_label">模式：</string>
+    <string name="views_system_ui_fullscrn">全屏</string>
+    <string name="views_system_ui_low_profile">低姿态</string>
+    <string name="views_system_ui_hide_nav">隐藏导航</string>
+    <string name="views_system_ui_immersive">沉浸式</string>
+    <string name="views_system_ui_imm_sticky">粘性沉浸</string>
+    <string name="views_system_ui_layout_label">布局：</string>
+    <string name="views_system_ui_stable">稳定</string>
+    <string name="views_system_ui_window_label">窗口：</string>
+    <string name="views_system_ui_no_actionbar">无操作栏</string>
+    <string name="views_system_ui_action_mode">操作模式</string>
+    <string name="views_system_ui_overscan">过扫描</string>
+    <string name="views_system_ui_trans_status">半透明状态栏</string>
+    <string name="views_system_ui_trans_nav">半透明导航栏</string>
+    <string name="views_system_ui_my_action_mode">我的操作模式！</string>
+    <string name="views_system_ui_sort_by_size">按大小排序</string>
+    <string name="views_system_ui_sort_by_alpha">按字母排序</string>
+
+    <!-- OverlayWindow -->
+    <string name="views_overlay_description">演示显示叠加窗口（在其他应用之上）。</string>
+    <string name="views_overlay_show">显示叠加层</string>
+    <string name="views_overlay_hide">隐藏叠加层</string>
+    <string name="views_overlay_text">我是一个叠加层</string>
+
+    <!-- ViewFrameRate -->
+    <string name="views_frame_rate_vector_drawable">矢量图</string>
+    <string name="views_frame_rate_view">视图</string>
+    <string name="views_frame_rate_no_pref">无偏好</string>
+    <string name="views_frame_rate_low">低</string>
+    <string name="views_frame_rate_normal">正常</string>
+    <string name="views_frame_rate_high">高</string>
+
+    <!-- WindowFocusObserver -->
+    <string name="views_focus_gained">获得焦点</string>
+    <string name="views_focus_lost">失去焦点</string>
+    <string name="views_focus_focused">已聚焦</string>
+    <string name="views_focus_not_focused">未聚焦</string>
+    <string name="views_focus_observer_description">演示使用 WindowInputToken.FocusObserver 监控窗口的焦点状态。</string>
+
+    <!-- RotatingButton layout labels -->
+    <string name="views_rotating_tx">平移X</string>
+    <string name="views_rotating_ty">平移Y</string>
+    <string name="views_rotating_sx">缩放X</string>
+    <string name="views_rotating_sy">缩放Y</string>
+    <string name="views_rotating_x">旋转X</string>
+    <string name="views_rotating_y">旋转Y</string>
+    <string name="views_rotating_z">旋转Z</string>
+    <string name="views_rotating_button_label">旋转按钮</string>
+
+    <!-- InternalSelectionFocus labels -->
+    <string name="views_internal_selection_left">左列</string>
+    <string name="views_internal_selection_middle">中列</string>
+    <string name="views_internal_selection_right">右列</string>
+
 </resources>

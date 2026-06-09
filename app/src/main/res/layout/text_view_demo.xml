@@ -25,21 +25,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Small"
+            android:text="@string/views_text_view_small"
             android:textAppearance="?android:attr/textAppearanceSmall" />
     <TextView
             android:id="@+id/text_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Medium"
+            android:text="@string/views_text_view_medium"
             android:textAppearance="?android:attr/textAppearanceMedium" />
     <TextView
             android:id="@+id/text_large"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Large"
+            android:text="@string/views_text_view_large"
             android:textAppearance="?android:attr/textAppearanceLarge" />
 
     <!-- The TextView must have an id to maintain selection on device rotation. -->
@@ -48,7 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Selectable"
+        android:text="@string/views_text_view_selectable"
         android:textAppearance="?android:attr/textAppearanceLarge"
         android:textIsSelectable="true" />
 
@@ -57,7 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Invisibible"
+            android:text="@string/views_text_view_invisible"
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:visibility="invisible" />
 
@@ -66,7 +66,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="View background color"
+            android:text="@string/views_text_view_background_color"
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:background="#ff00ff00" />
 

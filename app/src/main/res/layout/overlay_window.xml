@@ -26,16 +26,16 @@
         android:layout_weight="0"
         android:paddingBottom="4dip"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Demonstrates displaying overlay windows (on top of other apps)."/>
+        android:text="@string/views_overlay_description"/>
 
     <Button android:id="@+id/show_overlay"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Show Overlay">
+        android:text="@string/views_overlay_show">
     </Button>
 
     <Button android:id="@+id/hide_overlay"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Hide Overlay">
+        android:text="@string/views_overlay_hide">
     </Button>
 
 </LinearLayout>

@@ -37,6 +37,7 @@
         android:autoText="false"
         android:capitalize="none"
         android:gravity="fill_horizontal"
+        android:hint="@string/views_alert_dialog_username_hint"
         android:textAppearance="?android:attr/textAppearanceMedium"
         android:autofillHints="username"/>
 
@@ -56,6 +57,7 @@
         android:autoText="false"
         android:capitalize="none"
         android:gravity="fill_horizontal"
+        android:hint="@string/views_alert_dialog_password_hint"
         android:password="true"
         android:textAppearance="?android:attr/textAppearanceMedium"
         android:autofillHints="password"/>

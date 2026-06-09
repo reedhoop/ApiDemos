@@ -107,7 +107,7 @@ public class List13 extends ListActivity implements ListView.OnScrollListener {
                 // Null tag means the view has the correct data
                 text.setTag(null);
             } else {
-                text.setText("Loading...");
+                text.setText(R.string.views_list_loading);
                 // Non-null tag means the view still needs to load it's data
                 text.setTag(this);
             }
@@ -124,7 +124,7 @@ public class List13 extends ListActivity implements ListView.OnScrollListener {
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
         mStatus = (TextView) findViewById(R.id.status);
-        mStatus.setText("Idle");
+        mStatus.setText(R.string.views_list_idle);
         
         // Use an existing ListAdapter that will map an array
         // of strings to TextViews
@@ -154,15 +154,15 @@ public class List13 extends ListActivity implements ListView.OnScrollListener {
                 }
             }
             
-            mStatus.setText("Idle");
+            mStatus.setText(R.string.views_list_idle);
             break;
         case OnScrollListener.SCROLL_STATE_TOUCH_SCROLL:
             mBusy = true;
-            mStatus.setText("Touch scroll");
+            mStatus.setText(R.string.views_list_touch_scroll);
             break;
         case OnScrollListener.SCROLL_STATE_FLING:
             mBusy = true;
-            mStatus.setText("Fling");
+            mStatus.setText(R.string.views_list_fling);
             break;
         }
     }

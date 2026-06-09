@@ -114,6 +114,7 @@ public class List8 extends ListActivity {
             i.setAdjustViewBounds(true);
             i.setLayoutParams(new AbsListView.LayoutParams(LayoutParams.WRAP_CONTENT,
                     LayoutParams.WRAP_CONTENT));
+            i.setContentDescription(null);
             // Give it a nice background
             i.setBackgroundResource(R.drawable.picture_frame);
             return i;

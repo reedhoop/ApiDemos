@@ -181,9 +181,9 @@ public class ContentBrowserNavActivity extends Activity
                 (SeekBar)findViewById(R.id.seekbar));
 
         ActionBar bar = getActionBar();
-        bar.addTab(bar.newTab().setText("Tab 1").setTabListener(this));
-        bar.addTab(bar.newTab().setText("Tab 2").setTabListener(this));
-        bar.addTab(bar.newTab().setText("Tab 3").setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.views_content_browser_tab1).setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.views_content_browser_tab2).setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.views_content_browser_tab3).setTabListener(this));
     }
 
     @Override
@@ -252,7 +252,7 @@ public class ContentBrowserNavActivity extends Activity
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        Toast.makeText(this, "Searching for: " + query + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.views_searching_for, query), Toast.LENGTH_SHORT).show();
         return true;
     }
 

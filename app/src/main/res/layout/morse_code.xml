@@ -25,6 +25,7 @@
         android:id="@+id/text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:hint="@string/views_morse_code_hint"
         android:paddingBottom="4dip"
         />
     

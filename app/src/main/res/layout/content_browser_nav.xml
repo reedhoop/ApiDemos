@@ -38,7 +38,7 @@
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:gravity="center"
             android:padding="16dp"
-            android:text="A title goes here"
+            android:text="@string/views_content_browser_title"
             />
         <SeekBar
             android:id="@+id/seekbar"
