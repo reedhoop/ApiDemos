@@ -50,9 +50,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Play Integrity API - the replacement for
@@ -89,12 +91,12 @@ fun PlayIntegrityDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Play Integrity") },
+                title = { Text(stringResource(R.string.app_pi_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -156,18 +158,14 @@ private fun PlayIntegrityOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is Play Integrity API?",
+                    text = stringResource(R.string.app_pi_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The Play Integrity API replaces the deprecated SafetyNet " +
-                    "Attestation API. It helps verify that your app is running on " +
-                    "a genuine Android device with an unmodified, Google Play-protected " +
-                    "environment. It is the recommended way to protect your app from " +
-                    "tampering and unauthorized access.",
+                text = stringResource(R.string.app_pi_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -189,8 +187,7 @@ private fun PlayIntegrityOverviewCard() {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "SafetyNet Attestation is deprecated. " +
-                            "Migrate to Play Integrity API.",
+                        text = stringResource(R.string.app_pi_deprecated_warning),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFFB71C1C),
                     )
@@ -210,24 +207,24 @@ private fun WhatItVerifiesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "What Play Integrity Verifies",
+                text = stringResource(R.string.app_pi_verifies_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             VerifyRow(
-                "App Integrity",
-                "Is the app installed from Google Play? Has it been modified?",
+                stringResource(R.string.app_pi_verifies_app),
+                stringResource(R.string.app_pi_verifies_app_desc),
                 Color(0xFF1565C0),
             )
             VerifyRow(
-                "Device Integrity",
-                "Is the device running a genuine Android OS? Is it Play Protect certified?",
+                stringResource(R.string.app_pi_verifies_device),
+                stringResource(R.string.app_pi_verifies_device_desc),
                 Color(0xFF2E7D32),
             )
             VerifyRow(
-                "Account Licensing",
-                "Does the user have a valid license for the app on Google Play?",
+                stringResource(R.string.app_pi_verifies_account),
+                stringResource(R.string.app_pi_verifies_account_desc),
                 Color(0xFF6A1B9A),
             )
         }
@@ -265,7 +262,7 @@ private fun IntegrityTypesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "3 Types of Integrity Checks",
+                text = stringResource(R.string.app_pi_types_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -273,28 +270,22 @@ private fun IntegrityTypesCard() {
 
             // Basic
             IntegrityTypeRow(
-                "Basic",
-                "Free, low latency. Verifies app and device integrity. " +
-                    "Recommended for most use cases. Returns a signed token " +
-                    "that your server verifies.",
+                stringResource(R.string.app_pi_type_basic),
+                stringResource(R.string.app_pi_type_basic_desc),
                 Color(0xFF4CAF50),
             )
 
             // Classic
             IntegrityTypeRow(
-                "Classic",
-                "Comprehensive check. Includes app, device, and account " +
-                    "licensing verification. More detailed but higher latency. " +
-                    "Equivalent to the original Play Integrity API.",
+                stringResource(R.string.app_pi_type_classic),
+                stringResource(R.string.app_pi_type_classic_desc),
                 Color(0xFF2196F3),
             )
 
             // Standard
             IntegrityTypeRow(
-                "Standard",
-                "New recommended type. Combines the best of Basic and Classic. " +
-                    "Lower latency than Classic with similar coverage. " +
-                    "Uses cloud-based verdict decryption.",
+                stringResource(R.string.app_pi_type_standard),
+                stringResource(R.string.app_pi_type_standard_desc),
                 Color(0xFF9C27B0),
             )
         }
@@ -340,31 +331,28 @@ private fun DeviceIntegrityLevelsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Device Integrity Levels",
+                text = stringResource(R.string.app_pi_levels_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The response includes device recognition verdicts:",
+                text = stringResource(R.string.app_pi_levels_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             DeviceLevelRow(
-                "MEETS_DEVICE",
-                "Device is Android-certified and passes system integrity checks. " +
-                    "This is the strongest level of device integrity.",
+                "MEETS_DEVICE", // Demo: technical identifier
+                stringResource(R.string.app_pi_level_device_desc),
             )
             DeviceLevelRow(
-                "MEETS_BASIC",
-                "Device has basic integrity but may not be Android-certified. " +
-                    "The device passes basic checks but may be uncertified.",
+                "MEETS_BASIC", // Demo: technical identifier
+                stringResource(R.string.app_pi_level_basic_desc),
             )
             DeviceLevelRow(
-                "MEETS_STRONG",
-                "Device has strong integrity with hardware-backed guarantees. " +
-                    "Indicates the device has a hardware-backed keystore.",
+                "MEETS_STRONG", // Demo: technical identifier
+                stringResource(R.string.app_pi_level_strong_desc),
             )
         }
     }
@@ -402,18 +390,13 @@ private fun RequestFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Request Flow",
+                text = stringResource(R.string.app_pi_flow_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "1. App requests an integrity token from Play Integrity API\n" +
-                    "2. Google Play Services generates a signed token\n" +
-                    "3. App sends the token to its backend server\n" +
-                    "4. Server decrypts and verifies the token with Google Play\n" +
-                    "5. Server checks the integrity verdicts\n" +
-                    "6. Server decides whether to trust the request",
+                text = stringResource(R.string.app_pi_flow_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -423,6 +406,7 @@ private fun RequestFlowCard() {
                     containerColor = Color(0xFF263238),
                 ),
             ) {
+                // Demo: code snippet
                 Text(
                     text = "App \u2192 Play Integrity API \u2192 Signed Token\n" +
                         "  \u2192 Backend Server \u2192 Google Play (verify)\n" +
@@ -455,20 +439,14 @@ private fun PlayIntegrityNoteCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Setup Required",
+                    text = stringResource(R.string.app_pi_setup_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Play Integrity API requires:\n" +
-                    "\u2022 Google Play Console project setup\n" +
-                    "\u2022 Cloud project linked to your app\n" +
-                    "\u2022 Server-side token verification\n" +
-                    "\u2022 App published on Google Play (or internal testing)\n\n" +
-                    "This demo shows the API pattern but cannot make actual " +
-                    "integrity requests without proper setup.",
+                text = stringResource(R.string.app_pi_setup_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF5D4037),
             )
@@ -486,12 +464,13 @@ private fun PlayIntegrityCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
+            // Demo: code snippet
             CodeSnippet(
                 "// Create IntegrityTokenRequest\n" +
                     "val tokenRequest = IntegrityTokenRequest\n" +
@@ -500,6 +479,7 @@ private fun PlayIntegrityCodeReferenceCard() {
                     "    .build()",
             )
             Spacer(modifier = Modifier.height(6.dp))
+            // Demo: code snippet
             CodeSnippet(
                 "// Request integrity token\n" +
                     "val integrityManager =\n" +
@@ -515,6 +495,7 @@ private fun PlayIntegrityCodeReferenceCard() {
                     "    }",
             )
             Spacer(modifier = Modifier.height(6.dp))
+            // Demo: code snippet
             CodeSnippet(
                 "// Server-side: Decode verdict\n" +
                     "// POST to Google Play Integrity API:\n" +

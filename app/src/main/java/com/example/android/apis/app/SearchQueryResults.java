@@ -60,7 +60,7 @@ public class SearchQueryResults extends Activity
             doSearchQuery(queryIntent, "onCreate()");
         }
         else {
-            mDeliveredByText.setText("onCreate(), but no ACTION_SEARCH intent");
+            mDeliveredByText.setText(getString(R.string.app_search_no_action_oncreate));
         }
     }
     
@@ -82,7 +82,7 @@ public class SearchQueryResults extends Activity
             doSearchQuery(queryIntent, "onNewIntent()");
         }
         else {
-            mDeliveredByText.setText("onNewIntent(), but no ACTION_SEARCH intent");
+            mDeliveredByText.setText(getString(R.string.app_search_no_action_onnewintent));
         }
     }
     
@@ -109,11 +109,11 @@ public class SearchQueryResults extends Activity
         // For this Api Demo we're just using a single string, stored using "demo key".
         final Bundle appData = queryIntent.getBundleExtra(SearchManager.APP_DATA);
         if (appData == null) {
-            mAppDataText.setText("<no app data bundle>");
+            mAppDataText.setText(getString(R.string.app_search_no_app_data_bundle));
         }
         if (appData != null) {
             String testStr = appData.getString("demo_key");
-            mAppDataText.setText((testStr == null) ? "<no app data>" : testStr);
+            mAppDataText.setText((testStr == null) ? getString(R.string.app_search_no_app_data) : testStr);
         }
         
         // Report the method by which we were called.

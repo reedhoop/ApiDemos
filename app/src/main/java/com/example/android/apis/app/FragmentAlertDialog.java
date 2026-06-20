@@ -45,7 +45,7 @@ public class FragmentAlertDialog extends Activity {
         EdgeToEdgeHelper.enable(this);
 
         View tv = findViewById(R.id.text);
-        ((TextView)tv).setText("Example of displaying an alert dialog with a DialogFragment");
+        ((TextView)tv).setText(R.string.app_fragment_alert_dialog_text);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.show);

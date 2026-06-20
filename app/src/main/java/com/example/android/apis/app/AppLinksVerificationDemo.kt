@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -64,6 +65,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -95,7 +97,10 @@ class AppLinksVerificationDemo : ComponentActivity() {
 fun AppLinksVerificationDemoScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    var verificationStatus by remember { mutableStateOf("Tap 'Check Status' to verify") }
+    var verificationStatus by remember { mutableStateOf("") }
+
+    // Initialize with string resource (must be outside remember)
+    if (verificationStatus.isEmpty()) verificationStatus = stringResource(R.string.app_applinks_tap_verify)
 
     val sdkInt = Build.VERSION.SDK_INT
 
@@ -103,12 +108,12 @@ fun AppLinksVerificationDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Food Delivery") },
+                title = { Text(stringResource(R.string.app_applinks_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -222,17 +227,14 @@ private fun AppLinksOverviewCard(sdkInt: Int) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "App Links Verification",
+                    text = stringResource(R.string.app_applinks_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android App Links allow your app to be the default handler for " +
-                    "specific web URLs. On Android 12+, the verification of these links " +
-                    "is strictly enforced — unverified links are NOT routed to your app " +
-                    "at all, instead of showing a disambiguation dialog.",
+                text = stringResource(R.string.app_applinks_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -249,12 +251,12 @@ private fun AppLinksOverviewCard(sdkInt: Int) {
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
-                            text = "Before Android 12",
+                            text = stringResource(R.string.app_applinks_before_12),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            text = "Unverified links show disambiguation dialog",
+                            text = stringResource(R.string.app_applinks_before_12_desc),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -267,12 +269,12 @@ private fun AppLinksOverviewCard(sdkInt: Int) {
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
-                            text = "Android 12+",
+                            text = stringResource(R.string.app_applinks_12_plus),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            text = "Unverified links are NOT routed to app",
+                            text = stringResource(R.string.app_applinks_12_plus_desc),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -300,19 +302,19 @@ private fun AppLinksChangesCard(sdkInt: Int) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Android 12+ Enforcement Changes",
+                    text = stringResource(R.string.app_applinks_changes_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             val changes = listOf(
-                "android:autoVerify=\"true\" is now strictly enforced" to true,
-                "Previously: Unverified links showed a disambiguation dialog" to false,
-                "Now: Unverified links are NOT routed to the app at all" to true,
-                "The app must have a valid assetlinks.json on the web server" to true,
-                "Verification happens at install time, not on first launch" to true,
-                "Users can still manually enable links in Settings" to false,
+                stringResource(R.string.app_applinks_change_1) to true,
+                stringResource(R.string.app_applinks_change_2) to false,
+                stringResource(R.string.app_applinks_change_3) to true,
+                stringResource(R.string.app_applinks_change_4) to true,
+                stringResource(R.string.app_applinks_change_5) to true,
+                stringResource(R.string.app_applinks_change_6) to false,
             )
             changes.forEach { (change, isNew) ->
                 Row(
@@ -360,7 +362,7 @@ private fun VerificationStatusCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Link Verification Status",
+                    text = stringResource(R.string.app_applinks_verify_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -383,7 +385,7 @@ private fun VerificationStatusCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Check Verification Status")
+                Text(stringResource(R.string.app_applinks_check_status))
             }
         }
     }
@@ -399,15 +401,13 @@ private fun AppLinksSettingsCard(onOpenSettings: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "App Links Settings",
+                text = stringResource(R.string.app_applinks_settings_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Users can manage which apps handle which links in the system " +
-                    "Settings. On Android 12+, this is accessible via " +
-                    "Settings.ACTION_APP_LINK_SETTINGS.",
+                text = stringResource(R.string.app_applinks_settings_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -422,7 +422,7 @@ private fun AppLinksSettingsCard(onOpenSettings: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Open App Links Settings")
+                Text(stringResource(R.string.app_applinks_open_settings))
             }
         }
     }
@@ -438,13 +438,13 @@ private fun AssetLinksJsonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "assetlinks.json Format",
+                text = stringResource(R.string.app_applinks_assetlinks_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The Digital Asset Links file must be hosted at:",
+                text = stringResource(R.string.app_applinks_assetlinks_hosted),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -455,7 +455,7 @@ private fun AssetLinksJsonCard() {
                 ),
             ) {
                 Text(
-                    text = "https://yourdomain.com/.well-known/assetlinks.json",
+                    text = "https://yourdomain.com/.well-known/assetlinks.json", // Demo: URI
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = FontFamily.Monospace,
                     color = Color(0xFF1565C0),
@@ -464,7 +464,7 @@ private fun AssetLinksJsonCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Example content:",
+                text = stringResource(R.string.app_applinks_assetlinks_example),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -497,9 +497,7 @@ private fun AssetLinksJsonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Key fields: package_name must match your app's applicationId. " +
-                        "sha256_cert_fingerprints must match your signing certificate. " +
-                        "Get it with: keytool -list -v -keystore my-release-key.jks",
+                    text = stringResource(R.string.app_applinks_assetlinks_key),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -518,14 +516,13 @@ private fun IntentFilterCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Intent Filter Declaration",
+                text = stringResource(R.string.app_applinks_intent_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "In your AndroidManifest.xml, declare the intent filter with " +
-                    "android:autoVerify=\"true\":",
+                text = stringResource(R.string.app_applinks_intent_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -561,7 +558,7 @@ private fun AdbCommandsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "ADB Verification Commands",
+                text = stringResource(R.string.app_applinks_adb_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -604,30 +601,30 @@ private fun AppLinksBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Always test verification",
-                "Use 'adb shell pm verify-app-links' after installing your app to trigger verification.",
+                stringResource(R.string.app_applinks_bp_1),
+                stringResource(R.string.app_applinks_bp_1_desc),
             )
             BestPracticeRow(
-                "Check verification status",
-                "Use 'adb shell pm get-app-link-verification' to confirm domains are verified.",
+                stringResource(R.string.app_applinks_bp_2),
+                stringResource(R.string.app_applinks_bp_2_desc),
             )
             BestPracticeRow(
-                "Host assetlinks.json correctly",
-                "Must be at https://domain/.well-known/assetlinks.json with proper Content-Type.",
+                stringResource(R.string.app_applinks_bp_3),
+                stringResource(R.string.app_applinks_bp_3_desc),
             )
             BestPracticeRow(
-                "Handle unverified state",
-                "If verification fails, your app won't receive links. Provide a fallback web experience.",
+                stringResource(R.string.app_applinks_bp_4),
+                stringResource(R.string.app_applinks_bp_4_desc),
             )
             BestPracticeRow(
-                "Support multiple signatures",
-                "Include sha256_cert_fingerprints for both debug and release signing keys.",
+                stringResource(R.string.app_applinks_bp_5),
+                stringResource(R.string.app_applinks_bp_5_desc),
             )
         }
     }
@@ -673,7 +670,7 @@ private fun AppLinksCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

@@ -77,11 +77,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 13+ (API 33) granular media permissions
@@ -205,12 +207,12 @@ fun MediaPermissionDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Media Permission") },
+                title = { Text(stringResource(R.string.app_media_perm_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -234,7 +236,7 @@ fun MediaPermissionDemoScreen(onBack: () -> Unit) {
             // Granular Permissions (API 33+)
             item {
                 Text(
-                    text = "Granular Media Permissions (API 33+)",
+                    text = stringResource(R.string.app_media_perm_granular_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -334,18 +336,14 @@ fun OverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Media Permission Migration",
+                    text = stringResource(R.string.app_media_perm_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 13 (API 33), the broad " +
-                    "READ_EXTERNAL_STORAGE permission is replaced by granular " +
-                    "media permissions: READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, " +
-                    "and READ_MEDIA_AUDIO. This gives users more control over " +
-                    "which types of media your app can access.",
+                text = stringResource(R.string.app_media_perm_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -413,9 +411,9 @@ fun MediaPermissionCard(
                     ) {
                         Text(
                             when (status) {
-                                PermissionStatus.GRANTED -> "Granted"
-                                PermissionStatus.DENIED -> "Request Again"
-                                PermissionStatus.NOT_REQUESTED -> "Request Permission"
+                                PermissionStatus.GRANTED -> stringResource(R.string.app_media_perm_granted)
+                                PermissionStatus.DENIED -> stringResource(R.string.app_media_perm_request_again)
+                                PermissionStatus.NOT_REQUESTED -> stringResource(R.string.app_media_perm_request)
                             }
                         )
                     }
@@ -425,7 +423,7 @@ fun MediaPermissionCard(
             if (!isApplicable) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Not applicable on this device (requires API ${item.minApi}+)",
+                    text = stringResource(R.string.app_media_perm_not_applicable, item.minApi),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -438,10 +436,10 @@ fun MediaPermissionCard(
 @Composable
 fun StatusChip(status: PermissionStatus) {
     val (text, bgColor, textColor) = when (status) {
-        PermissionStatus.GRANTED -> Triple("Granted", Color(0xFFE8F5E9), Color(0xFF2E7D32))
-        PermissionStatus.DENIED -> Triple("Denied", Color(0xFFFFEBEE), Color(0xFFC62828))
+        PermissionStatus.GRANTED -> Triple(stringResource(R.string.app_media_perm_granted), Color(0xFFE8F5E9), Color(0xFF2E7D32))
+        PermissionStatus.DENIED -> Triple(stringResource(R.string.app_media_perm_denied), Color(0xFFFFEBEE), Color(0xFFC62828))
         PermissionStatus.NOT_REQUESTED -> Triple(
-            "Not Requested", Color(0xFFF5F5F5), Color(0xFF757575)
+            stringResource(R.string.app_media_perm_not_requested), Color(0xFFF5F5F5), Color(0xFF757575)
         )
     }
 
@@ -470,15 +468,13 @@ fun RequestAllCard(onRequestAll: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Request All Media Permissions",
+                text = stringResource(R.string.app_media_perm_request_all_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Request READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, and " +
-                    "READ_MEDIA_AUDIO together using " +
-                    "ActivityResultContracts.RequestMultiplePermissions().",
+                text = stringResource(R.string.app_media_perm_request_all_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -490,9 +486,9 @@ fun RequestAllCard(onRequestAll: () -> Unit) {
             ) {
                 Text(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                        "Request All Media Permissions"
+                        stringResource(R.string.app_media_perm_request_all_btn)
                     else
-                        "Not required below Android 13"
+                        stringResource(R.string.app_media_perm_not_required_below)
                 )
             }
         }
@@ -543,7 +539,7 @@ fun LegacyPermissionCard(
                         shape = MaterialTheme.shapes.small,
                     ) {
                         Text(
-                            text = "Deprecated on API 33+",
+                            text = stringResource(R.string.app_media_perm_deprecated),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFFE65100),
@@ -554,10 +550,7 @@ fun LegacyPermissionCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 12 and below, use READ_EXTERNAL_STORAGE to access " +
-                    "all media files. On Android 13+, this permission is ignored — use " +
-                    "the granular permissions instead. In your manifest, declare it with " +
-                    "android:maxSdkVersion=\"32\" to limit it to older devices.",
+                text = stringResource(R.string.app_media_perm_legacy_detail),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF795548),
             )
@@ -623,11 +616,7 @@ fun PartialAccessCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 14 (API 34)+, users can grant partial access to " +
-                    "photos and videos. When the user selects \"Select photos and videos\" " +
-                    "in the permission dialog, READ_MEDIA_VISUAL_USER_SELECTED is granted " +
-                    "instead of READ_MEDIA_IMAGES/VIDEO. Your app should handle this " +
-                    "gracefully by checking both permissions.",
+                text = stringResource(R.string.app_media_perm_partial_detail),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -637,11 +626,11 @@ fun PartialAccessCard(
                     onClick = onRequest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Request Partial Access Permission")
+                    Text(stringResource(R.string.app_media_perm_request_partial))
                 }
             } else {
                 Text(
-                    text = "Requires API 34+ (Android 14+)",
+                    text = stringResource(R.string.app_media_perm_requires_api_34),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF1565C0),
                 )
@@ -661,7 +650,7 @@ fun ApiTimelineCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Permission Evolution Timeline",
+                text = stringResource(R.string.app_media_perm_timeline_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -758,7 +747,7 @@ private fun TimelineEntry(
                         shape = MaterialTheme.shapes.extraSmall,
                     ) {
                         Text(
-                            text = "Current",
+                            text = stringResource(R.string.app_media_perm_current),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -793,7 +782,7 @@ fun MigrationCodeCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Migration Code Pattern",
+                text = stringResource(R.string.app_media_perm_migration_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

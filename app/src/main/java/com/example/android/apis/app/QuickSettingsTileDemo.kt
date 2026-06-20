@@ -80,6 +80,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -125,10 +126,10 @@ fun QuickSettingsTileDemoScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Quick Settings Tile") },
+                title = { Text(stringResource(R.string.app_qs_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior
@@ -176,7 +177,7 @@ private fun QsOverviewSection() {
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "Quick Settings Tiles",
+                    stringResource(R.string.app_qs_overview_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -184,17 +185,13 @@ private fun QsOverviewSection() {
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                "Quick Settings Tiles are the clickable icons in the Android status bar " +
-                    "pull-down panel. Since API 24 (Android 7.0), apps can add custom tiles " +
-                    "for quick toggles and actions — like Wi-Fi, Bluetooth, or in this demo, " +
-                    "a Smart Light control.",
+                stringResource(R.string.app_qs_overview_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Scenario: A \"Smart Home\" app adds a tile to let users quickly toggle " +
-                    "their smart light on/off from the quick settings panel.",
+                stringResource(R.string.app_qs_overview_scenario),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
             )
@@ -204,13 +201,13 @@ private fun QsOverviewSection() {
 
 @Composable
 private fun QsHowItWorksSection() {
-    QsSectionCard(title = "How It Works", icon = Icons.Default.Notifications) {
+    QsSectionCard(title = stringResource(R.string.app_qs_how_title), icon = Icons.Default.Notifications) {
         val steps = listOf(
-            "1. User pulls down the status bar",
-            "2. User swipes to the quick settings panel",
-            "3. Custom tiles appear alongside system tiles (Wi-Fi, Bluetooth, etc.)",
-            "4. User taps a tile → onClick() fires in your TileService",
-            "5. Your TileService updates the tile's state, icon, and label"
+            stringResource(R.string.app_qs_how_step1),
+            stringResource(R.string.app_qs_how_step2),
+            stringResource(R.string.app_qs_how_step3),
+            stringResource(R.string.app_qs_how_step4),
+            stringResource(R.string.app_qs_how_step5)
         )
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             steps.forEach { step ->
@@ -231,16 +228,14 @@ private fun QsHowItWorksSection() {
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
-                    "Android 12+ Enhancement",
+                    stringResource(R.string.app_qs_how_enhancement_title),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "On Android 12+, apps can request to add tiles directly without " +
-                        "requiring the user to manually add them from the edit panel. " +
-                        "Use StatusBarManager.requestAddTileService() (API 33+).",
+                    stringResource(R.string.app_qs_how_enhancement_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer
                 )
@@ -251,9 +246,9 @@ private fun QsHowItWorksSection() {
 
 @Composable
 private fun QsTileStatesSection() {
-    QsSectionCard(title = "Tile States", icon = Icons.Default.CheckCircle) {
+    QsSectionCard(title = stringResource(R.string.app_qs_states_title), icon = Icons.Default.CheckCircle) {
         Text(
-            "A Quick Settings Tile can be in one of three states:",
+            stringResource(R.string.app_qs_states_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -261,8 +256,8 @@ private fun QsTileStatesSection() {
 
         QsTileStateRow(
             color = Color(0xFF4CAF50),
-            label = "STATE_ACTIVE",
-            description = "Tile is ON / enabled. Shown with accent color highlight.",
+            label = "STATE_ACTIVE", // Demo: technical identifier
+            description = stringResource(R.string.app_qs_state_active_desc),
             icon = Icons.Default.Lightbulb,
             iconTint = Color(0xFFFFC107)
         )
@@ -270,8 +265,8 @@ private fun QsTileStatesSection() {
 
         QsTileStateRow(
             color = MaterialTheme.colorScheme.outline,
-            label = "STATE_INACTIVE",
-            description = "Tile is OFF / disabled. Shown in gray/muted color.",
+            label = "STATE_INACTIVE", // Demo: technical identifier
+            description = stringResource(R.string.app_qs_state_inactive_desc),
             icon = Icons.Outlined.Lightbulb,
             iconTint = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -279,8 +274,8 @@ private fun QsTileStatesSection() {
 
         QsTileStateRow(
             color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
-            label = "STATE_UNAVAILABLE",
-            description = "Tile is unavailable / disabled. Shown dimmed, not clickable.",
+            label = "STATE_UNAVAILABLE", // Demo: technical identifier
+            description = stringResource(R.string.app_qs_state_unavailable_desc),
             icon = Icons.Outlined.Lightbulb,
             iconTint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
         )
@@ -340,7 +335,7 @@ private fun QsInteractiveDemoSection() {
         }
     }
 
-    QsSectionCard(title = "Interactive Demo", icon = Icons.Default.Lightbulb) {
+    QsSectionCard(title = stringResource(R.string.app_qs_interactive_title), icon = Icons.Default.Lightbulb) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
@@ -384,7 +379,7 @@ private fun QsInteractiveDemoSection() {
         Spacer(Modifier.height(8.dp))
 
         Text(
-            if (isTileActive) "Smart Light: ON" else "Smart Light: OFF",
+            if (isTileActive) stringResource(R.string.app_qs_light_on) else stringResource(R.string.app_qs_light_off),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = if (isTileActive) Color(0xFF4CAF50) else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -413,7 +408,7 @@ private fun QsInteractiveDemoSection() {
                 contentDescription = null
             )
             Spacer(Modifier.width(8.dp))
-            Text(if (isTileActive) "Turn Light Off" else "Turn Light On")
+            Text(if (isTileActive) stringResource(R.string.app_qs_turn_off) else stringResource(R.string.app_qs_turn_on))
         }
 
         Spacer(Modifier.height(8.dp))
@@ -425,7 +420,7 @@ private fun QsInteractiveDemoSection() {
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Request Tile Update (requestListeningState)")
+            Text(stringResource(R.string.app_qs_request_update))
         }
 
         Spacer(Modifier.height(8.dp))
@@ -438,15 +433,14 @@ private fun QsInteractiveDemoSection() {
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Request Add Tile (API 33+)")
+                Text(stringResource(R.string.app_qs_request_add))
             }
         }
 
         Spacer(Modifier.height(8.dp))
 
         Text(
-            "Tip: Pull down the status bar and look for the \"Smart Light\" tile. " +
-                "Tap it to toggle — the state here will update automatically.",
+            stringResource(R.string.app_qs_tip),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -455,22 +449,21 @@ private fun QsInteractiveDemoSection() {
 
 @Composable
 private fun QsLifecycleSection() {
-    QsSectionCard(title = "TileService Lifecycle", icon = Icons.Default.Settings) {
+    QsSectionCard(title = stringResource(R.string.app_qs_lifecycle_title), icon = Icons.Default.Settings) {
         Text(
-            "The TileService follows a specific lifecycle. Understanding it is key " +
-                "to building responsive tiles:",
+            stringResource(R.string.app_qs_lifecycle_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.height(12.dp))
 
         val lifecycleEvents = listOf(
-            QsLifecycleEvent("onTileAdded()", "User adds your tile to the quick settings panel.", Color(0xFF4CAF50)),
-            QsLifecycleEvent("onTileRemoved()", "User removes your tile from the panel.", Color(0xFFF44336)),
-            QsLifecycleEvent("onStartListening()", "Tile becomes visible on screen. Update tile UI here.", Color(0xFF2196F3)),
-            QsLifecycleEvent("onStopListening()", "Tile scrolls off screen. Stop unnecessary updates.", Color(0xFFFF9800)),
-            QsLifecycleEvent("onClick()", "User taps the tile. Toggle state or perform action.", Color(0xFF9C27B0)),
-            QsLifecycleEvent("onDestroy()", "Service is being destroyed. Clean up resources.", Color(0xFF795548))
+            QsLifecycleEvent("onTileAdded()", stringResource(R.string.app_qs_lifecycle_added_desc), Color(0xFF4CAF50)),
+            QsLifecycleEvent("onTileRemoved()", stringResource(R.string.app_qs_lifecycle_removed_desc), Color(0xFFF44336)),
+            QsLifecycleEvent("onStartListening()", stringResource(R.string.app_qs_lifecycle_start_desc), Color(0xFF2196F3)),
+            QsLifecycleEvent("onStopListening()", stringResource(R.string.app_qs_lifecycle_stop_desc), Color(0xFFFF9800)),
+            QsLifecycleEvent("onClick()", stringResource(R.string.app_qs_lifecycle_click_desc), Color(0xFF9C27B0)),
+            QsLifecycleEvent("onDestroy()", stringResource(R.string.app_qs_lifecycle_destroy_desc), Color(0xFF795548))
         )
 
         lifecycleEvents.forEach { event ->
@@ -505,9 +498,10 @@ private fun QsLifecycleSection() {
 
 @Composable
 private fun QsCodeReferenceSection() {
-    QsSectionCard(title = "Code Reference", icon = Icons.Default.Settings) {
+    QsSectionCard(title = stringResource(R.string.app_code_reference), icon = Icons.Default.Settings) {
+        // Demo: code snippet
         QsCodeBlock(
-            title = "1. TileService Subclass",
+            title = stringResource(R.string.app_qs_code_tile_service),
             code = """class DemoTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
@@ -531,7 +525,7 @@ private fun QsCodeReferenceSection() {
         Spacer(Modifier.height(12.dp))
 
         QsCodeBlock(
-            title = "2. Manifest Declaration",
+            title = stringResource(R.string.app_qs_code_manifest),
             code = """<service
     android:name=".app.DemoTileService"
     android:label="Smart Light"
@@ -549,7 +543,7 @@ private fun QsCodeReferenceSection() {
         Spacer(Modifier.height(12.dp))
 
         QsCodeBlock(
-            title = "3. Tile State Management",
+            title = stringResource(R.string.app_qs_code_state_mgmt),
             code = """// Access the current tile
 val tile = qsTile
 
@@ -579,14 +573,14 @@ private fun QsEventLogSection() {
         }
     }
 
-    QsSectionCard(title = "Tile Event Log", icon = Icons.Default.Notifications) {
+    QsSectionCard(title = stringResource(R.string.app_qs_event_log_title), icon = Icons.Default.Notifications) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "${events.size} events",
+                stringResource(R.string.app_qs_event_count, events.size),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -596,7 +590,7 @@ private fun QsEventLogSection() {
                     events = emptyList()
                 }
             ) {
-                Text("Clear Log")
+                Text(stringResource(R.string.app_qs_clear_log))
             }
         }
 
@@ -614,14 +608,13 @@ private fun QsEventLogSection() {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "No events yet",
+                        stringResource(R.string.app_qs_no_events),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Add the \"Smart Light\" tile to Quick Settings and interact with it " +
-                            "to see lifecycle events here.",
+                        stringResource(R.string.app_qs_no_events_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -647,7 +640,7 @@ private fun QsEventLogSection() {
                 }
                 if (events.size > 15) {
                     Text(
-                        "... and ${events.size - 15} more events",
+                        stringResource(R.string.app_qs_more_events, events.size - 15),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -734,7 +727,7 @@ private fun requestAddTileApi33(context: android.content.Context) {
             val componentName = ComponentName(context, DemoTileService::class.java)
             statusBarManager.requestAddTileService(
                 componentName,
-                "Smart Light",
+                context.getString(R.string.app_qs_smart_light), // Demo: tile label
                 Icon.createWithResource(context, R.drawable.ic_qs_demo_tile),
                 context.mainExecutor,
                 { }

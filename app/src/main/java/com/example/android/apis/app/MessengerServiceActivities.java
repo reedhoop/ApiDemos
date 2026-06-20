@@ -48,7 +48,7 @@ public class MessengerServiceActivities {
             public void handleMessage(Message msg) {
                 switch (msg.what) {
                     case MessengerService.MSG_SET_VALUE:
-                        mCallbackText.setText("Received from service: " + msg.arg1);
+                        mCallbackText.setText(getString(R.string.app_remote_service_received_from_service, msg.arg1));
                         break;
                     default:
                         super.handleMessage(msg);
@@ -73,7 +73,7 @@ public class MessengerServiceActivities {
                 // service through an IDL interface, so get a client-side
                 // representation of that from the raw service object.
                 mService = new Messenger(service);
-                mCallbackText.setText("Attached.");
+                mCallbackText.setText(getString(R.string.app_remote_service_attached));
 
                 // We want to monitor the service for as long as we are
                 // connected to it.
@@ -103,7 +103,7 @@ public class MessengerServiceActivities {
                 // This is called when the connection with the service has been
                 // unexpectedly disconnected -- that is, its process crashed.
                 mService = null;
-                mCallbackText.setText("Disconnected.");
+                mCallbackText.setText(getString(R.string.app_remote_service_disconnected));
 
                 // As part of the sample, tell the user what happened.
                 Toast.makeText(Binding.this, R.string.remote_service_disconnected,
@@ -118,7 +118,7 @@ public class MessengerServiceActivities {
             bindService(new Intent(Binding.this, 
                     MessengerService.class), mConnection, Context.BIND_AUTO_CREATE);
             mIsBound = true;
-            mCallbackText.setText("Binding.");
+            mCallbackText.setText(getString(R.string.app_remote_service_binding));
         }
         
         void doUnbindService() {
@@ -140,7 +140,7 @@ public class MessengerServiceActivities {
                 // Detach our existing connection.
                 unbindService(mConnection);
                 mIsBound = false;
-                mCallbackText.setText("Unbinding.");
+                mCallbackText.setText(getString(R.string.app_remote_service_unbinding));
             }
         }
  // END_INCLUDE(bind)
@@ -165,7 +165,7 @@ public class MessengerServiceActivities {
             button.setOnClickListener(mUnbindListener);
             
             mCallbackText = (TextView)findViewById(R.id.callback);
-            mCallbackText.setText("Not attached.");
+            mCallbackText.setText(getString(R.string.app_remote_service_not_attached));
         }
 
         private OnClickListener mBindListener = new OnClickListener() {

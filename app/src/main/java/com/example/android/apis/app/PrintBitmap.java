@@ -81,6 +81,6 @@ public class PrintBitmap extends Activity {
         Bitmap bitmap = ((BitmapDrawable) mImageView.getDrawable()).getBitmap();
 
         // Print the bitmap.
-        printHelper.printBitmap("Print Bitmap", bitmap);
+        printHelper.printBitmap(getString(R.string.app_print_bitmap), bitmap);
     }
 }

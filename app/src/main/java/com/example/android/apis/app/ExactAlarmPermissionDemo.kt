@@ -80,9 +80,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -132,12 +134,12 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Exact Alarm Permission") },
+                title = { Text(stringResource(R.string.app_exact_alarm_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -170,9 +172,9 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
                     onCheckPermission = {
                         canScheduleExactAlarms = checkExactAlarmPermission(alarmManager)
                         val msg = if (canScheduleExactAlarms) {
-                            "Can schedule exact alarms"
+                            context.getString(R.string.app_exact_alarm_can_schedule)
                         } else {
-                            "Cannot schedule exact alarms - permission required"
+                            context.getString(R.string.app_exact_alarm_cannot_schedule)
                         }
                         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                     },
@@ -207,12 +209,11 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
                 ) {
                     // Exact Alarm Card
                     ScheduleAlarmCard(
-                        title = "Exact Alarm",
+                        title = stringResource(R.string.app_exact_alarm_card_title),
                         icon = Icons.Filled.Alarm,
-                        description = "Fires at the precise specified time using setExact(). " +
-                            "Requires SCHEDULE_EXACT_ALARM permission on API 31+.",
+                        description = stringResource(R.string.app_exact_alarm_card_desc),
                         enabled = canScheduleExactAlarms || Build.VERSION.SDK_INT < Build.VERSION_CODES.S,
-                        buttonLabel = "Schedule Exact (10s)",
+                        buttonLabel = stringResource(R.string.app_exact_alarm_schedule_button),
                         color = MaterialTheme.colorScheme.primary,
                         onSchedule = {
                             val triggerTime = System.currentTimeMillis() + 10_000
@@ -220,7 +221,7 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
                             scheduleExactAlarm(context, triggerTime)
                             Toast.makeText(
                                 context,
-                                "Exact alarm scheduled for ${formatTime(triggerTime)}",
+                                context.getString(R.string.app_exact_alarm_scheduled_toast, formatTime(triggerTime)),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         },
@@ -229,12 +230,11 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
 
                     // Inexact Alarm Card
                     ScheduleAlarmCard(
-                        title = "Inexact Alarm",
+                        title = stringResource(R.string.app_exact_alarm_inexact_card_title),
                         icon = Icons.Filled.Timer,
-                        description = "Fires approximately within a window using set(). " +
-                            "No special permission required. Battery-friendly.",
+                        description = stringResource(R.string.app_exact_alarm_inexact_card_desc),
                         enabled = true,
-                        buttonLabel = "Schedule Inexact (10s)",
+                        buttonLabel = stringResource(R.string.app_exact_alarm_inexact_schedule_button),
                         color = Color(0xFF78909C),
                         onSchedule = {
                             val triggerTime = System.currentTimeMillis() + 10_000
@@ -242,7 +242,7 @@ fun ExactAlarmPermissionDemoScreen(onBack: () -> Unit) {
                             scheduleInexactAlarm(context, triggerTime)
                             Toast.makeText(
                                 context,
-                                "Inexact alarm scheduled for ~${formatTime(triggerTime)}",
+                                context.getString(R.string.app_exact_alarm_inexact_scheduled_toast, formatTime(triggerTime)),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         },
@@ -377,7 +377,7 @@ fun ExactAlarmPermissionStatusCard(canSchedule: Boolean) {
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text(
-                    text = if (canSchedule) "Exact Alarms Allowed" else "Exact Alarms Denied",
+                    text = if (canSchedule) stringResource(R.string.app_exact_alarm_allowed) else stringResource(R.string.app_exact_alarm_denied),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = if (canSchedule) Color(0xFF2E7D32) else Color(0xFFC62828),
@@ -385,11 +385,11 @@ fun ExactAlarmPermissionStatusCard(canSchedule: Boolean) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-                        "No permission needed below Android 12 (API 31). Exact alarms always allowed."
+                        stringResource(R.string.app_exact_alarm_pre31_desc)
                     } else if (canSchedule) {
-                        "SCHEDULE_EXACT_ALARM permission is granted. You can use setExact()."
+                        stringResource(R.string.app_exact_alarm_granted_desc)
                     } else {
-                        "SCHEDULE_EXACT_ALARM permission is denied. Use inexact alarms or request permission."
+                        stringResource(R.string.app_exact_alarm_denied_desc)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -418,7 +418,7 @@ fun PermissionEvolutionCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Permission by API Level",
+                    text = stringResource(R.string.app_exact_alarm_evolution_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -427,19 +427,17 @@ fun PermissionEvolutionCard() {
 
             ApiLevelRow(
                 apiLevel = "API < 31",
-                description = "No permission needed. Exact alarms always available.",
+                description = stringResource(R.string.app_exact_alarm_pre31_info),
                 color = Color(0xFF4CAF50),
             )
             ApiLevelRow(
                 apiLevel = "API 31-33",
-                description = "SCHEDULE_EXACT_ALARM auto-granted for most apps. " +
-                    "User can revoke in Settings.",
+                description = stringResource(R.string.app_exact_alarm_31_33_info),
                 color = Color(0xFFFF9800),
             )
             ApiLevelRow(
                 apiLevel = "API 34+",
-                description = "USE_EXACT_ALARM for alarm/calendar apps (auto-granted). " +
-                    "SCHEDULE_EXACT_ALARM for others (user must grant explicitly).",
+                description = stringResource(R.string.app_exact_alarm_34_plus_info),
                 color = Color(0xFFF44336),
                 isLast = true,
             )
@@ -512,16 +510,14 @@ fun CheckRequestPermissionCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Check & Request Permission",
+                    text = stringResource(R.string.app_exact_alarm_check_request_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Use AlarmManager.canScheduleExactAlarms() to check if your app " +
-                    "can schedule exact alarms. If not, direct the user to the system " +
-                    "exact alarm settings page.",
+                text = stringResource(R.string.app_exact_alarm_check_request_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -540,7 +536,7 @@ fun CheckRequestPermissionCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Check", maxLines = 1)
+                    Text(stringResource(R.string.app_exact_alarm_check), maxLines = 1)
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     Button(
@@ -563,7 +559,7 @@ fun CheckRequestPermissionCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            if (canSchedule) "Granted" else "Request",
+                            if (canSchedule) stringResource(R.string.app_exact_alarm_granted_btn) else stringResource(R.string.app_exact_alarm_request),
                             maxLines = 1,
                         )
                     }
@@ -631,7 +627,7 @@ fun ScheduleAlarmCard(
             if (!enabled) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Permission required",
+                    text = stringResource(R.string.app_exact_alarm_permission_required),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFFC62828),
                 )
@@ -654,13 +650,13 @@ fun AlarmTimelineCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Alarm Timeline",
+                text = stringResource(R.string.app_exact_alarm_timeline_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Scheduled alarms and their expected fire times:",
+                text = stringResource(R.string.app_exact_alarm_timeline_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -669,7 +665,7 @@ fun AlarmTimelineCard(
             // Now indicator
             val now = System.currentTimeMillis()
             TimelineAlarmEntry(
-                label = "Now",
+                label = stringResource(R.string.app_exact_alarm_now),
                 time = formatTime(now),
                 color = MaterialTheme.colorScheme.onSurface,
                 icon = Icons.Filled.Schedule,
@@ -678,22 +674,22 @@ fun AlarmTimelineCard(
             // Exact alarm
             if (exactAlarmTime > 0) {
                 TimelineAlarmEntry(
-                    label = "Exact Alarm",
+                    label = stringResource(R.string.app_exact_alarm_card_title),
                     time = formatTime(exactAlarmTime),
                     color = MaterialTheme.colorScheme.primary,
                     icon = Icons.Filled.Alarm,
-                    detail = "Fires at exact time",
+                    detail = stringResource(R.string.app_exact_alarm_fires_exact),
                 )
             }
 
             // Inexact alarm
             if (inexactAlarmTime > 0) {
                 TimelineAlarmEntry(
-                    label = "Inexact Alarm",
+                    label = stringResource(R.string.app_exact_alarm_inexact_card_title),
                     time = "~${formatTime(inexactAlarmTime)}",
                     color = Color(0xFF78909C),
                     icon = Icons.Filled.Timer,
-                    detail = "Fires within a maintenance window",
+                    detail = stringResource(R.string.app_exact_alarm_fires_inexact),
                 )
             }
 
@@ -713,7 +709,7 @@ fun AlarmTimelineCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "No alarms scheduled yet",
+                    text = stringResource(R.string.app_exact_alarm_no_alarms),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -793,7 +789,7 @@ fun BestPracticesCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Best Practices",
+                    text = stringResource(R.string.app_best_practices),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -801,25 +797,20 @@ fun BestPracticesCard() {
             Spacer(modifier = Modifier.height(12.dp))
 
             BestPracticeItem(
-                title = "Prefer WorkManager",
-                description = "For most background work, use WorkManager instead of " +
-                    "AlarmManager. It handles constraints, retries, and battery optimization.",
+                title = stringResource(R.string.app_exact_alarm_bp_prefer_workmanager),
+                description = stringResource(R.string.app_exact_alarm_bp_prefer_workmanager_desc),
             )
             BestPracticeItem(
-                title = "Only use exact alarms for time-sensitive events",
-                description = "Calendar reminders, alarm clocks, and scheduled notifications " +
-                    "are appropriate use cases. Background data sync is not.",
+                title = stringResource(R.string.app_exact_alarm_bp_time_sensitive),
+                description = stringResource(R.string.app_exact_alarm_bp_time_sensitive_desc),
             )
             BestPracticeItem(
-                title = "Fallback to inexact alarms",
-                description = "If SCHEDULE_EXACT_ALARM is denied, gracefully degrade to " +
-                    "inexact alarms using set() or setWindow().",
+                title = stringResource(R.string.app_exact_alarm_bp_fallback),
+                description = stringResource(R.string.app_exact_alarm_bp_fallback_desc),
             )
             BestPracticeItem(
-                title = "Declare USE_EXACT_ALARM if eligible",
-                description = "If your app is an alarm clock or calendar app, declare " +
-                    "USE_EXACT_ALARM instead. It's auto-granted on API 34+ but subject " +
-                    "to Play Store review.",
+                title = stringResource(R.string.app_exact_alarm_bp_use_exact),
+                description = stringResource(R.string.app_exact_alarm_bp_use_exact_desc),
                 isLast = true,
             )
         }
@@ -864,7 +855,7 @@ fun ExactAlarmCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

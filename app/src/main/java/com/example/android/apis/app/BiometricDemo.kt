@@ -18,6 +18,7 @@ package com.example.android.apis.app
 
 import android.os.Bundle
 import android.widget.Toast
+import com.example.android.apis.R
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -61,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -94,31 +96,35 @@ class BiometricDemo : FragmentActivity() {
 fun BiometricDemoScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    var authResult by remember { mutableStateOf("Not authenticated") }
-    var canAuthenticateStatus by remember { mutableStateOf("Checking...") }
+    var authStatus by remember { mutableStateOf("") }
+    var canAuthenticateStatus by remember { mutableStateOf("") }
+
+    // Initialize with string resources (must be outside remember)
+    if (authStatus.isEmpty()) authStatus = stringResource(R.string.app_biometric_not_auth)
+    if (canAuthenticateStatus.isEmpty()) canAuthenticateStatus = stringResource(R.string.app_biometric_checking)
 
     // Check biometric availability
     val biometricManager = remember { BiometricManager.from(context) }
     val canAuthenticate = remember {
         when (biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)) {
             BiometricManager.BIOMETRIC_SUCCESS -> {
-                canAuthenticateStatus = "Biometric authentication available"
+                canAuthenticateStatus = context.getString(R.string.app_biometric_available)
                 true
             }
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
-                canAuthenticateStatus = "No biometric hardware available"
+                canAuthenticateStatus = context.getString(R.string.app_biometric_no_hw)
                 false
             }
             BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
-                canAuthenticateStatus = "Biometric hardware unavailable"
+                canAuthenticateStatus = context.getString(R.string.app_biometric_hw_unavail)
                 false
             }
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
-                canAuthenticateStatus = "No biometrics enrolled. Please enroll in Settings."
+                canAuthenticateStatus = context.getString(R.string.app_biometric_not_enrolled)
                 false
             }
             else -> {
-                canAuthenticateStatus = "Biometric status unknown"
+                canAuthenticateStatus = context.getString(R.string.app_biometric_status_unknown)
                 false
             }
         }
@@ -128,12 +134,12 @@ fun BiometricDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Biometric") },
+                title = { Text(stringResource(R.string.app_biometric_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -169,10 +175,10 @@ fun BiometricDemoScreen(onBack: () -> Unit) {
                         val executor = ContextCompat.getMainExecutor(activity)
 
                         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-                            .setTitle("Biometric Authentication")
-                            .setSubtitle("Verify your identity to continue")
-                            .setDescription("Use your fingerprint or face to authenticate")
-                            .setNegativeButtonText("Cancel")
+                            .setTitle(context.getString(R.string.app_biometric_prompt_title))
+                            .setSubtitle(context.getString(R.string.app_biometric_prompt_subtitle))
+                            .setDescription(context.getString(R.string.app_biometric_prompt_desc))
+                            .setNegativeButtonText(context.getString(R.string.app_biometric_prompt_cancel))
                             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                             .build()
 
@@ -183,18 +189,18 @@ fun BiometricDemoScreen(onBack: () -> Unit) {
                                 override fun onAuthenticationSucceeded(
                                     result: BiometricPrompt.AuthenticationResult,
                                 ) {
-                                    authResult = "SUCCESS \u2014 Authentication succeeded!"
+                                    authStatus = context.getString(R.string.app_biometric_success)
                                 }
 
                                 override fun onAuthenticationFailed() {
-                                    authResult = "FAILED \u2014 Biometric not recognized"
+                                    authStatus = context.getString(R.string.app_biometric_failed)
                                 }
 
                                 override fun onAuthenticationError(
                                     errorCode: Int,
                                     errString: CharSequence,
                                 ) {
-                                    authResult = "ERROR ($errorCode) \u2014 $errString"
+                                    authStatus = "ERROR ($errorCode) \u2014 $errString"
                                 }
                             },
                         )
@@ -206,7 +212,7 @@ fun BiometricDemoScreen(onBack: () -> Unit) {
 
             // Result Card
             item {
-                AuthResultCard(result = authResult)
+                AuthResultCard(result = authStatus)
             }
 
             // Authenticator Types Card
@@ -241,32 +247,26 @@ private fun BiometricOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is Biometric API?",
+                    text = stringResource(R.string.app_biometric_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The Biometric API provides a system-managed authentication " +
-                    "dialog that supports fingerprint, face, and iris recognition. " +
-                    "It is part of AndroidX Biometric library and works back to API 23.",
+                text = stringResource(R.string.app_biometric_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Authentication Flow:",
+                text = stringResource(R.string.app_biometric_auth_flow),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "1. Check availability with BiometricManager\n" +
-                    "2. Create PromptInfo (title, subtitle, description)\n" +
-                    "3. Create BiometricPrompt with AuthenticationCallback\n" +
-                    "4. Call authenticate() to show the system dialog\n" +
-                    "5. Handle callback: onSuccess, onFailed, onError",
+                text = stringResource(R.string.app_biometric_auth_flow_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -297,7 +297,7 @@ private fun BiometricAvailabilityCard(status: String, available: Boolean) {
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "Biometric Availability",
+                    text = stringResource(R.string.app_biometric_avail_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -329,15 +329,14 @@ private fun AuthenticateCard(enabled: Boolean, onAuthenticate: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Authenticate",
+                    text = stringResource(R.string.app_biometric_authenticate),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Tap the button to show the BiometricPrompt system dialog. " +
-                    "The dialog will request fingerprint or face authentication.",
+                text = stringResource(R.string.app_biometric_auth_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -353,7 +352,7 @@ private fun AuthenticateCard(enabled: Boolean, onAuthenticate: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (enabled) "Authenticate with Biometric" else "Biometric Not Available")
+                Text(if (enabled) stringResource(R.string.app_biometric_auth_btn) else stringResource(R.string.app_biometric_not_avail_btn))
             }
         }
     }
@@ -373,7 +372,7 @@ private fun AuthResultCard(result: String) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Authentication Result",
+                text = stringResource(R.string.app_biometric_result_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -402,26 +401,22 @@ private fun AuthenticatorTypesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Authenticator Types",
+                text = stringResource(R.string.app_biometric_auth_types_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             AuthenticatorRow(
-                "BIOMETRIC_STRONG",
-                "Class 3 biometrics. Meets strong security requirements. " +
-                    "Recommended for sensitive operations like payments.",
+                "BIOMETRIC_STRONG", // Demo: API constant
+                stringResource(R.string.app_biometric_auth_strong_desc),
             )
             AuthenticatorRow(
-                "BIOMETRIC_WEAK",
-                "Class 2 biometrics. Convenience-only. Not suitable for " +
-                    "sensitive operations.",
+                "BIOMETRIC_WEAK", // Demo: API constant
+                stringResource(R.string.app_biometric_auth_weak_desc),
             )
             AuthenticatorRow(
-                "DEVICE_CREDENTIAL",
-                "PIN, pattern, or password. Fallback when no biometrics " +
-                    "are available. Cannot be combined with BIOMETRIC_STRONG " +
-                    "on API 28+.",
+                "DEVICE_CREDENTIAL", // Demo: API constant
+                stringResource(R.string.app_biometric_device_cred_desc),
             )
         }
     }
@@ -459,7 +454,7 @@ private fun BiometricCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

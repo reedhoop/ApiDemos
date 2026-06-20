@@ -107,12 +107,12 @@ public class IncomingMessage extends Activity {
         NotificationManager nm = (NotificationManager)getSystemService(NOTIFICATION_SERVICE);
 
         // The details of our fake message
-        CharSequence from = "Joe";
+        CharSequence from = getText(R.string.app_incoming_message_from_joe);
         CharSequence message;
         switch ((new Random().nextInt()) % 3) {
-            case 0: message = "r u hungry?  i am starved"; break;
-            case 1: message = "im nearby u"; break;
-            default: message = "kthx. meet u for dinner. cul8r"; break;
+            case 0: message = getText(R.string.app_incoming_message_joe_msg_1); break;
+            case 1: message = getText(R.string.app_incoming_message_joe_msg_2); break;
+            default: message = getText(R.string.app_incoming_message_joe_msg_3); break;
         }
 
         // The PendingIntent to launch our activity if the user selects this
@@ -158,12 +158,12 @@ public class IncomingMessage extends Activity {
         NotificationManager nm = (NotificationManager)getSystemService(NOTIFICATION_SERVICE);
 
         // The details of our fake message
-        CharSequence from = "Dianne";
+        CharSequence from = getText(R.string.app_incoming_message_from_dianne);
         CharSequence message;
         switch ((new Random().nextInt()) % 3) {
-            case 0: message = "i am ready for some dinner"; break;
-            case 1: message = "how about thai down the block?"; break;
-            default: message = "meet u soon. dont b late!"; break;
+            case 0: message = getText(R.string.app_incoming_message_dianne_msg_1); break;
+            case 1: message = getText(R.string.app_incoming_message_dianne_msg_2); break;
+            default: message = getText(R.string.app_incoming_message_dianne_msg_3); break;
         }
 
         // The PendingIntent to launch our activity if the user selects this

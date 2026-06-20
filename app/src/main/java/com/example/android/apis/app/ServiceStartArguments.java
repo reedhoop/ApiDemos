@@ -67,15 +67,15 @@ public class ServiceStartArguments extends Service {
         public void handleMessage(Message msg) {
             Bundle arguments = (Bundle)msg.obj;
         
-            String txt = arguments.getString("name");
+            String txt = arguments.getString("name"); // Demo: Intent extra key
             
             Log.i("ServiceStartArguments", "Message: " + msg + ", "
                     + arguments.getString("name"));
         
             if ((msg.arg2&Service.START_FLAG_REDELIVERY) == 0) {
-                txt = "New cmd #" + msg.arg1 + ": " + txt;
+                txt = getString(R.string.app_service_new_cmd, msg.arg1, txt);
             } else {
-                txt = "Re-delivered #" + msg.arg1 + ": " + txt;
+                txt = getString(R.string.app_service_redelivered_cmd, msg.arg1, txt);
             }
             
             showNotification(txt);
@@ -235,7 +235,7 @@ public class ServiceStartArguments extends Service {
             public void onClick(View v) {
                 startService(new Intent(Controller.this,
                         ServiceStartArguments.class)
-                                .putExtra("name", "One"));
+                                .putExtra("name", "One")); // Demo: Intent extra values
             }
         };
 
@@ -243,7 +243,7 @@ public class ServiceStartArguments extends Service {
             public void onClick(View v) {
                 startService(new Intent(Controller.this,
                         ServiceStartArguments.class)
-                                .putExtra("name", "Two"));
+                                .putExtra("name", "Two")); // Demo: Intent extra values
             }
         };
 
@@ -251,7 +251,7 @@ public class ServiceStartArguments extends Service {
             public void onClick(View v) {
                 startService(new Intent(Controller.this,
                         ServiceStartArguments.class)
-                                .putExtra("name", "Three")
+                                .putExtra("name", "Three") // Demo: Intent extra values
                                 .putExtra("redeliver", true));
             }
         };
@@ -260,7 +260,7 @@ public class ServiceStartArguments extends Service {
             public void onClick(View v) {
                 startService(new Intent(Controller.this,
                         ServiceStartArguments.class)
-                                .putExtra("name", "Failure")
+                                .putExtra("name", "Failure") // Demo: Intent extra values
                                 .putExtra("fail", true));
             }
         };

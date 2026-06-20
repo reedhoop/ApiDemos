@@ -40,19 +40,19 @@ public class FragmentTabs extends Activity {
         bar.setDisplayOptions(0, ActionBar.DISPLAY_SHOW_TITLE);
 
         bar.addTab(bar.newTab()
-                .setText("Simple")
+                .setText(R.string.app_tab_simple)
                 .setTabListener(new TabListener<FragmentStack.CountingFragment>(
                         this, "simple", FragmentStack.CountingFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Contacts")
+                .setText(R.string.app_tab_contacts)
                 .setTabListener(new TabListener<LoaderCursor.CursorLoaderListFragment>(
                         this, "contacts", LoaderCursor.CursorLoaderListFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Apps")
+                .setText(R.string.app_tab_apps)
                 .setTabListener(new TabListener<LoaderCustom.AppListFragment>(
                         this, "apps", LoaderCustom.AppListFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Throttle")
+                .setText(R.string.app_tab_throttle)
                 .setTabListener(new TabListener<LoaderThrottle.ThrottledLoaderListFragment>(
                         this, "throttle", LoaderThrottle.ThrottledLoaderListFragment.class)));
 
@@ -111,7 +111,7 @@ public class FragmentTabs extends Activity {
         }
 
         public void onTabReselected(Tab tab, FragmentTransaction ft) {
-            Toast.makeText(mActivity, "Reselected!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(mActivity, R.string.app_tab_reselected, Toast.LENGTH_SHORT).show();
         }
     }
 }

@@ -54,8 +54,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Main demo activity for the Android 12+ SplashScreen API.
@@ -105,30 +107,20 @@ fun SplashScreenDemoScreen(
 
     val subDemos = listOf(
         SplashSubDemo(
-            title = "Default Splash Screen",
-            description = "Shows the default splash screen behavior with a custom icon and " +
-                "background color. The splash dismisses automatically when the activity " +
-                "is ready. This is the simplest way to add a splash screen on Android 12+ " +
-                "with backward compatibility via the core-splashscreen library.",
+            title = stringResource(R.string.app_splash_default_title),
+            description = stringResource(R.string.app_splash_default_desc),
             activityClass = SplashScreenDefaultActivity::class.java,
             icon = Icons.Filled.PlayArrow,
         ),
         SplashSubDemo(
-            title = "Animated + Keep-On Splash",
-            description = "Demonstrates an animated splash screen with an " +
-                "AnimatedVectorDrawable icon, combined with the keep-on-screen condition. " +
-                "The splash stays visible while simulated data loading completes, then " +
-                "dismisses smoothly. Uses installSplashScreen() and " +
-                "setKeepOnScreenCondition().",
+            title = stringResource(R.string.app_splash_animated_title),
+            description = stringResource(R.string.app_splash_animated_desc),
             activityClass = SplashScreenAnimatedActivity::class.java,
             icon = Icons.AutoMirrored.Filled.Launch,
         ),
         SplashSubDemo(
-            title = "Branding Splash Screen",
-            description = "Shows a splash screen with a branding image displayed " +
-                "below the centered icon. Uses the windowSplashScreenBrandingImage " +
-                "theme attribute to display additional branding content at the bottom " +
-                "of the splash screen.",
+            title = stringResource(R.string.app_splash_branding_title),
+            description = stringResource(R.string.app_splash_branding_desc),
             activityClass = SplashScreenBrandingActivity::class.java,
             icon = Icons.Filled.PlayArrow,
         ),
@@ -138,12 +130,12 @@ fun SplashScreenDemoScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Splash Screen API") },
+                title = { Text(stringResource(R.string.app_splash_screen_api)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -161,9 +153,7 @@ fun SplashScreenDemoScreen(
             item {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Explore the Android 12+ SplashScreen API with backward " +
-                        "compatibility via the core-splashscreen library. Tap a demo " +
-                        "to see different splash screen configurations in action.",
+                    text = stringResource(R.string.app_splash_intro),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 8.dp),
@@ -231,7 +221,7 @@ fun SubDemoCard(
                 horizontalArrangement = Arrangement.End,
             ) {
                 Button(onClick = onLaunch) {
-                    Text("Launch Demo")
+                    Text(stringResource(R.string.app_splash_launch_demo))
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Launch,
@@ -257,44 +247,44 @@ fun ApiReferenceCard() {
             modifier = Modifier.padding(16.dp),
         ) {
             Text(
-                text = "API Reference",
+                text = stringResource(R.string.app_splash_api_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "• SplashScreen.installSplashScreen() — Install before super.onCreate()",
+                text = "• SplashScreen.installSplashScreen() — Install before super.onCreate()", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• setKeepOnScreenCondition { } — Keep splash visible while loading",
+                text = "• setKeepOnScreenCondition { } — Keep splash visible while loading", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• Theme.SplashScreen — Base theme for core-splashscreen compat",
+                text = "• Theme.SplashScreen — Base theme for core-splashscreen compat", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• windowSplashScreenAnimatedIcon — Icon or AVD for the splash",
+                text = "• windowSplashScreenAnimatedIcon — Icon or AVD for the splash", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• windowSplashScreenBrandingImage — Branding content below icon",
+                text = "• windowSplashScreenBrandingImage — Branding content below icon", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• postSplashScreenTheme — Theme applied after splash dismisses",
+                text = "• postSplashScreenTheme — Theme applied after splash dismisses", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

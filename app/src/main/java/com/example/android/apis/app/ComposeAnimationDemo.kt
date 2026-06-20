@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -94,6 +95,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 
 /**
  * Demonstrates Compose Animation APIs - an "Animation Playground".
@@ -128,12 +130,12 @@ fun AnimationDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Compose Animation") },
+                title = { Text(stringResource(R.string.app_compose_anim_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -175,15 +177,13 @@ private fun AnimationOverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Animation Playground",
+                text = stringResource(R.string.app_compose_anim_overview_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Jetpack Compose provides a rich set of animation APIs that make it " +
-                    "easy to create fluid, meaningful motion in your UI. This playground " +
-                    "lets you interactively explore each animation type.",
+                text = stringResource(R.string.app_compose_anim_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -197,17 +197,16 @@ private fun AnimationOverviewCard() {
 private fun AnimatedVisibilitySection() {
     var visible by remember { mutableStateOf(true) }
 
-    DemoSectionCard(title = "1. AnimatedVisibility") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_1_title)) {
         Text(
-            text = "Animate the appearance and disappearance of composables with " +
-                "enter/exit transitions like fade, slide, and scale.",
+            text = stringResource(R.string.app_compose_anim_section_1_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(onClick = { visible = !visible }) {
-            Text(if (visible) "Hide Card" else "Show Card")
+            Text(if (visible) stringResource(R.string.app_compose_anim_hide_card) else stringResource(R.string.app_compose_anim_show_card))
         }
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -222,7 +221,7 @@ private fun AnimatedVisibilitySection() {
                 ),
             ) {
                 Text(
-                    text = "I appear and disappear with fade + slide!",
+                    text = stringResource(R.string.app_compose_anim_appear_text),
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -267,10 +266,9 @@ private fun AnimateAsStateSection() {
         label = "elevation",
     )
 
-    DemoSectionCard(title = "2. animateXxxAsState") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_2_title)) {
         Text(
-            text = "Animate a single value toward a target. When the target changes, " +
-                "the animation runs automatically.",
+            text = stringResource(R.string.app_compose_anim_section_2_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -302,7 +300,7 @@ private fun AnimateAsStateSection() {
         }
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = { toggled = !toggled }) {
-            Text("Toggle Animation")
+            Text(stringResource(R.string.app_compose_anim_toggle))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -347,10 +345,9 @@ private fun TransitionSection() {
         }
     }
 
-    DemoSectionCard(title = "3. Transition (rememberTransition)") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_3_title)) {
         Text(
-            text = "Animate multiple properties simultaneously based on a state change. " +
-                "Idle \u2192 Loading \u2192 Success / Error",
+            text = stringResource(R.string.app_compose_anim_section_3_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -451,10 +448,9 @@ private fun InfiniteTransitionSection() {
         label = "glow",
     )
 
-    DemoSectionCard(title = "4. InfiniteTransition") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_4_title)) {
         Text(
-            text = "Continuously running animations: pulsing dot, rotating spinner, " +
-                "and breathing glow effect.",
+            text = stringResource(R.string.app_compose_anim_section_4_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -534,10 +530,9 @@ private fun InfiniteTransitionSection() {
 private fun AnimatedContentSection() {
     var count by remember { mutableIntStateOf(0) }
 
-    DemoSectionCard(title = "5. AnimatedContent") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_5_title)) {
         Text(
-            text = "Animate between different content based on a target state. " +
-                "Here a counter slides between numbers.",
+            text = stringResource(R.string.app_compose_anim_section_5_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -598,9 +593,9 @@ private fun CrossFadeSection() {
         Color(0xFFFFF3E0),
     )
 
-    DemoSectionCard(title = "6. Crossfade") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_6_title)) {
         Text(
-            text = "Cross-fade between different content panels with a smooth opacity transition.",
+            text = stringResource(R.string.app_compose_anim_section_6_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -669,17 +664,16 @@ private fun AnimationSpecsSection() {
         label = "keyframes",
     )
 
-    DemoSectionCard(title = "7. spring / tween / keyframes") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_7_title)) {
         Text(
-            text = "Compare different animation specs. Each bar uses a different " +
-                "spec to animate from 80dp to 280dp.",
+            text = stringResource(R.string.app_compose_anim_section_7_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(onClick = { expanded = !expanded }) {
-            Text(if (expanded) "Collapse" else "Expand")
+            Text(if (expanded) stringResource(R.string.app_compose_anim_collapse) else stringResource(R.string.app_compose_anim_expand))
         }
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -755,10 +749,9 @@ private fun LoadingIndicatorSection() {
         label = "indicatorRotation",
     )
 
-    DemoSectionCard(title = "8. Loading Indicator (InfiniteTransition)") {
+    DemoSectionCard(title = stringResource(R.string.app_compose_anim_section_8_title)) {
         Text(
-            text = "A common pattern: rememberInfiniteTransition + animateFloat " +
-                "for loading indicators and progress animations.",
+            text = stringResource(R.string.app_compose_anim_section_8_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

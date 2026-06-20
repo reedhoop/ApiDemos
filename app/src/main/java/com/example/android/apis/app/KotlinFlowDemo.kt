@@ -70,10 +70,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.android.apis.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -206,12 +208,12 @@ fun KotlinFlowDemoScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Kotlin Flow") },
+                title = { Text(stringResource(R.string.app_kotlin_flow_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -264,25 +266,20 @@ private fun FlowOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Kotlin Flow",
+                    text = stringResource(R.string.app_kotlin_flow_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Flow is a cold stream that emits values sequentially. " +
-                    "It is built on top of Kotlin coroutines and provides a " +
-                    "reactive way to handle asynchronous data streams.",
+                text = stringResource(R.string.app_flow_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "\u2022 Cold stream \u2014 lazy, starts on collection\n" +
-                    "\u2022 Sequential \u2014 values emitted one at a time\n" +
-                    "\u2022 Coroutine-based \u2014 structured concurrency\n" +
-                    "\u2022 Rich operators \u2014 map, filter, combine, etc.",
+                text = stringResource(R.string.app_flow_overview_features),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -300,7 +297,7 @@ private fun FlowVsLiveDataCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Flow vs LiveData vs RxJava",
+                text = stringResource(R.string.app_flow_vs_livedata_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -361,14 +358,13 @@ private fun FlowBasicsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "1. Flow Basics",
+                text = stringResource(R.string.app_flow_basics_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Create a simple flow with the flow{} builder and collect " +
-                    "its values. Flow is cold \u2014 it only runs when collected.",
+                text = stringResource(R.string.app_flow_basics_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -395,7 +391,7 @@ private fun FlowBasicsCard() {
                 },
                 enabled = !isCollecting,
             ) {
-                Text(if (isCollecting) "Collecting..." else "Collect Flow")
+                Text(if (isCollecting) stringResource(R.string.app_flow_collecting) else stringResource(R.string.app_flow_collect))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -472,20 +468,19 @@ private fun StockMonitorCard(stockMonitor: StockMonitor) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Stock Monitor (StateFlow)",
+                    text = stringResource(R.string.app_stock_monitor_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
                 FilledTonalButton(
                     onClick = { isRunning = !isRunning },
                 ) {
-                    Text(if (isRunning) "Stop" else "Start")
+                    Text(if (isRunning) stringResource(R.string.app_stop) else stringResource(R.string.app_start))
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "StateFlow holds a single up-to-date value. All collectors " +
-                    "receive the current value and subsequent updates.",
+                text = stringResource(R.string.app_stock_monitor_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -505,7 +500,7 @@ private fun StockMonitorCard(stockMonitor: StockMonitor) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Portfolio Total",
+                        text = stringResource(R.string.app_portfolio_total),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -607,15 +602,13 @@ private fun StateFlowCard(stockMonitor: StockMonitor) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "3. StateFlow",
+                text = stringResource(R.string.app_stateflow_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "StateFlow is a hot flow that always has a value. New collectors " +
-                    "receive the current value immediately, then subsequent updates. " +
-                    "It is ideal for state management in ViewModels.",
+                text = stringResource(R.string.app_stateflow_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -629,7 +622,7 @@ private fun StateFlowCard(stockMonitor: StockMonitor) {
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "Current StateFlow value:",
+                        text = stringResource(R.string.app_current_stateflow),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -686,14 +679,13 @@ private fun SharedFlowCard(stockMonitor: StockMonitor) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "4. SharedFlow \u2014 Broadcast Events",
+                text = stringResource(R.string.app_sharedflow_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "SharedFlow is a hot stream that broadcasts values to ALL " +
-                    "collectors. Like a chat room where everyone sees the same messages.",
+                text = stringResource(R.string.app_sharedflow_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -716,7 +708,7 @@ private fun SharedFlowCard(stockMonitor: StockMonitor) {
                 ) {
                     if (messages.isEmpty()) {
                         Text(
-                            text = "No messages yet. Send one below!",
+                            text = stringResource(R.string.app_no_messages),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -742,7 +734,7 @@ private fun SharedFlowCard(stockMonitor: StockMonitor) {
                 OutlinedTextField(
                     value = messageText,
                     onValueChange = { messageText = it },
-                    placeholder = { Text("Message...") },
+                    placeholder = { Text(stringResource(R.string.app_message_placeholder)) },
                     modifier = Modifier.weight(1f),
                     singleLine = true,
                 )
@@ -757,13 +749,13 @@ private fun SharedFlowCard(stockMonitor: StockMonitor) {
                         }
                     },
                 ) {
-                    Text("Send")
+                    Text(stringResource(R.string.app_send))
                 }
             }
 
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Messages received: $collectorCount",
+                text = stringResource(R.string.app_messages_received, collectorCount),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -800,14 +792,13 @@ private fun ChannelCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "5. Channel \u2014 Point-to-Point",
+                text = stringResource(R.string.app_channel_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Channel provides point-to-point communication. Each element " +
-                    "is delivered to ONE consumer only (producer-consumer pattern).",
+                text = stringResource(R.string.app_channel_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -820,7 +811,7 @@ private fun ChannelCard() {
                 // Producer
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "Producer",
+                        text = stringResource(R.string.app_producer),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -845,7 +836,7 @@ private fun ChannelCard() {
                             channel.send(producedCount)
                         }
                     }) {
-                        Text("Send", fontSize = 12.sp)
+                        Text(stringResource(R.string.app_send), fontSize = 12.sp)
                     }
                 }
 
@@ -859,7 +850,7 @@ private fun ChannelCard() {
                 // Consumer
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "Consumer",
+                        text = stringResource(R.string.app_consumer),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -884,7 +875,7 @@ private fun ChannelCard() {
                             if (received != null) consumedCount++
                         }
                     }) {
-                        Text("Receive", fontSize = 12.sp)
+                        Text(stringResource(R.string.app_receive), fontSize = 12.sp)
                     }
                 }
             }
@@ -941,14 +932,13 @@ private fun FlowOperatorsCard(stockMonitor: StockMonitor) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "6. Flow Operators",
+                text = stringResource(R.string.app_flow_operators_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Flow operators transform streams: map, filter, debounce, " +
-                    "distinctUntilChanged, combine, and more.",
+                text = stringResource(R.string.app_flow_operators_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -956,7 +946,7 @@ private fun FlowOperatorsCard(stockMonitor: StockMonitor) {
 
             // Debounce demo
             Text(
-                text = "Debounce Search:",
+                text = stringResource(R.string.app_debounce_search),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -964,7 +954,7 @@ private fun FlowOperatorsCard(stockMonitor: StockMonitor) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("Type to search...") },
+                placeholder = { Text(stringResource(R.string.app_type_to_search)) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
@@ -982,7 +972,7 @@ private fun FlowOperatorsCard(stockMonitor: StockMonitor) {
 
             // Filter by price
             Text(
-                text = "Filter by Min Price: \$${String.format("%.0f", minPrice)}",
+                text = stringResource(R.string.app_filter_min_price, String.format("%.0f", minPrice)),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -994,8 +984,7 @@ private fun FlowOperatorsCard(stockMonitor: StockMonitor) {
             )
 
             Text(
-                text = "Stocks above \$${String.format("%.0f", minPrice)}: " +
-                    filteredStocks.joinToString { it.symbol },
+                text = stringResource(R.string.app_stocks_above, String.format("%.0f", minPrice), filteredStocks.joinToString { it.symbol }),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -1029,7 +1018,7 @@ private fun ColdVsHotCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "7. Cold vs Hot Streams",
+                text = stringResource(R.string.app_cold_hot_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -1048,17 +1037,14 @@ private fun ColdVsHotCard() {
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
-                                text = "Cold: Flow",
+                                text = stringResource(R.string.app_cold_flow),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF1565C0),
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "\u2022 Starts on collection\n" +
-                                    "\u2022 Each collector gets own stream\n" +
-                                    "\u2022 Lazy evaluation\n" +
-                                    "\u2022 No sharing by default",
+                                text = stringResource(R.string.app_cold_flow_features),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -1074,17 +1060,14 @@ private fun ColdVsHotCard() {
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
-                                text = "Hot: StateFlow/SharedFlow",
+                                text = stringResource(R.string.app_hot_flow),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF6A1B9A),
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "\u2022 Always active\n" +
-                                    "\u2022 All collectors share same stream\n" +
-                                    "\u2022 Eager evaluation\n" +
-                                    "\u2022 State is shared",
+                                text = stringResource(R.string.app_hot_flow_features),
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -1154,7 +1137,7 @@ private fun FlowCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

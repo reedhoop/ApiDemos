@@ -126,7 +126,7 @@ public class FragmentCustomAnimations extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.hello_world, container, false);
             View tv = v.findViewById(R.id.text);
-            ((TextView)tv).setText("Fragment #" + mNum);
+            ((TextView)tv).setText(getString(R.string.app_fragment_stack_number, mNum));
             tv.setBackgroundDrawable(getResources().getDrawable(android.R.drawable.gallery_thumb));
             return v;
         }

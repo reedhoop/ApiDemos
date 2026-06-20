@@ -68,10 +68,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.android.apis.R
 import java.util.Locale
 
 /**
@@ -141,12 +143,12 @@ fun PerAppLocaleAdvancedDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Per-App Locale Advanced") },
+                title = { Text(stringResource(R.string.app_locale_adv_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -234,17 +236,14 @@ fun OverviewCardLocale() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Per-App Locale (API 33+)",
+                    text = stringResource(R.string.app_locale_adv_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 13 introduces per-app language settings, allowing users " +
-                    "to set the language for individual apps independently of the system " +
-                    "language. This demo shows both the platform LocaleManager API and " +
-                    "the AndroidX AppCompatDelegate approach.",
+                text = stringResource(R.string.app_locale_adv_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -256,7 +255,7 @@ fun OverviewCardLocale() {
 fun CurrentLocaleCard(currentLocale: String, locales: List<LocaleEntry>) {
     val localeEntry = locales.find { it.code == currentLocale }
     val displayText = if (currentLocale.isEmpty()) {
-        "System Default"
+        stringResource(R.string.app_locale_adv_system_default)
     } else {
         "${localeEntry?.flag ?: ""} ${localeEntry?.name ?: currentLocale}"
     }
@@ -269,7 +268,7 @@ fun CurrentLocaleCard(currentLocale: String, locales: List<LocaleEntry>) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Current App Locale",
+                text = stringResource(R.string.app_locale_adv_current_locale),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
@@ -292,9 +291,9 @@ fun CurrentLocaleCard(currentLocale: String, locales: List<LocaleEntry>) {
                     )
                     Text(
                         text = if (currentLocale.isEmpty()) {
-                            "Following system language setting"
+                            stringResource(R.string.app_locale_adv_following_system)
                         } else {
-                            "Language tag: $currentLocale"
+                            stringResource(R.string.app_locale_adv_language_tag, currentLocale)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
@@ -323,14 +322,13 @@ fun LanguagePickerCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Language Picker",
+                text = stringResource(R.string.app_locale_adv_picker_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Select a language to apply to this app. This simulates the " +
-                    "per-app locale setting using the LocaleManager API.",
+                text = stringResource(R.string.app_locale_adv_picker_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -349,8 +347,8 @@ fun LanguagePickerCard(
                 item {
                     LocaleGridItem(
                         flag = "\uD83C\uDF10",
-                        name = "System Default",
-                        nativeName = "Follow system",
+                        name = stringResource(R.string.app_locale_adv_system_default),
+                        nativeName = stringResource(R.string.app_locale_adv_follow_system),
                         isSelected = selectedLocale.isEmpty(),
                         onClick = { onLocaleSelected("") },
                     )
@@ -377,14 +375,14 @@ fun LanguagePickerCard(
                     onClick = onReset,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Reset to System")
+                    Text(stringResource(R.string.app_locale_adv_reset))
                 }
                 Button(
                     onClick = onApply,
                     modifier = Modifier.weight(1f),
                     enabled = selectedLocale != currentLocale,
                 ) {
-                    Text("Apply")
+                    Text(stringResource(R.string.app_locale_adv_apply))
                 }
             }
         }
@@ -469,15 +467,14 @@ fun PlatformApiCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Platform API: LocaleManager",
+                text = stringResource(R.string.app_locale_adv_platform_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The platform API (API 33+) provides direct access to " +
-                    "per-app locale settings through LocaleManager:",
+                text = stringResource(R.string.app_locale_adv_platform_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -487,6 +484,7 @@ fun PlatformApiCard() {
                     containerColor = Color(0xFF263238),
                 ),
             ) {
+                // Demo: code snippet
                 Text(
                     text = "// Get current app locales\n" +
                         "val localeManager =\n" +
@@ -523,15 +521,14 @@ fun AndroidXCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "AndroidX: AppCompatDelegate",
+                text = stringResource(R.string.app_locale_adv_androidx_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF4A148C),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The AndroidX approach works on all API levels and " +
-                    "automatically handles storage and configuration changes:",
+                text = stringResource(R.string.app_locale_adv_androidx_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
@@ -541,6 +538,7 @@ fun AndroidXCard() {
                     containerColor = Color(0xFF263238),
                 ),
             ) {
+                // Demo: code snippet
                 Text(
                     text = "// Set locale using AndroidX\n" +
                         "AppCompatDelegate\n" +
@@ -565,11 +563,7 @@ fun AndroidXCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Advantages of the AndroidX approach:\n" +
-                    "\u2022 Works on all API levels (not just 33+)\n" +
-                    "\u2022 Automatically persists the locale choice\n" +
-                    "\u2022 Handles configuration changes\n" +
-                    "\u2022 Delegates to platform API on API 33+ for better integration",
+                text = stringResource(R.string.app_locale_adv_androidx_advantages),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
@@ -587,15 +581,14 @@ fun LocaleConfigCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Manifest & LocaleConfig",
+                text = stringResource(R.string.app_locale_adv_manifest_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF5D4037),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "To declare supported locales, create a locale_config.xml " +
-                    "resource and reference it in your manifest:",
+                text = stringResource(R.string.app_locale_adv_manifest_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF795548),
             )
@@ -605,6 +598,7 @@ fun LocaleConfigCard() {
                     containerColor = Color(0xFF263238),
                 ),
             ) {
+                // Demo: code snippet
                 Text(
                     text = "// res/xml/locale_config.xml\n" +
                         "<?xml version=\"1.0\"\n" +
@@ -631,6 +625,7 @@ fun LocaleConfigCard() {
                     containerColor = Color(0xFF263238),
                 ),
             ) {
+                // Demo: code snippet
                 Text(
                     text = "// AndroidManifest.xml\n" +
                         "<application\n" +
@@ -645,9 +640,7 @@ fun LocaleConfigCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The localeConfig attribute tells the system which languages " +
-                    "your app supports, enabling the per-app language setting in " +
-                    "Android Settings > Apps > Your App > Language.",
+                text = stringResource(R.string.app_locale_adv_manifest_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF795548),
             )
@@ -665,12 +658,13 @@ fun CodeReferenceCardLocale() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
+            // Demo: code snippet
             CodeSnippetLocale(
                 "// Platform API (API 33+)\n" +
                     "val localeManager =\n" +
@@ -691,6 +685,7 @@ fun CodeReferenceCardLocale() {
                     "  LocaleList.getEmptyLocaleList())",
             )
             Spacer(modifier = Modifier.height(6.dp))
+            // Demo: code snippet
             CodeSnippetLocale(
                 "// AndroidX (all API levels)\n" +
                     "// Set locale\n" +

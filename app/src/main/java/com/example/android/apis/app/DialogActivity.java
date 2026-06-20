@@ -57,7 +57,7 @@ public class DialogActivity extends Activity {
 
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);
-        getWindow().setTitle("This is just a test");
+        getWindow().setTitle(getString(R.string.app_dialog_activity_title));
 
         getWindow().setFeatureDrawableResource(Window.FEATURE_LEFT_ICON,
                 android.R.drawable.ic_dialog_alert);

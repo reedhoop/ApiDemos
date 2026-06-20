@@ -66,7 +66,7 @@ public class SendResult extends Activity
         {
             // To send a result, simply call setResult() before your
             // activity is finished.
-            setResult(RESULT_OK, (new Intent()).setAction("Corky!"));
+            setResult(RESULT_OK, (new Intent()).setAction("Corky!")); // Demo: Intent action
             finish();
         }
     };
@@ -77,7 +77,7 @@ public class SendResult extends Activity
         {
             // To send a result, simply call setResult() before your
             // activity is finished.
-            setResult(RESULT_OK, (new Intent()).setAction("Violet!"));
+            setResult(RESULT_OK, (new Intent()).setAction("Violet!")); // Demo: Intent action
             finish();
         }
     };

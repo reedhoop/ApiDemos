@@ -43,10 +43,7 @@ public class FragmentDialog extends Activity {
         EdgeToEdgeHelper.enable(this);
 
         View tv = findViewById(R.id.text);
-        ((TextView)tv).setText("Example of displaying dialogs with a DialogFragment.  "
-                + "Press the show button below to see the first dialog; pressing "
-                + "successive show buttons will display other dialog styles as a "
-                + "stack, with dismissing or back going to the previous dialog.");
+        ((TextView)tv).setText(R.string.app_fragment_dialog_text);
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.show);
@@ -153,8 +150,7 @@ public class FragmentDialog extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.fragment_dialog, container, false);
             View tv = v.findViewById(R.id.text);
-            ((TextView)tv).setText("Dialog #" + mNum + ": using style "
-                    + getNameForNum(mNum));
+            ((TextView)tv).setText(getString(R.string.app_fragment_dialog_number_style, mNum, getNameForNum(mNum)));
 
             // Watch for button clicks.
             Button button = (Button)v.findViewById(R.id.show);

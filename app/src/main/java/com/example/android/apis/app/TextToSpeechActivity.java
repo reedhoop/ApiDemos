@@ -120,7 +120,7 @@ public class TextToSpeechActivity extends Activity implements TextToSpeech.OnIni
 
     private static final Random RANDOM = new Random();
     private static final String[] HELLOS = {
-      "Hello",
+      "Hello", // Demo: TTS sample strings, kept as-is for English speech
       "Salutations",
       "Greetings",
       "Howdy",

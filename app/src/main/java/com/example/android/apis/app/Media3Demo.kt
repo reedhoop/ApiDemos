@@ -75,9 +75,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -227,12 +229,12 @@ fun Media3DemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Media3") },
+                title = { Text(stringResource(R.string.app_media3_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -337,7 +339,7 @@ fun Media3DemoScreen(onBack: () -> Unit) {
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Playback Error",
+                                text = stringResource(R.string.app_media3_playback_error),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
@@ -350,7 +352,7 @@ fun Media3DemoScreen(onBack: () -> Unit) {
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             OutlinedButton(onClick = { loadTrack(currentTrackIndex) }) {
-                                Text("Retry")
+                                Text(stringResource(R.string.app_media3_retry))
                             }
                         }
                     }
@@ -380,25 +382,23 @@ private fun Media3OverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Media3 / ExoPlayer",
+                text = stringResource(R.string.app_media3_overview_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Media3 is the modern media playback library that replaces the legacy " +
-                    "MediaPlayer API. Built on ExoPlayer, it provides a robust, extensible " +
-                    "framework for audio and video playback.",
+                text = stringResource(R.string.app_media3_overview_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoBadge("Adaptive Streaming")
-                InfoBadge("DRM Support")
-                InfoBadge("Custom Renderers")
-                InfoBadge("Compose Ready")
+                InfoBadge(stringResource(R.string.app_media3_badge_adaptive))
+                InfoBadge(stringResource(R.string.app_media3_badge_drm))
+                InfoBadge(stringResource(R.string.app_media3_badge_custom))
+                InfoBadge(stringResource(R.string.app_media3_badge_compose))
             }
         }
     }
@@ -563,7 +563,7 @@ private fun VolumeControlCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Volume",
+                text = stringResource(R.string.app_media3_volume),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -610,7 +610,7 @@ private fun SpeedControlCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Playback Speed",
+                text = stringResource(R.string.app_media3_playback_speed),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -659,7 +659,7 @@ private fun PlayerStateCard(playerState: PlayerState) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Player State",
+                text = stringResource(R.string.app_media3_player_state),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -707,7 +707,7 @@ private fun TrackListCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Track List",
+                text = stringResource(R.string.app_media3_track_list),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -756,7 +756,7 @@ private fun TrackListCard(
                         onClick = { onTrackSelect(index) },
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 2.dp),
                     ) {
-                        Text("Play", style = MaterialTheme.typography.labelSmall)
+                        Text(stringResource(R.string.app_media3_play), style = MaterialTheme.typography.labelSmall)
                     }
                 }
                 if (index < tracks.size - 1) {
@@ -777,7 +777,7 @@ private fun MediaPlayerComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "MediaPlayer vs Media3",
+                text = stringResource(R.string.app_media3_comparison_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -830,7 +830,7 @@ private fun Media3CodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

@@ -111,7 +111,7 @@ public class PrintCustomContent extends ListActivity {
         PrintManager printManager = (PrintManager) getSystemService(
                 Context.PRINT_SERVICE);
 
-        printManager.print("MotoGP stats",
+        printManager.print(getString(R.string.app_print_motogp_stats),
             new PrintDocumentAdapter() {
                 private int mRenderPageWidth;
                 private int mRenderPageHeight;

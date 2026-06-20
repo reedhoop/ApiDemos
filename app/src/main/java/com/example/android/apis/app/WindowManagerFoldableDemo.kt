@@ -54,6 +54,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.compose.ui.unit.dp
 import androidx.window.layout.DisplayFeature
 import androidx.window.layout.FoldingFeature
@@ -93,12 +95,12 @@ fun WindowManagerFoldableDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Window Manager Foldable") },
+                title = { Text(stringResource(R.string.app_wm_foldable_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -160,17 +162,14 @@ private fun FoldableOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "WindowManager for Foldables",
+                    text = stringResource(R.string.app_wm_foldable_overview),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The WindowManager Jetpack library provides APIs to detect " +
-                    "and adapt to foldable device states. It enables your app to " +
-                    "respond to hinge positions, fold states, and window changes " +
-                    "on foldable and large-screen devices.",
+                text = stringResource(R.string.app_wm_foldable_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -188,15 +187,15 @@ private fun KeyClassesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Key Classes",
+                text = stringResource(R.string.app_wm_key_classes),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            KeyClassRow("WindowInfoTracker", "Entry point for window layout information")
-            KeyClassRow("WindowLayoutInfo", "Contains list of DisplayFeatures")
-            KeyClassRow("FoldingFeature", "Represents a fold or hinge in the display")
-            KeyClassRow("DisplayFeature", "Base class for display features (fold, hinge)")
+            KeyClassRow("WindowInfoTracker", stringResource(R.string.app_wm_class_tracker_desc)) // Demo: class name
+            KeyClassRow("WindowLayoutInfo", stringResource(R.string.app_wm_class_layout_info_desc)) // Demo: class name
+            KeyClassRow("FoldingFeature", stringResource(R.string.app_wm_class_folding_desc)) // Demo: class name
+            KeyClassRow("DisplayFeature", stringResource(R.string.app_wm_class_display_desc)) // Demo: class name
         }
     }
 }
@@ -233,7 +232,7 @@ private fun FoldStatesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Fold States",
+                text = stringResource(R.string.app_wm_fold_states),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -253,12 +252,11 @@ private fun FoldStatesCard() {
                         .background(Color(0xFFE8F5E9)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("FLAT", style = MaterialTheme.typography.labelSmall)
+                    Text("FLAT", style = MaterialTheme.typography.labelSmall) // Demo: fold state name
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Device is fully open and flat. Both screens form one " +
-                        "continuous display. No occlusion at the fold.",
+                    text = stringResource(R.string.app_wm_flat_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -278,12 +276,11 @@ private fun FoldStatesCard() {
                         .background(Color(0xFFE3F2FD)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("TENT", style = MaterialTheme.typography.labelSmall)
+                    Text("TENT", style = MaterialTheme.typography.labelSmall) // Demo: fold state name
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "HALF_OPEN (tent/tabletop mode). The hinge is at an angle. " +
-                        "Content should avoid the fold area or split across screens.",
+                    text = stringResource(R.string.app_wm_half_open_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -302,21 +299,21 @@ private fun FoldOrientationCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Fold Orientation & Occlusion",
+                text = stringResource(R.string.app_wm_fold_orientation),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            OrientationRow("HORIZONTAL", "Fold runs horizontally across the screen (like a book)")
-            OrientationRow("VERTICAL", "Fold runs vertically (like a dual-screen laptop)")
+            OrientationRow("HORIZONTAL", stringResource(R.string.app_wm_horizontal_desc)) // Demo: orientation name
+            OrientationRow("VERTICAL", stringResource(R.string.app_wm_vertical_desc)) // Demo: orientation name
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Occlusion Types:",
+                text = stringResource(R.string.app_wm_occlusion_types),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
-            OrientationRow("FULL", "The fold fully occludes content (dual-screen devices)")
-            OrientationRow("NONE", "The fold does not occlude content (continuous display)")
+            OrientationRow("FULL", stringResource(R.string.app_wm_full_occlusion_desc)) // Demo: occlusion type
+            OrientationRow("NONE", stringResource(R.string.app_wm_none_occlusion_desc)) // Demo: occlusion type
         }
     }
 }
@@ -352,25 +349,22 @@ private fun LayoutPatternsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Recommended Layout Patterns",
+                text = stringResource(R.string.app_wm_layout_patterns),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             PatternRow(
-                "Tabletop Mode",
-                "Place controls on bottom half, content on top half. " +
-                    "Useful for media playback when device is on a surface.",
+                stringResource(R.string.app_wm_tabletop_mode),
+                stringResource(R.string.app_wm_tabletop_desc),
             )
             PatternRow(
-                "Book Mode",
-                "List on left screen, detail on right screen. " +
-                    "Classic master-detail pattern for vertical fold.",
+                stringResource(R.string.app_wm_book_mode),
+                stringResource(R.string.app_wm_book_desc),
             )
             PatternRow(
-                "Full Screen",
-                "When FLAT, use the entire display as one continuous " +
-                    "surface. No special layout needed.",
+                stringResource(R.string.app_wm_full_screen),
+                stringResource(R.string.app_wm_full_screen_desc),
             )
         }
     }
@@ -407,14 +401,14 @@ private fun VisualFoldDemoCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Visual: Fold Position Adaptation",
+                text = stringResource(R.string.app_wm_visual_fold),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(12.dp))
 
             // Visual: Flat mode
-            Text("FLAT (fully open):", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.app_wm_visual_flat_label), style = MaterialTheme.typography.labelMedium)
             Spacer(modifier = Modifier.height(4.dp))
             Box(
                 modifier = Modifier
@@ -425,7 +419,7 @@ private fun VisualFoldDemoCard() {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "Full-width content \u2014 no fold occlusion",
+                    text = stringResource(R.string.app_wm_visual_flat_content),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -433,7 +427,7 @@ private fun VisualFoldDemoCard() {
             Spacer(modifier = Modifier.height(12.dp))
 
             // Visual: Half-open horizontal
-            Text("HALF_OPEN (tabletop):", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.app_wm_visual_half_open_label), style = MaterialTheme.typography.labelMedium)
             Spacer(modifier = Modifier.height(4.dp))
             Column(
                 modifier = Modifier
@@ -448,7 +442,7 @@ private fun VisualFoldDemoCard() {
                         .background(Color(0xFFBBDEFB)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Content (top half)", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_wm_visual_content_top), style = MaterialTheme.typography.bodySmall)
                 }
                 Box(
                     modifier = Modifier
@@ -463,14 +457,14 @@ private fun VisualFoldDemoCard() {
                         .background(Color(0xFF90CAF9)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Controls (bottom half)", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_wm_visual_controls_bottom), style = MaterialTheme.typography.bodySmall)
                 }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
             // Visual: Vertical fold
-            Text("HALF_OPEN (book/vertical):", style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.app_wm_visual_book_label), style = MaterialTheme.typography.labelMedium)
             Spacer(modifier = Modifier.height(4.dp))
             Row(
                 modifier = Modifier
@@ -486,7 +480,7 @@ private fun VisualFoldDemoCard() {
                         .background(Color(0xFFE1BEE7)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("List", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_wm_visual_list), style = MaterialTheme.typography.bodySmall)
                 }
                 Box(
                     modifier = Modifier
@@ -501,7 +495,7 @@ private fun VisualFoldDemoCard() {
                         .background(Color(0xFFCE93D8)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Detail", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_wm_visual_detail), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

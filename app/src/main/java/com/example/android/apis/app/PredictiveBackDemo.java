@@ -17,6 +17,7 @@
 package com.example.android.apis.app;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Build;
@@ -67,23 +68,18 @@ public class PredictiveBackDemo extends Activity {
         TextView header = new TextView(this);
         header.setTextSize(20);
         header.setPadding(0, 0, 0, 24);
-        header.setText("Predictive Back Gesture Demo\n(API 33+)");
+        header.setText(getString(R.string.app_predictive_back_demo_title));
         layout.addView(header);
 
         TextView info = new TextView(this);
         info.setTextSize(14);
         info.setPadding(0, 0, 0, 24);
-        info.setText("This activity demonstrates predictive back gestures.\n\n"
-                + "1. Swipe back from the edge to see the predictive animation\n"
-                + "2. The first two back presses are intercepted by the callback\n"
-                + "3. After 2 presses, the callback is unregistered and normal back navigation occurs\n\n"
-                + "The app manifest has enableOnBackInvokedCallback=true,\n"
-                + "enabling predictive back for all activities.\n");
+        info.setText(getString(R.string.app_predictive_back_demo_info));
         layout.addView(info);
 
         mLogView = new TextView(this);
         mLogView.setTextSize(14);
-        mLogView.setText("--- Log ---\n");
+        mLogView.setText(getString(R.string.app_predictive_back_log_label));
         layout.addView(mLogView);
 
         ScrollView scrollView = new ScrollView(this);

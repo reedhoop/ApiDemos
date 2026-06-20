@@ -145,7 +145,7 @@ public class RemoteService extends Service {
     
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        Toast.makeText(this, "Task removed: " + rootIntent, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, getString(R.string.app_remote_service_task_removed, rootIntent), Toast.LENGTH_LONG).show();
     }
     
     private static final int REPORT_MSG = 1;
@@ -304,7 +304,7 @@ public class RemoteService extends Service {
             mKillButton.setEnabled(false);
             
             mCallbackText = (TextView)findViewById(R.id.callback);
-            mCallbackText.setText("Not attached.");
+            mCallbackText.setText(getString(R.string.app_remote_service_not_attached));
         }
 
         /**
@@ -320,7 +320,7 @@ public class RemoteService extends Service {
                 // representation of that from the raw service object.
                 mService = IRemoteService.Stub.asInterface(service);
                 mKillButton.setEnabled(true);
-                mCallbackText.setText("Attached.");
+                mCallbackText.setText(getString(R.string.app_remote_service_attached));
 
                 // We want to monitor the service for as long as we are
                 // connected to it.
@@ -343,7 +343,7 @@ public class RemoteService extends Service {
                 // unexpectedly disconnected -- that is, its process crashed.
                 mService = null;
                 mKillButton.setEnabled(false);
-                mCallbackText.setText("Disconnected.");
+                mCallbackText.setText(getString(R.string.app_remote_service_disconnected));
 
                 // As part of the sample, tell the user what happened.
                 Toast.makeText(Binding.this, R.string.remote_service_disconnected,
@@ -381,7 +381,7 @@ public class RemoteService extends Service {
                 intent.setAction(ISecondary.class.getName());
                 bindService(intent, mSecondaryConnection, Context.BIND_AUTO_CREATE);
                 mIsBound = true;
-                mCallbackText.setText("Binding.");
+                mCallbackText.setText(getString(R.string.app_remote_service_binding));
             }
         };
 
@@ -404,7 +404,7 @@ public class RemoteService extends Service {
                     unbindService(mSecondaryConnection);
                     mKillButton.setEnabled(false);
                     mIsBound = false;
-                    mCallbackText.setText("Unbinding.");
+                    mCallbackText.setText(getString(R.string.app_remote_service_unbinding));
                 }
             }
         };
@@ -426,7 +426,7 @@ public class RemoteService extends Service {
                         // sharing a common UID will also be able to kill each
                         // other's processes.
                         Process.killProcess(pid);
-                        mCallbackText.setText("Killed service process.");
+                        mCallbackText.setText(getString(R.string.app_remote_service_killed));
                     } catch (RemoteException ex) {
                         // Recover gracefully from the process hosting the
                         // server dying.
@@ -466,7 +466,7 @@ public class RemoteService extends Service {
             @Override public void handleMessage(Message msg) {
                 switch (msg.what) {
                     case BUMP_MSG:
-                        mCallbackText.setText("Received from service: " + msg.arg1);
+                        mCallbackText.setText(getString(R.string.app_remote_service_received_from_service, msg.arg1));
                         break;
                     default:
                         super.handleMessage(msg);
@@ -504,7 +504,7 @@ public class RemoteService extends Service {
                 if (mCurConnection != this) {
                     return;
                 }
-                mCallbackText.setText("Attached.");
+                mCallbackText.setText(getString(R.string.app_remote_service_attached));
                 Toast.makeText(BindingOptions.this, R.string.remote_service_connected,
                         Toast.LENGTH_SHORT).show();
             }
@@ -513,7 +513,7 @@ public class RemoteService extends Service {
                 if (mCurConnection != this) {
                     return;
                 }
-                mCallbackText.setText("Disconnected.");
+                mCallbackText.setText(getString(R.string.app_remote_service_disconnected));
                 Toast.makeText(BindingOptions.this, R.string.remote_service_disconnected,
                         Toast.LENGTH_SHORT).show();
                 if (mUnbindOnDisconnect) {
@@ -557,7 +557,7 @@ public class RemoteService extends Service {
             button.setOnClickListener(mUnbindListener);
 
             mCallbackText = (TextView)findViewById(R.id.callback);
-            mCallbackText.setText("Not attached.");
+            mCallbackText.setText(getString(R.string.app_remote_service_not_attached));
 
             mBindIntent = new Intent(this, RemoteService.class);
             mBindIntent.setAction(IRemoteService.class.getName());

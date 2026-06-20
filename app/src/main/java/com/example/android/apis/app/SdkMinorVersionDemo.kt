@@ -60,6 +60,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the new SDK Minor Version mechanism in Android 16.
@@ -91,12 +93,12 @@ fun SdkMinorVersionDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("SDK Minor Version") },
+                title = { Text(stringResource(R.string.app_sdk_minor_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -155,16 +157,14 @@ fun SdkMinorOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "SDK Minor Version (Android 16)",
+                    text = stringResource(R.string.app_sdk_minor_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 16 introduces a new SDK versioning mechanism with two " +
-                    "API releases per year: a major release in Q2 and a minor release " +
-                    "in Q4. This enables faster delivery of new platform APIs to developers.",
+                text = stringResource(R.string.app_sdk_minor_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -177,15 +177,15 @@ fun SdkMinorOverviewCard() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "New APIs in Android 16:",
+                        text = stringResource(R.string.app_sdk_minor_new_apis),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2E7D32),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    SdkApiEntry("Build.SDK_INT_FULL", "Full SDK version including minor version")
-                    SdkApiEntry("Build.VERSION_CODES_FULL", "Full version code constant")
-                    SdkApiEntry("Build.getMinorSdkVersion()", "Get the minor SDK version number")
+                    SdkApiEntry("Build.SDK_INT_FULL", stringResource(R.string.app_sdk_minor_api_full_sdk)) // Demo: API name
+                    SdkApiEntry("Build.VERSION_CODES_FULL", stringResource(R.string.app_sdk_minor_api_version_codes)) // Demo: API name
+                    SdkApiEntry("Build.getMinorSdkVersion()", stringResource(R.string.app_sdk_minor_api_get_minor)) // Demo: API name
                 }
             }
         }
@@ -238,7 +238,7 @@ fun DeviceSdkInfoCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Current Device SDK Info",
+                    text = stringResource(R.string.app_sdk_minor_device_info),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF0D47A1),
@@ -263,7 +263,7 @@ fun DeviceSdkInfoCard() {
                         .getInt(null)
                         .toString()
                 } catch (_: NoSuchFieldException) {
-                    "N/A (requires API 36+)"
+                    stringResource(R.string.app_sdk_minor_na_requires_api36)
                 },
             )
             SdkInfoRow(
@@ -275,7 +275,7 @@ fun DeviceSdkInfoCard() {
                         .invoke(null)
                         ?.toString() ?: "N/A"
                 } catch (_: NoSuchMethodException) {
-                    "N/A (requires API 36+)"
+                    stringResource(R.string.app_sdk_minor_na_requires_api36)
                 },
             )
             SdkInfoRow(
@@ -337,7 +337,7 @@ fun ReleaseCadenceCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "New Release Cadence",
+                    text = stringResource(R.string.app_sdk_minor_release_cadence),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100),
@@ -346,15 +346,13 @@ fun ReleaseCadenceCard() {
             Spacer(modifier = Modifier.height(10.dp))
 
             // Timeline showing the new cadence
-            ReleaseEntry("Q2 (Major)", "API 36 (Android 16)", "New major API level with all platform changes", Color(0xFFE65100))
-            ReleaseEntry("Q4 (Minor)", "API 36 + Minor", "Additional APIs on top of the major release", Color(0xFF2E7D32))
-            ReleaseEntry("Next Q2", "API 37 (Android 17)", "Next major API level", Color(0xFF1565C0))
+            ReleaseEntry(stringResource(R.string.app_sdk_minor_q2_major), stringResource(R.string.app_sdk_minor_q2_major_version), stringResource(R.string.app_sdk_minor_q2_major_desc), Color(0xFFE65100))
+            ReleaseEntry(stringResource(R.string.app_sdk_minor_q4_minor), stringResource(R.string.app_sdk_minor_q4_minor_version), stringResource(R.string.app_sdk_minor_q4_minor_desc), Color(0xFF2E7D32))
+            ReleaseEntry(stringResource(R.string.app_sdk_minor_next_q2), stringResource(R.string.app_sdk_minor_next_q2_version), stringResource(R.string.app_sdk_minor_next_q2_desc), Color(0xFF1565C0))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The minor release in Q4 adds new APIs without changing the " +
-                    "major SDK_INT value. This allows faster platform evolution " +
-                    "while maintaining backward compatibility checks.",
+                text = stringResource(R.string.app_sdk_minor_cadence_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFBF360C),
             )
@@ -412,7 +410,7 @@ fun SdkCheckComparisonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "SDK_INT vs SDK_INT_FULL",
+                    text = stringResource(R.string.app_sdk_minor_comparison_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF4A148C),
@@ -422,7 +420,7 @@ fun SdkCheckComparisonCard() {
 
             // Old way
             Text(
-                text = "Old: Major version only check",
+                text = stringResource(R.string.app_sdk_minor_old_check),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF7B1FA2),
@@ -450,7 +448,7 @@ fun SdkCheckComparisonCard() {
 
             // New way
             Text(
-                text = "New: Full version check with minor",
+                text = stringResource(R.string.app_sdk_minor_new_check),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
@@ -493,7 +491,7 @@ fun WhenToUseCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "When to Use Which Check",
+                text = stringResource(R.string.app_sdk_minor_when_to_use),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
@@ -501,21 +499,21 @@ fun WhenToUseCard() {
             Spacer(modifier = Modifier.height(8.dp))
 
             WhenToUseEntry(
-                check = "SDK_INT",
-                useFor = "Major version features",
-                example = "Checking if Android 16 APIs are available",
+                check = "SDK_INT", // Demo: API name
+                useFor = stringResource(R.string.app_sdk_minor_use_major),
+                example = stringResource(R.string.app_sdk_minor_use_major_example),
             )
             Spacer(modifier = Modifier.height(6.dp))
             WhenToUseEntry(
-                check = "SDK_INT_FULL",
-                useFor = "Minor version features",
-                example = "Checking if Q4 minor release APIs are available",
+                check = "SDK_INT_FULL", // Demo: API name
+                useFor = stringResource(R.string.app_sdk_minor_use_minor),
+                example = stringResource(R.string.app_sdk_minor_use_minor_example),
             )
             Spacer(modifier = Modifier.height(6.dp))
             WhenToUseEntry(
-                check = "getMinorSdkVersion()",
-                useFor = "Specific minor version",
-                example = "Checking if minor version 2+ features are available",
+                check = "getMinorSdkVersion()", // Demo: API name
+                useFor = stringResource(R.string.app_sdk_minor_use_specific),
+                example = stringResource(R.string.app_sdk_minor_use_specific_example),
             )
         }
     }
@@ -538,12 +536,12 @@ private fun WhenToUseEntry(check: String, useFor: String, example: String) {
                 color = Color(0xFF2E7D32),
             )
             Text(
-                text = "Use for: $useFor",
+                text = stringResource(R.string.app_sdk_minor_use_for, useFor),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Example: $example",
+                text = stringResource(R.string.app_sdk_minor_example, example),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color(0xFF388E3C),
             )
@@ -561,7 +559,7 @@ fun SdkMinorCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

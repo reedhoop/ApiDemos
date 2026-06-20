@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -72,6 +73,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -125,25 +127,25 @@ fun BluetoothPermissionDemoScreen(onBack: () -> Unit) {
     val bluetoothPermissions = remember {
         listOf(
             BluetoothPermissionItem(
-                name = "BLUETOOTH_SCAN",
+                name = "BLUETOOTH_SCAN", // Demo: permission constant
                 permission = Manifest.permission.BLUETOOTH_SCAN,
                 icon = Icons.AutoMirrored.Filled.BluetoothSearching,
-                description = "Discover nearby Bluetooth devices",
-                useCase = "Find BLE devices, beacons, scan for peripherals",
+                description = "Discover nearby Bluetooth devices", // Demo: API description
+                useCase = "Find BLE devices, beacons, scan for peripherals", // Demo: technical use case
             ),
             BluetoothPermissionItem(
-                name = "BLUETOOTH_CONNECT",
+                name = "BLUETOOTH_CONNECT", // Demo: permission constant
                 permission = Manifest.permission.BLUETOOTH_CONNECT,
                 icon = Icons.Filled.BluetoothAudio,
-                description = "Connect to paired Bluetooth devices",
-                useCase = "Communicate with paired devices, transfer data",
+                description = "Connect to paired Bluetooth devices", // Demo: API description
+                useCase = "Communicate with paired devices, transfer data", // Demo: technical use case
             ),
             BluetoothPermissionItem(
-                name = "BLUETOOTH_ADVERTISE",
+                name = "BLUETOOTH_ADVERTISE", // Demo: permission constant
                 permission = Manifest.permission.BLUETOOTH_ADVERTISE,
                 icon = Icons.Filled.Bluetooth,
-                description = "Make device discoverable to others",
-                useCase = "Beacon advertising, make device findable",
+                description = "Make device discoverable to others", // Demo: API description
+                useCase = "Beacon advertising, make device findable", // Demo: technical use case
             ),
         )
     }
@@ -172,12 +174,12 @@ fun BluetoothPermissionDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Bluetooth Permission") },
+                title = { Text(stringResource(R.string.app_bt_perm_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -262,17 +264,14 @@ fun BtOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Bluetooth Permission Model",
+                    text = stringResource(R.string.app_bt_perm_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 12 (API 31), the Bluetooth permission model " +
-                    "has been redesigned. Apps no longer need location permission to scan " +
-                    "for Bluetooth devices. Three new runtime permissions replace the old " +
-                    "model: BLUETOOTH_SCAN, BLUETOOTH_CONNECT, and BLUETOOTH_ADVERTISE.",
+                text = stringResource(R.string.app_bt_perm_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -297,13 +296,13 @@ fun BtOverviewCard() {
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = "Old (API < 31)",
+                            text = stringResource(R.string.app_bt_perm_old),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFFC62828),
                         )
                         Text(
-                            text = "ACCESS_FINE_LOCATION required for Bluetooth scanning",
+                            text = stringResource(R.string.app_bt_perm_old_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFB71C1C),
                         )
@@ -329,14 +328,13 @@ fun BtOverviewCard() {
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = "New (API 31+)",
+                            text = stringResource(R.string.app_bt_perm_new),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF2E7D32),
                         )
                         Text(
-                            text = "BLUETOOTH_SCAN, BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE " +
-                                "- No location permission needed!",
+                            text = stringResource(R.string.app_bt_perm_new_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF1B5E20),
                         )
@@ -397,7 +395,7 @@ fun BtPermissionCard(
 
             // Permission string
             Text(
-                text = "Permission: ${item.permission}",
+                text = "Permission: ${item.permission}", // Demo: permission constant
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -406,7 +404,7 @@ fun BtPermissionCard(
 
             // Use case
             Text(
-                text = "Use case: ${item.useCase}",
+                text = "Use case: ${item.useCase}", // Demo: technical use case
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -425,9 +423,9 @@ fun BtPermissionCard(
                     ) {
                         Text(
                             when (status) {
-                                BtPermissionStatus.GRANTED -> "Granted"
-                                BtPermissionStatus.DENIED -> "Request Again"
-                                BtPermissionStatus.NOT_APPLICABLE -> "Request Permission"
+                                BtPermissionStatus.GRANTED -> stringResource(R.string.app_bt_perm_granted)
+                                BtPermissionStatus.DENIED -> stringResource(R.string.app_bt_perm_request_again)
+                                BtPermissionStatus.NOT_APPLICABLE -> stringResource(R.string.app_bt_perm_request)
                             }
                         )
                     }
@@ -437,7 +435,7 @@ fun BtPermissionCard(
             if (!isApplicable) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Not applicable on this device (requires API 31+)",
+                    text = stringResource(R.string.app_bt_perm_not_applicable),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -450,10 +448,10 @@ fun BtPermissionCard(
 @Composable
 fun BtStatusChip(status: BtPermissionStatus) {
     val (text, bgColor, textColor) = when (status) {
-        BtPermissionStatus.GRANTED -> Triple("Granted", Color(0xFFE8F5E9), Color(0xFF2E7D32))
-        BtPermissionStatus.DENIED -> Triple("Denied", Color(0xFFFFEBEE), Color(0xFFC62828))
+        BtPermissionStatus.GRANTED -> Triple(stringResource(R.string.app_bt_perm_granted), Color(0xFFE8F5E9), Color(0xFF2E7D32))
+        BtPermissionStatus.DENIED -> Triple(stringResource(R.string.app_bt_perm_denied), Color(0xFFFFEBEE), Color(0xFFC62828))
         BtPermissionStatus.NOT_APPLICABLE -> Triple(
-            "N/A", Color(0xFFF5F5F5), Color(0xFF757575)
+            stringResource(R.string.app_bt_perm_na), Color(0xFFF5F5F5), Color(0xFF757575)
         )
     }
 
@@ -482,15 +480,13 @@ fun BtRequestAllCard(onRequestAll: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Request All Bluetooth Permissions",
+                text = stringResource(R.string.app_bt_perm_request_all_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Request BLUETOOTH_SCAN, BLUETOOTH_CONNECT, and " +
-                    "BLUETOOTH_ADVERTISE together using " +
-                    "ActivityResultContracts.RequestMultiplePermissions().",
+                text = stringResource(R.string.app_bt_perm_request_all_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -502,9 +498,9 @@ fun BtRequestAllCard(onRequestAll: () -> Unit) {
             ) {
                 Text(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                        "Request All Bluetooth Permissions"
+                        stringResource(R.string.app_bt_perm_request_all_btn)
                     else
-                        "Not required below Android 12"
+                        stringResource(R.string.app_bt_perm_not_required)
                 )
             }
         }
@@ -530,7 +526,7 @@ fun NeverForLocationCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "neverForLocation Flag",
+                    text = stringResource(R.string.app_bt_perm_never_for_location),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF5D4037),
@@ -538,10 +534,7 @@ fun NeverForLocationCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "If your app does not derive physical location from Bluetooth " +
-                    "scan results, you should add the neverForLocation flag to your " +
-                    "BLUETOOTH_SCAN permission declaration. This tells the system that " +
-                    "your app doesn't need location data from Bluetooth scans.",
+                text = stringResource(R.string.app_bt_perm_never_for_location_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF795548),
             )
@@ -565,10 +558,7 @@ fun NeverForLocationCard() {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Important: Adding neverForLocation allows users to grant " +
-                            "BLUETOOTH_SCAN without also granting location permission. " +
-                            "Without this flag, the system may still require location " +
-                            "permission for Bluetooth scanning.",
+                        text = stringResource(R.string.app_bt_perm_important),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = Color(0xFFE65100),
@@ -600,7 +590,7 @@ fun BtMigrationCodeCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Migration Code",
+                text = stringResource(R.string.app_bt_perm_migration),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -609,7 +599,7 @@ fun BtMigrationCodeCard() {
 
             // Before
             Text(
-                text = "Before (API < 31):",
+                text = stringResource(R.string.app_bt_perm_before),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFFC62828),
@@ -625,7 +615,7 @@ fun BtMigrationCodeCard() {
 
             // After
             Text(
-                text = "After (API 31+):",
+                text = stringResource(R.string.app_bt_perm_after),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
@@ -646,7 +636,7 @@ fun BtMigrationCodeCard() {
 
             // Runtime code
             Text(
-                text = "Runtime Permission Check:",
+                text = stringResource(R.string.app_bt_perm_runtime),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

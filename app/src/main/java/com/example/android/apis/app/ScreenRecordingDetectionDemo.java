@@ -17,6 +17,7 @@
 package com.example.android.apis.app;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Build;
@@ -76,11 +77,8 @@ public class ScreenRecordingDetectionDemo extends Activity {
         mLogView = new TextView(this);
         mLogView.setPadding(32, 32, 32, 32);
         mLogView.setTextSize(16);
-        mLogView.setText("Screen Recording Detection Demo (API 35+)\n\n"
-                + "Start screen recording while this activity is visible.\n"
-                + "On Android 15+, the system will notify this app.\n\n"
-                + "The background will turn red when recording is detected.\n\n"
-                + "--- Log ---\n");
+        mLogView.setText(getString(R.string.app_screen_recording_detection_demo_info)
+                + "\n\n--- Log ---\n");
 
         scrollView.addView(mLogView);
         setContentView(scrollView);

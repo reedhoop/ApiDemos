@@ -19,6 +19,7 @@ package com.example.android.apis.app
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import com.example.android.apis.R
 import android.graphics.drawable.Icon as AndroidIcon
 import android.os.Bundle
 import android.widget.Toast
@@ -71,6 +72,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 
 /**
  * Demonstrates Dynamic Shortcuts - runtime shortcuts that can be
@@ -107,12 +109,12 @@ fun DynamicShortcutsDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Dynamic Shortcuts") },
+                title = { Text(stringResource(R.string.app_dynamic_shortcuts_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -220,17 +222,14 @@ private fun ShortcutsOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What are App Shortcuts?",
+                    text = stringResource(R.string.app_dynamic_shortcuts_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "App Shortcuts let users quickly access specific actions in " +
-                    "your app from the launcher. They appear when users long-press " +
-                    "your app icon. The ShortcutManager API allows you to create " +
-                    "and manage dynamic shortcuts at runtime.",
+                text = stringResource(R.string.app_dynamic_shortcuts_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -248,7 +247,7 @@ private fun ShortcutTypesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "3 Types of Shortcuts",
+                text = stringResource(R.string.app_dynamic_shortcuts_types_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -256,26 +255,22 @@ private fun ShortcutTypesCard() {
 
             // Static
             ShortcutTypeRow(
-                "Static",
-                "Defined in XML (shortcuts.xml). Published at install time. " +
-                    "Cannot be changed without an app update.",
+                stringResource(R.string.app_dynamic_shortcuts_static),
+                stringResource(R.string.app_dynamic_shortcuts_static_desc),
                 Color(0xFF1565C0),
             )
 
             // Dynamic
             ShortcutTypeRow(
-                "Dynamic",
-                "Created at runtime via ShortcutManager. Can be added, " +
-                    "updated, or removed dynamically. Max 5 per activity.",
+                stringResource(R.string.app_dynamic_shortcuts_dynamic),
+                stringResource(R.string.app_dynamic_shortcuts_dynamic_desc),
                 Color(0xFF2E7D32),
             )
 
             // Pinned
             ShortcutTypeRow(
-                "Pinned",
-                "Created by user action (e.g., dragging to home screen). " +
-                    "Cannot be removed by the app (only disabled). " +
-                    "No limit on count.",
+                stringResource(R.string.app_dynamic_shortcuts_pinned),
+                stringResource(R.string.app_dynamic_shortcuts_pinned_desc),
                 Color(0xFF6A1B9A),
             )
         }
@@ -327,21 +322,20 @@ private fun InteractiveShortcutsCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Interactive Demo",
+                    text = stringResource(R.string.app_dynamic_shortcuts_interactive_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Create, remove, and report usage for dynamic shortcuts. " +
-                    "Long-press the app icon to see them in the launcher.",
+                text = stringResource(R.string.app_dynamic_shortcuts_interactive_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Current dynamic shortcuts: $shortcutCount",
+                text = stringResource(R.string.app_dynamic_shortcuts_current_count, shortcutCount),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -357,7 +351,7 @@ private fun InteractiveShortcutsCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Create Dynamic Shortcut")
+                Text(stringResource(R.string.app_dynamic_shortcuts_create))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -376,7 +370,7 @@ private fun InteractiveShortcutsCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Report", maxLines = 1)
+                    Text(stringResource(R.string.app_dynamic_shortcuts_report), maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onRemoveShortcuts,
@@ -391,7 +385,7 @@ private fun InteractiveShortcutsCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Remove All", maxLines = 1)
+                    Text(stringResource(R.string.app_dynamic_shortcuts_remove_all), maxLines = 1)
                 }
             }
 
@@ -425,19 +419,13 @@ private fun ShortcutLimitsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Shortcut Limits & Best Practices",
+                text = stringResource(R.string.app_dynamic_shortcuts_limits_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "\u2022 Max 5 dynamic shortcuts per activity\n" +
-                    "\u2022 Max 5 static shortcuts per activity\n" +
-                    "\u2022 No limit on pinned shortcuts\n" +
-                    "\u2022 Call reportShortcutUsed() for ranking\n" +
-                    "\u2022 Shortcuts are backed up and restored automatically\n" +
-                    "\u2022 Use short labels (max 10 chars) and long labels (max 25 chars)\n" +
-                    "\u2022 Provide icons for each shortcut (adaptive icons recommended)",
+                text = stringResource(R.string.app_dynamic_shortcuts_limits_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -455,7 +443,7 @@ private fun ShortcutsCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

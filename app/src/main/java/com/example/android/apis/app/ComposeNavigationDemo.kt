@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright 2025 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -82,6 +83,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -169,23 +171,23 @@ fun ComposeNavigationDemoScreen(onBack: () -> Unit) {
                 title = {
                     Text(
                         when {
-                            currentRoute == Routes.HOME -> "Shop"
-                            currentRoute == Routes.CART -> "Cart"
-                            currentRoute == Routes.CHECKOUT -> "Checkout"
-                            currentRoute == Routes.COMPARISON -> "Nav2 vs Nav3"
-                            currentRoute?.startsWith("item") == true -> "Item Detail"
-                            else -> "Navigation Demo"
+                            currentRoute == Routes.HOME -> stringResource(R.string.app_compose_nav_shop)
+                            currentRoute == Routes.CART -> stringResource(R.string.app_compose_nav_cart)
+                            currentRoute == Routes.CHECKOUT -> stringResource(R.string.app_compose_nav_checkout)
+                            currentRoute == Routes.COMPARISON -> stringResource(R.string.app_compose_nav_nav2_vs_3)
+                            currentRoute?.startsWith("item") == true -> stringResource(R.string.app_compose_nav_item_detail)
+                            else -> stringResource(R.string.app_compose_nav_navigation_demo)
                         }
                     )
                 },
                 navigationIcon = {
                     if (currentRoute != Routes.HOME) {
                         IconButton(onClick = { navController.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                         }
                     } else {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                         }
                     }
                 },
@@ -197,7 +199,7 @@ fun ComposeNavigationDemoScreen(onBack: () -> Unit) {
                 NavigationBar {
                     NavigationBarItem(
                         icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                        label = { Text("Home") },
+                        label = { Text(stringResource(R.string.app_compose_nav_home)) },
                         selected = currentRoute == Routes.HOME,
                         onClick = {
                             if (currentRoute != Routes.HOME) {
@@ -219,7 +221,7 @@ fun ComposeNavigationDemoScreen(onBack: () -> Unit) {
                                 Icon(Icons.Filled.ShoppingCart, contentDescription = null)
                             }
                         },
-                        label = { Text("Cart") },
+                        label = { Text(stringResource(R.string.app_compose_nav_cart)) },
                         selected = currentRoute == Routes.CART,
                         onClick = {
                             if (currentRoute != Routes.CART) {
@@ -420,7 +422,7 @@ fun ShopItemCard(
                 )
             }
             IconButton(onClick = onAddToCart) {
-                Icon(Icons.Filled.AddShoppingCart, contentDescription = "Add to Cart", tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Filled.AddShoppingCart, contentDescription = stringResource(R.string.app_compose_nav_add_to_cart), tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -499,13 +501,13 @@ fun ItemDetailScreen(
             ) {
                 Icon(Icons.Filled.AddShoppingCart, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Add to Cart")
+                Text(stringResource(R.string.app_compose_nav_add_to_cart))
             }
             Button(
                 onClick = onBuyNow,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("Buy Now")
+                Text(stringResource(R.string.app_compose_nav_buy_now))
             }
         }
     }
@@ -524,9 +526,9 @@ fun NavCartScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Filled.ShoppingCart, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Your cart is empty", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_compose_nav_cart_empty), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text("Add items from the Home screen", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_compose_nav_add_from_home), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     } else {
@@ -543,7 +545,7 @@ fun NavCartScreen(
                                 Text("$${item.price}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                             }
                             OutlinedButton(onClick = { onRemoveItem(item) }) {
-                                Text("Remove")
+                                Text(stringResource(R.string.app_compose_nav_remove))
                             }
                         }
                     }
@@ -555,7 +557,7 @@ fun NavCartScreen(
                     modifier = Modifier.padding(16.dp).fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Total:", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.app_compose_nav_total), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
                         "$${cartItems.sumOf { it.price }}",
                         style = MaterialTheme.typography.titleMedium,
@@ -569,7 +571,7 @@ fun NavCartScreen(
                 onClick = onCheckout,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Proceed to Checkout")
+                Text(stringResource(R.string.app_compose_nav_proceed_checkout))
             }
         }
     }
@@ -587,7 +589,7 @@ fun NavCheckoutScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(modifier = Modifier.height(32.dp))
-        Text("Order Summary", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.app_compose_nav_order_summary), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(16.dp))
         Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -605,7 +607,7 @@ fun NavCheckoutScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Total:", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.app_compose_nav_total), fontWeight = FontWeight.Bold)
                     Text(
                         "$${cartItems.sumOf { it.price }}",
                         fontWeight = FontWeight.Bold,
@@ -636,7 +638,7 @@ fun NavCheckoutScreen(
             onClick = onOrderPlaced,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Place Order")
+            Text(stringResource(R.string.app_compose_nav_place_order))
         }
     }
 }

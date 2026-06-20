@@ -85,12 +85,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.android.apis.R
 
 /**
  * Demo activity for the Android 13+ Photo Picker API.
@@ -120,11 +122,11 @@ class PhotoPickerDemo : ComponentActivity() {
 }
 
 /** MIME type filter options for the Photo Picker. */
-enum class MediaFilter(val label: String, val description: String) {
-    ImageAndVideo("All Media", "image/* and video/*"),
-    ImageOnly("Images", "image/*"),
-    VideoOnly("Videos", "video/*"),
-    GifOnly("GIFs", "image/gif"),
+enum class MediaFilter(val labelResId: Int, val descriptionResId: Int) {
+    ImageAndVideo(R.string.app_photo_picker_filter_all, R.string.app_photo_picker_filter_all_desc),
+    ImageOnly(R.string.app_photo_picker_filter_images, R.string.app_photo_picker_filter_images_desc),
+    VideoOnly(R.string.app_photo_picker_filter_videos, R.string.app_photo_picker_filter_videos_desc),
+    GifOnly(R.string.app_photo_picker_filter_gifs, R.string.app_photo_picker_filter_gifs_desc),
 }
 
 /** Data class for a selected media item. */
@@ -153,7 +155,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
             uri?.let {
                 val bitmap = loadThumbnail(context, it)
                 profilePhoto = SelectedMediaItem(it, bitmap)
-                Toast.makeText(context, "Photo selected for profile", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.app_photo_picker_photo_selected_toast), Toast.LENGTH_SHORT).show()
             }
         }
     )
@@ -167,7 +169,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
                     SelectedMediaItem(uri, loadThumbnail(context, uri))
                 }
                 selectedMedia = items
-                Toast.makeText(context, "${uris.size} item(s) selected", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.app_photo_picker_items_selected_toast, uris.size), Toast.LENGTH_SHORT).show()
             }
         }
     )
@@ -176,12 +178,12 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
         modifier = Modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Photo Picker") },
+                title = { Text(stringResource(R.string.app_photo_picker_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -211,7 +213,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
 
             // Section 2: MIME Type Filter
             Text(
-                text = "MIME Type Filter",
+                text = stringResource(R.string.app_photo_picker_mime_filter),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -224,7 +226,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
                     FilterChip(
                         selected = selectedFilter == filter,
                         onClick = { selectedFilter = filter },
-                        label = { Text(filter.label) },
+                        label = { Text(stringResource(filter.labelResId)) },
                     )
                 }
             }
@@ -248,7 +250,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Pick Single")
+                    Text(stringResource(R.string.app_photo_picker_pick_single))
                 }
                 Button(
                     onClick = {
@@ -262,7 +264,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Pick Multiple")
+                    Text(stringResource(R.string.app_photo_picker_pick_multiple))
                 }
             }
 
@@ -271,7 +273,7 @@ fun PhotoPickerDemoScreen(onBack: () -> Unit) {
             // Section 4: Selected Media Preview
             if (selectedMedia.isNotEmpty()) {
                 Text(
-                    text = "Selected Media (${selectedMedia.size})",
+                    text = stringResource(R.string.app_photo_picker_selected_media, selectedMedia.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -318,7 +320,7 @@ fun ProfileAvatarSection(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Profile Photo",
+                text = stringResource(R.string.app_photo_picker_profile_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -340,7 +342,7 @@ fun ProfileAvatarSection(
                 if (profilePhoto?.bitmap != null) {
                     androidx.compose.foundation.Image(
                         bitmap = profilePhoto.bitmap.asImageBitmap(),
-                        contentDescription = "Profile photo",
+                        contentDescription = stringResource(R.string.app_photo_picker_profile_photo_cd),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
                     )
@@ -364,7 +366,7 @@ fun ProfileAvatarSection(
                 ) {
                     Icon(
                         imageVector = Icons.Default.CameraAlt,
-                        contentDescription = "Change photo",
+                        contentDescription = stringResource(R.string.app_photo_picker_change_photo_cd),
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onPrimary,
                     )
@@ -383,7 +385,7 @@ fun ProfileAvatarSection(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Remove",
+                    text = stringResource(R.string.app_photo_picker_remove),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.clickable(onClick = onRemovePhoto),
@@ -391,7 +393,7 @@ fun ProfileAvatarSection(
             } else {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Tap to select a profile photo",
+                    text = stringResource(R.string.app_photo_picker_tap_select),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -495,7 +497,7 @@ fun MediaItemCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Remove",
+                    contentDescription = stringResource(R.string.app_photo_picker_remove_cd),
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -529,7 +531,7 @@ fun ComparisonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Photo Picker vs Storage Permission",
+                    text = stringResource(R.string.app_photo_picker_comparison_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -538,26 +540,26 @@ fun ComparisonCard() {
             Spacer(modifier = Modifier.height(12.dp))
 
             ComparisonRow(
-                title = "Photo Picker",
+                title = stringResource(R.string.app_photo_picker_pp_title),
                 items = listOf(
-                    "No permission required",
-                    "System-provided UI for privacy",
-                    "User selects specific photos",
-                    "Available on Android 13+ (backported via library)",
-                    "Best for: profile photos, attachments",
+                    stringResource(R.string.app_photo_picker_pp_no_permission),
+                    stringResource(R.string.app_photo_picker_pp_system_ui),
+                    stringResource(R.string.app_photo_picker_pp_user_selects),
+                    stringResource(R.string.app_photo_picker_pp_available),
+                    stringResource(R.string.app_photo_picker_pp_best_for),
                 ),
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             ComparisonRow(
-                title = "READ_MEDIA_* Permissions",
+                title = stringResource(R.string.app_photo_picker_rm_title),
                 items = listOf(
-                    "Requires runtime permission grant",
-                    "Full access to media type",
-                    "Android 13+: READ_MEDIA_IMAGES, READ_MEDIA_VIDEO",
-                    "Android 14+: READ_MEDIA_VISUAL_USER_SELECTED (partial)",
-                    "Best for: gallery apps, photo editors",
+                    stringResource(R.string.app_photo_picker_rm_runtime_perm),
+                    stringResource(R.string.app_photo_picker_rm_full_access),
+                    stringResource(R.string.app_photo_picker_rm_api33),
+                    stringResource(R.string.app_photo_picker_rm_api34),
+                    stringResource(R.string.app_photo_picker_rm_best_for),
                 ),
             )
         }
@@ -614,7 +616,7 @@ fun PhotoPickerCodeReferenceCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Code Reference",
+                    text = stringResource(R.string.app_code_reference),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -651,9 +653,9 @@ fun PhotoPickerCodeReferenceCard() {
 
             InfoNote(
                 text = if (Build.VERSION.SDK_INT >= 33) {
-                    "Photo Picker is natively available on Android 13+ (API 33+)"
+                    stringResource(R.string.app_photo_picker_native_available)
                 } else {
-                    "Photo Picker is backported via Google Play services on older devices"
+                    stringResource(R.string.app_photo_picker_backported)
                 },
             )
         }

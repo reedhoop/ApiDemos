@@ -46,9 +46,9 @@ public class ActionBarNavigation extends Activity {
         EdgeToEdgeHelper.enable(this);
         TextView text = (TextView)findViewById(R.id.launchedfrom);
         if (getIntent().hasCategory(Intent.CATEGORY_SAMPLE_CODE)) {
-            text.setText("This was launched from ApiDemos");
+            text.setText(R.string.app_action_bar_navigation_launched_from);
         } else {
-            text.setText("This was created from up navigation");
+            text.setText(R.string.app_action_bar_navigation_up_navigation);
         }
     }
 

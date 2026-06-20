@@ -69,10 +69,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.android.apis.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -215,15 +217,15 @@ fun MvvmStateFlowDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("MVVM + StateFlow") },
+                title = { Text(stringResource(R.string.app_mvvm_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 actions = {
                     IconButton(onClick = { viewModel.refresh() }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = "Refresh")
+                        Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.app_mvvm_refresh_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -289,17 +291,14 @@ fun MvvmStateFlowDemoScreen(onBack: () -> Unit) {
 fun ArchitectureExplanationCard() {
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("MVVM Architecture", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_mvvm_architecture_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
-            ArchitectureRow("Model", "Data layer: Repository, API, Database", Color(0xFF4CAF50))
-            ArchitectureRow("ViewModel", "Business logic, state management with StateFlow", Color(0xFF2196F3))
-            ArchitectureRow("View", "Compose UI that observes state via collectAsStateWithLifecycle", Color(0xFFFF9800))
+            ArchitectureRow(stringResource(R.string.app_mvvm_model), stringResource(R.string.app_mvvm_model_desc), Color(0xFF4CAF50))
+            ArchitectureRow(stringResource(R.string.app_mvvm_viewmodel), stringResource(R.string.app_mvvm_viewmodel_desc), Color(0xFF2196F3))
+            ArchitectureRow(stringResource(R.string.app_mvvm_view), stringResource(R.string.app_mvvm_view_desc), Color(0xFFFF9800))
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "This demo simulates a Weather App using MVVM:\n" +
-                "• Repository fetches weather data (simulated)\n" +
-                "• ViewModel manages UI state via StateFlow\n" +
-                "• Compose UI observes and reacts to state changes",
+                stringResource(R.string.app_mvvm_demo_simulates),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -338,7 +337,7 @@ fun CitySelectorCard(onCitySelected: (String) -> Unit) {
 
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Select City", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.app_mvvm_select_city), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
             ExposedDropdownMenuBox(
                 expanded = expanded,
@@ -380,7 +379,7 @@ fun LoadingCard() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator()
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Loading weather data...", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_mvvm_loading), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -399,21 +398,21 @@ fun WeatherSuccessCard(state: WeatherUiState.Success) {
             }
             Spacer(modifier = Modifier.height(16.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                WeatherMetric(Icons.Filled.Thermostat, "${state.temperature}°C", "Temperature")
-                WeatherMetric(Icons.Filled.WaterDrop, "${state.humidity}%", "Humidity")
-                WeatherMetric(Icons.Filled.Refresh, "${state.windSpeed} km/h", "Wind")
+                WeatherMetric(Icons.Filled.Thermostat, "${state.temperature}°C", stringResource(R.string.app_mvvm_temperature))
+                WeatherMetric(Icons.Filled.WaterDrop, "${state.humidity}%", stringResource(R.string.app_mvvm_humidity))
+                WeatherMetric(Icons.Filled.Refresh, "${state.windSpeed} km/h", stringResource(R.string.app_mvvm_wind))
             }
             Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                Text("Condition: ", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.app_mvvm_condition), style = MaterialTheme.typography.bodyLarge)
                 Text(state.condition, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-                Text("  •  Feels like ${state.feelsLike}°C", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("  •  ${stringResource(R.string.app_mvvm_feels_like, state.feelsLike)}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Text("5-Day Forecast", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.app_mvvm_5day_forecast), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(4.dp))
             state.forecast.forEach { day ->
                 Row(
@@ -449,13 +448,13 @@ fun ErrorCard(message: String, onRetry: () -> Unit) {
         ) {
             Icon(Icons.Filled.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(48.dp))
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Error", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.app_mvvm_error), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
             Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onRetry) {
                 Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Retry")
+                Text(stringResource(R.string.app_mvvm_retry))
             }
         }
     }
@@ -467,23 +466,22 @@ fun ErrorCard(message: String, onRetry: () -> Unit) {
 fun MvvmDataFlowCard() {
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Data Flow in MVVM", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_mvvm_data_flow_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(12.dp))
 
-            MvvmFlowStep("Repository", "Fetches data from API/DB", Color(0xFF4CAF50))
+            MvvmFlowStep(stringResource(R.string.app_mvvm_repo), stringResource(R.string.app_mvvm_repo_desc), Color(0xFF4CAF50))
             MvvmFlowArrow()
-            MvvmFlowStep("ViewModel", "Transforms data → StateFlow", Color(0xFF2196F3))
+            MvvmFlowStep(stringResource(R.string.app_mvvm_vm_transform), stringResource(R.string.app_mvvm_vm_transform_desc), Color(0xFF2196F3))
             MvvmFlowArrow()
-            MvvmFlowStep("Compose UI", "Observes StateFlow → Renders", Color(0xFFFF9800))
+            MvvmFlowStep(stringResource(R.string.app_mvvm_compose_ui), stringResource(R.string.app_mvvm_compose_ui_desc), Color(0xFFFF9800))
             MvvmFlowArrow()
-            MvvmFlowStep("User Action", "Calls ViewModel method", Color(0xFF9C27B0))
+            MvvmFlowStep(stringResource(R.string.app_mvvm_user_action), stringResource(R.string.app_mvvm_user_action_desc), Color(0xFF9C27B0))
             MvvmFlowArrow()
-            MvvmFlowStep("ViewModel", "Updates StateFlow", Color(0xFF2196F3))
+            MvvmFlowStep(stringResource(R.string.app_mvvm_vm_update), stringResource(R.string.app_mvvm_vm_update_desc), Color(0xFF2196F3))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "The UI never directly modifies data. It always goes through the ViewModel,\n" +
-                "ensuring unidirectional data flow and testability.",
+                stringResource(R.string.app_mvvm_unidirectional_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -522,7 +520,7 @@ fun MvvmFlowArrow() {
 fun MvvmCodeReferenceCard() {
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("MVVM Pattern Code", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_mvvm_code_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
 
             CodeBlock(
@@ -608,20 +606,16 @@ fun CodeBlock(title: String, code: String) {
 fun ArchitectureComparisonCard() {
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("MVC vs MVP vs MVVM", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_mvvm_mvc_vs_mvp_vs_mvvm), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
 
-            ComparisonRow2("MVC", "Controller handles input, updates Model, View renders", "Tightly coupled, hard to test", Color(0xFFF44336))
-            ComparisonRow2("MVP", "Presenter mediates between View interface and Model", "View interface boilerplate", Color(0xFFFF9800))
-            ComparisonRow2("MVVM", "ViewModel exposes state, View observes reactively", "Best testability, Compose-friendly", Color(0xFF4CAF50))
+            ComparisonRow2("MVC", stringResource(R.string.app_mvvm_mvc_desc), stringResource(R.string.app_mvvm_mvc_tradeoff), Color(0xFFF44336))
+            ComparisonRow2("MVP", stringResource(R.string.app_mvvm_mvp_desc), stringResource(R.string.app_mvvm_mvp_tradeoff), Color(0xFFFF9800))
+            ComparisonRow2("MVVM", stringResource(R.string.app_mvvm_mvvm_desc), stringResource(R.string.app_mvvm_mvvm_tradeoff), Color(0xFF4CAF50))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "MVVM is the recommended pattern for Jetpack Compose:\n" +
-                "• ViewModel survives configuration changes\n" +
-                "• StateFlow provides reactive state updates\n" +
-                "• Compose naturally observes state changes\n" +
-                "• Easy to unit test ViewModel in isolation",
+                stringResource(R.string.app_mvvm_mvvm_recommended),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -653,7 +647,7 @@ fun ComparisonRow2(name: String, description: String, tradeoff: String, color: C
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(description, style = MaterialTheme.typography.bodySmall)
-            Text("Trade-off: $tradeoff", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.app_mvvm_tradeoff_prefix) + tradeoff, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
         }
     }
 }

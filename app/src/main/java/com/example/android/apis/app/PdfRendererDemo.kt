@@ -84,6 +84,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.io.File
 import java.io.FileOutputStream
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the PdfRenderer API (available since API 21).
@@ -340,12 +342,12 @@ fun PdfRendererDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Document Viewer") },
+                title = { Text(stringResource(R.string.app_pdf_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -427,32 +429,26 @@ private fun PdfOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "PdfRenderer API",
+                    text = stringResource(R.string.app_pdf_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "PdfRenderer (available since API 21) renders PDF pages to Bitmap " +
-                    "objects. It supports page navigation and zoom. The sample PDF below " +
-                    "was created using PdfDocument API and is rendered using PdfRenderer.",
+                text = stringResource(R.string.app_pdf_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key APIs:",
+                text = stringResource(R.string.app_pdf_key_apis),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• PdfRenderer(pfd) — create renderer from ParcelFileDescriptor\n" +
-                    "• renderer.pageCount — total number of pages\n" +
-                    "• renderer.openPage(index) — open a specific page\n" +
-                    "• page.render(bitmap, ...) — render page to Bitmap\n" +
-                    "• PdfDocument — create PDF files programmatically",
+                text = stringResource(R.string.app_pdf_key_apis_list),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -479,7 +475,7 @@ private fun PageViewerCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Page ${currentPage + 1} of $totalPages",
+                text = stringResource(R.string.app_pdf_page_of, currentPage + 1, totalPages),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -497,13 +493,13 @@ private fun PageViewerCard(
                 if (pageBitmap != null && !pageBitmap.isRecycled) {
                     Image(
                         painter = BitmapPainter(pageBitmap.asImageBitmap()),
-                        contentDescription = "PDF Page ${currentPage + 1}",
+                        contentDescription = stringResource(R.string.app_pdf_page_cd, currentPage + 1),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit,
                     )
                 } else {
                     Text(
-                        text = "Rendering page...",
+                        text = stringResource(R.string.app_pdf_rendering),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -528,7 +524,7 @@ private fun PageViewerCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Previous")
+                    Text(stringResource(R.string.app_pdf_previous))
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
@@ -541,7 +537,7 @@ private fun PageViewerCard(
                     onClick = onNext,
                     enabled = currentPage < totalPages - 1,
                 ) {
-                    Text("Next")
+                    Text(stringResource(R.string.app_pdf_next))
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.NavigateNext,
@@ -567,7 +563,7 @@ private fun ZoomControlCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Zoom: ${(zoomScale * 100).toInt()}%",
+                text = stringResource(R.string.app_pdf_zoom, (zoomScale * 100).toInt()),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -583,8 +579,8 @@ private fun ZoomControlCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("50%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("300%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_pdf_zoom_min), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_pdf_zoom_max), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -604,7 +600,7 @@ private fun ThumbnailStripCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Page Thumbnails",
+                text = stringResource(R.string.app_pdf_thumbnails),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -660,30 +656,30 @@ private fun PdfBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Use async rendering for large PDFs",
-                "Render pages on a background thread to avoid blocking the UI.",
+                stringResource(R.string.app_pdf_bp_async_title),
+                stringResource(R.string.app_pdf_bp_async_desc),
             )
             BestPracticeRow(
-                "Recycle bitmaps when not needed",
-                "Call bitmap.recycle() for pages that are no longer visible to free memory.",
+                stringResource(R.string.app_pdf_bp_recycle_title),
+                stringResource(R.string.app_pdf_bp_recycle_desc),
             )
             BestPracticeRow(
-                "Handle orientation changes",
-                "Re-render pages when the configuration changes to match the new dimensions.",
+                stringResource(R.string.app_pdf_bp_orientation_title),
+                stringResource(R.string.app_pdf_bp_orientation_desc),
             )
             BestPracticeRow(
-                "Close PdfRenderer properly",
-                "Always close the renderer and ParcelFileDescriptor when done.",
+                stringResource(R.string.app_pdf_bp_close_title),
+                stringResource(R.string.app_pdf_bp_close_desc),
             )
             BestPracticeRow(
-                "Cache rendered pages",
-                "Cache recently rendered bitmaps to improve navigation performance.",
+                stringResource(R.string.app_pdf_bp_cache_title),
+                stringResource(R.string.app_pdf_bp_cache_desc),
             )
         }
     }
@@ -729,7 +725,7 @@ private fun PdfCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

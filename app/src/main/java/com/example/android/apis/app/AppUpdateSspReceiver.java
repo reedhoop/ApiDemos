@@ -21,13 +21,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.Toast;
 
+import com.example.android.apis.R;
+
 /**
  * Executed when a new version of the application is is installed.
  */
 public class AppUpdateSspReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        String msg = "Ssp update received: " + intent.getData();
+        String msg = context.getString(R.string.app_ssp_update_received, intent.getData());
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
     }
 }

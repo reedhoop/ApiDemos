@@ -17,6 +17,7 @@
 package com.example.android.apis.app
 
 import android.os.Bundle
+import com.example.android.apis.R
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -52,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -92,12 +94,12 @@ fun BaselineProfilesDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Baseline Profiles") },
+                title = { Text(stringResource(R.string.app_baseline_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -162,18 +164,14 @@ private fun BaselineProfilesOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What are Baseline Profiles?",
+                    text = stringResource(R.string.app_baseline_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Baseline Profiles specify code paths that the Android " +
-                    "Runtime (ART) should pre-compile via Ahead-Of-Time (AOT) " +
-                    "compilation. This means those code paths run faster from " +
-                    "the first launch, without needing the JIT compiler to " +
-                    "warm up over time.",
+                text = stringResource(R.string.app_baseline_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -191,36 +189,30 @@ private fun HowItWorksCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "How Baseline Profiles Work",
+                text = stringResource(R.string.app_baseline_how_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Without profiles:",
+                text = stringResource(R.string.app_baseline_without),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
-                text = "1. App launches with JIT-compiled code (slow)\n" +
-                    "2. ART profiles hot code paths over time\n" +
-                    "3. After several uses, ART pre-compiles hot paths\n" +
-                    "4. Performance improves gradually (days/weeks)",
+                text = stringResource(R.string.app_baseline_without_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "With Baseline Profiles:",
+                text = stringResource(R.string.app_baseline_with),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
             )
             Text(
-                text = "1. Profile is bundled with the APK/AAB\n" +
-                    "2. ART pre-compiles profile code paths at install time\n" +
-                    "3. App runs with optimized code from first launch\n" +
-                    "4. Performance is immediately optimal",
+                text = stringResource(R.string.app_baseline_with_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF2E7D32),
             )
@@ -238,17 +230,17 @@ private fun BenefitsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Benefits",
+                text = stringResource(R.string.app_baseline_benefits_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            BenefitRow("Up to 30% faster cold start time")
-            BenefitRow("Smoother scrolling and animations")
-            BenefitRow("Better first-use experience for users")
-            BenefitRow("No code changes required in your app")
-            BenefitRow("Shipped with your app on Google Play")
-            BenefitRow("Works on Android 9 (API 28) and above")
+            BenefitRow(stringResource(R.string.app_baseline_benefit_1))
+            BenefitRow(stringResource(R.string.app_baseline_benefit_2))
+            BenefitRow(stringResource(R.string.app_baseline_benefit_3))
+            BenefitRow(stringResource(R.string.app_baseline_benefit_4))
+            BenefitRow(stringResource(R.string.app_baseline_benefit_5))
+            BenefitRow(stringResource(R.string.app_baseline_benefit_6))
         }
     }
 }
@@ -285,20 +277,13 @@ private fun GenerationWorkflowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Generation Workflow",
+                text = stringResource(R.string.app_baseline_gen_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "1. Create a Macrobenchmark test module in your project\n" +
-                    "2. Write a benchmark that exercises critical user journeys\n" +
-                    "3. Run the benchmark with CompilationMode.Profile()\n" +
-                    "4. The benchmark generates a baseline profile (human-readable)\n" +
-                    "5. Copy the profile to src/main/baseline-prof.txt\n" +
-                    "6. Add the BaselineProfile Gradle plugin\n" +
-                    "7. Build and ship the profile with your app\n" +
-                    "8. Google Play Cloud delivers optimized profiles to users",
+                text = stringResource(R.string.app_baseline_gen_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -316,14 +301,13 @@ private fun ProfileRulesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Profile Rule Format",
+                text = stringResource(R.string.app_baseline_rules_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Baseline profiles use a human-readable format with " +
-                    "rules that specify which classes and methods to pre-compile:",
+                text = stringResource(R.string.app_baseline_rules_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -362,7 +346,7 @@ private fun VisualFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Visual: Profile to Optimized Code",
+                text = stringResource(R.string.app_baseline_visual_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -438,7 +422,7 @@ private fun VisualFlowCard() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = "Without Profile",
+                        text = stringResource(R.string.app_baseline_without_profile),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFFC62828),
@@ -473,7 +457,7 @@ private fun VisualFlowCard() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        text = "With Profile",
+                        text = stringResource(R.string.app_baseline_with_profile),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2E7D32),
@@ -524,19 +508,14 @@ private fun BaselineProfilesNoteCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Setup Required",
+                    text = stringResource(R.string.app_baseline_note_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Actual baseline profile generation requires:\n" +
-                    "\u2022 A separate Macrobenchmark test module\n" +
-                    "\u2022 AndroidBenchmarkRunner\n" +
-                    "\u2022 A non-minified, non-obfuscated build\n" +
-                    "\u2022 BaselineProfile Gradle plugin\n\n" +
-                    "This demo shows the concepts and code patterns.",
+                text = stringResource(R.string.app_baseline_note_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF5D4037),
             )
@@ -554,7 +533,7 @@ private fun BaselineProfilesCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

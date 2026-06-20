@@ -63,6 +63,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 14+ Health Connect platform.
@@ -112,136 +115,137 @@ data class HealthCategory(
 @Composable
 fun HealthConnectDemoScreen(onBack: () -> Unit) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val context = LocalContext.current
 
     val categories = remember {
         listOf(
             HealthCategory(
-                name = "Activity",
+                name = context.getString(R.string.app_health_category_activity),
                 icon = Icons.Filled.FitnessCenter,
                 color = Color(0xFF2E7D32),
                 bgColor = Color(0xFFE8F5E9),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Steps",
-                        "Daily step count",
+                        context.getString(R.string.app_health_type_steps),
+                        context.getString(R.string.app_health_type_steps_desc),
                         "android.permission.health.READ_STEPS",
                         "android.permission.health.WRITE_STEPS",
                     ),
                     HealthDataType(
-                        "Exercise",
-                        "Exercise sessions and metrics",
+                        context.getString(R.string.app_health_type_exercise),
+                        context.getString(R.string.app_health_type_exercise_desc),
                         "android.permission.health.READ_EXERCISE",
                         "android.permission.health.WRITE_EXERCISE",
                     ),
                     HealthDataType(
-                        "Calories Burned",
-                        "Active and total calories burned",
+                        context.getString(R.string.app_health_type_calories),
+                        context.getString(R.string.app_health_type_calories_desc),
                         "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
                         "android.permission.health.WRITE_ACTIVE_CALORIES_BURNED",
                     ),
                 ),
             ),
             HealthCategory(
-                name = "Body Measurements",
+                name = context.getString(R.string.app_health_category_body),
                 icon = Icons.Filled.Speed,
                 color = Color(0xFF1565C0),
                 bgColor = Color(0xFFE3F2FD),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Weight",
-                        "Body weight measurements",
+                        context.getString(R.string.app_health_type_weight),
+                        context.getString(R.string.app_health_type_weight_desc),
                         "android.permission.health.READ_WEIGHT",
                         "android.permission.health.WRITE_WEIGHT",
                     ),
                     HealthDataType(
-                        "Height",
-                        "Body height measurements",
+                        context.getString(R.string.app_health_type_height),
+                        context.getString(R.string.app_health_type_height_desc),
                         "android.permission.health.READ_HEIGHT",
                         "android.permission.health.WRITE_HEIGHT",
                     ),
                 ),
             ),
             HealthCategory(
-                name = "Vitals",
+                name = context.getString(R.string.app_health_category_vitals),
                 icon = Icons.Filled.Favorite,
                 color = Color(0xFFC62828),
                 bgColor = Color(0xFFFFEBEE),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Heart Rate",
-                        "Heart rate readings and series",
+                        context.getString(R.string.app_health_type_heart_rate),
+                        context.getString(R.string.app_health_type_heart_rate_desc),
                         "android.permission.health.READ_HEART_RATE",
                         "android.permission.health.WRITE_HEART_RATE",
                     ),
                     HealthDataType(
-                        "Blood Glucose",
-                        "Blood glucose level readings",
+                        context.getString(R.string.app_health_type_blood_glucose),
+                        context.getString(R.string.app_health_type_blood_glucose_desc),
                         "android.permission.health.READ_BLOOD_GLUCOSE",
                         "android.permission.health.WRITE_BLOOD_GLUCOSE",
                     ),
                     HealthDataType(
-                        "Blood Pressure",
-                        "Blood pressure readings",
+                        context.getString(R.string.app_health_type_blood_pressure),
+                        context.getString(R.string.app_health_type_blood_pressure_desc),
                         "android.permission.health.READ_BLOOD_PRESSURE",
                         "android.permission.health.WRITE_BLOOD_PRESSURE",
                     ),
                     HealthDataType(
-                        "Oxygen Saturation",
-                        "Blood oxygen level readings",
+                        context.getString(R.string.app_health_type_oxygen_saturation),
+                        context.getString(R.string.app_health_type_oxygen_saturation_desc),
                         "android.permission.health.READ_OXYGEN_SATURATION",
                         "android.permission.health.WRITE_OXYGEN_SATURATION",
                     ),
                 ),
             ),
             HealthCategory(
-                name = "Sleep",
+                name = context.getString(R.string.app_health_category_sleep),
                 icon = Icons.Filled.Nightlight,
                 color = Color(0xFF4A148C),
                 bgColor = Color(0xFFF3E5F5),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Sleep",
-                        "Sleep sessions and stages",
+                        context.getString(R.string.app_health_type_sleep),
+                        context.getString(R.string.app_health_type_sleep_desc),
                         "android.permission.health.READ_SLEEP",
                         "android.permission.health.WRITE_SLEEP",
                     ),
                 ),
             ),
             HealthCategory(
-                name = "Nutrition",
+                name = context.getString(R.string.app_health_category_nutrition),
                 icon = Icons.Filled.Restaurant,
                 color = Color(0xFFE65100),
                 bgColor = Color(0xFFFFF3E0),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Nutrition",
-                        "Food intake and hydration",
+                        context.getString(R.string.app_health_type_nutrition),
+                        context.getString(R.string.app_health_type_nutrition_desc),
                         "android.permission.health.READ_NUTRITION",
                         "android.permission.health.WRITE_NUTRITION",
                     ),
                     HealthDataType(
-                        "Hydration",
-                        "Water intake measurements",
+                        context.getString(R.string.app_health_type_hydration),
+                        context.getString(R.string.app_health_type_hydration_desc),
                         "android.permission.health.READ_HYDRATION",
                         "android.permission.health.WRITE_HYDRATION",
                     ),
                 ),
             ),
             HealthCategory(
-                name = "Cycle Tracking",
+                name = context.getString(R.string.app_health_category_cycle),
                 icon = Icons.Filled.WaterDrop,
                 color = Color(0xFFAD1457),
                 bgColor = Color(0xFFFCE4EC),
                 dataTypes = listOf(
                     HealthDataType(
-                        "Menstruation",
-                        "Menstrual cycle tracking",
+                        context.getString(R.string.app_health_type_menstruation),
+                        context.getString(R.string.app_health_type_menstruation_desc),
                         "android.permission.health.READ_MENSTRUATION",
                         "android.permission.health.WRITE_MENSTRUATION",
                     ),
                     HealthDataType(
-                        "Cervical Mucus",
-                        "Cervical mucus observations",
+                        context.getString(R.string.app_health_type_cervical_mucus),
+                        context.getString(R.string.app_health_type_cervical_mucus_desc),
                         "android.permission.health.READ_CERVICAL_MUCUS",
                         "android.permission.health.WRITE_CERVICAL_MUCUS",
                     ),
@@ -254,12 +258,12 @@ fun HealthConnectDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Health Connect") },
+                title = { Text(stringResource(R.string.app_health_connect_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -331,17 +335,14 @@ fun OverviewCardHealth() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Health Connect (Android 14+)",
+                    text = stringResource(R.string.app_health_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Health Connect is a unified health data platform on Android 14+. " +
-                    "It provides a centralized, secure API for managing health and fitness " +
-                    "data. Users have full control over which apps can read or write their " +
-                    "health data through granular permissions.",
+                text = stringResource(R.string.app_health_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -353,9 +354,7 @@ fun OverviewCardHealth() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Note: This is an informational demo. Health Connect SDK " +
-                        "(androidx.health:health-connect-client) requires a separate " +
-                        "dependency to use the actual APIs.",
+                    text = stringResource(R.string.app_health_overview_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF5D4037),
                     modifier = Modifier.padding(8.dp),
@@ -375,14 +374,14 @@ fun AvailabilityCardHealth() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Checking Availability",
+                text = stringResource(R.string.app_health_availability_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Before using Health Connect, check if it's available on the device:",
+                text = stringResource(R.string.app_health_availability_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF2E7D32),
             )
@@ -412,8 +411,7 @@ fun AvailabilityCardHealth() {
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "On Android 14+, Health Connect is built into the system. On older " +
-                    "versions, it's available as a separate app from the Play Store.",
+                text = stringResource(R.string.app_health_availability_below_api34),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF2E7D32),
             )
@@ -431,23 +429,23 @@ fun PermissionModelCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Permission Model",
+                text = stringResource(R.string.app_health_permission_model_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Health Connect uses a granular permission model:",
+                text = stringResource(R.string.app_health_permission_model_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
             Spacer(modifier = Modifier.height(6.dp))
-            PermissionPoint("Each data type has separate READ and WRITE permissions")
-            PermissionPoint("Users grant permissions per data type, not all at once")
-            PermissionPoint("Permissions can be revoked at any time from Health Connect settings")
-            PermissionPoint("Apps must declare health permissions in the manifest")
-            PermissionPoint("Runtime permission request shows each data type individually")
+            PermissionPoint(stringResource(R.string.app_health_perm_point1))
+            PermissionPoint(stringResource(R.string.app_health_perm_point2))
+            PermissionPoint(stringResource(R.string.app_health_perm_point3))
+            PermissionPoint(stringResource(R.string.app_health_perm_point4))
+            PermissionPoint(stringResource(R.string.app_health_perm_point5))
             Spacer(modifier = Modifier.height(8.dp))
             Card(
                 colors = CardDefaults.cardColors(
@@ -548,14 +546,14 @@ private fun DataTypeEntry(dataType: HealthDataType, categoryColor: Color) {
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "Read: ${dataType.readPermission.substringAfterLast(".")}",
+                text = stringResource(R.string.app_health_read_label, dataType.readPermission.substringAfterLast(".")),
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = FontFamily.Monospace,
                 color = Color(0xFF2E7D32),
                 fontSize = MaterialTheme.typography.labelSmall.fontSize,
             )
             Text(
-                text = "Write: ${dataType.writePermission.substringAfterLast(".")}",
+                text = stringResource(R.string.app_health_write_label, dataType.writePermission.substringAfterLast(".")),
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = FontFamily.Monospace,
                 color = Color(0xFF1565C0),
@@ -575,24 +573,23 @@ fun ConsentFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "User Consent Flow",
+                text = stringResource(R.string.app_health_consent_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF4A148C),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The consent flow ensures users understand and control " +
-                    "what health data they share:",
+                text = stringResource(R.string.app_health_consent_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
-            ConsentStep("1", "App requests permissions via requestPermissionActivityIntent()")
-            ConsentStep("2", "System shows the Health Connect permission screen")
-            ConsentStep("3", "User reviews each data type and grants/denies individually")
-            ConsentStep("4", "App receives the result and can check granted permissions")
-            ConsentStep("5", "User can modify permissions anytime in Health Connect settings")
+            ConsentStep("1", stringResource(R.string.app_health_consent_step1))
+            ConsentStep("2", stringResource(R.string.app_health_consent_step2))
+            ConsentStep("3", stringResource(R.string.app_health_consent_step3))
+            ConsentStep("4", stringResource(R.string.app_health_consent_step4))
+            ConsentStep("5", stringResource(R.string.app_health_consent_step5))
         }
     }
 }
@@ -633,7 +630,7 @@ fun CodeReferenceCardHealth() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

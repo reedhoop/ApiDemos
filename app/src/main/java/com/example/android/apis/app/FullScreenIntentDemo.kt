@@ -76,6 +76,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -122,12 +124,12 @@ fun FullScreenIntentDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Full Screen Intent") },
+                title = { Text(stringResource(R.string.app_full_screen_intent)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -208,17 +210,14 @@ fun OverviewCardFullScreen() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Full Screen Intent (API 34+)",
+                    text = stringResource(R.string.app_fsi_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 14, the USE_FULL_SCREEN_INTENT permission " +
-                    "is no longer automatically granted to all apps. Only apps with a " +
-                    "qualifying role (phone calls, alarms) receive this permission by " +
-                    "default. Other apps must explicitly request it and may be denied.",
+                text = stringResource(R.string.app_fsi_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -232,9 +231,9 @@ fun PermissionStatusCardFSI(
     onRefresh: () -> Unit,
 ) {
     val (bgColor, textColor, statusText) = if (granted) {
-        Triple(Color(0xFFE8F5E9), Color(0xFF2E7D32), "Granted")
+        Triple(Color(0xFFE8F5E9), Color(0xFF2E7D32), stringResource(R.string.app_fsi_granted))
     } else {
-        Triple(Color(0xFFFFEBEE), Color(0xFFC62828), "Denied")
+        Triple(Color(0xFFFFEBEE), Color(0xFFC62828), stringResource(R.string.app_fsi_denied))
     }
 
     Card(
@@ -243,7 +242,7 @@ fun PermissionStatusCardFSI(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "USE_FULL_SCREEN_INTENT Permission",
+                text = stringResource(R.string.app_fsi_permission_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = textColor,
@@ -271,12 +270,9 @@ fun PermissionStatusCardFSI(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = if (granted) {
-                        "This app has permission to show full-screen intents. " +
-                            "On Android 14+, this is only auto-granted to apps with " +
-                            "the CALL_REDIRECTION or DIALER role."
+                        stringResource(R.string.app_fsi_granted_desc)
                     } else {
-                        "This app does not have the USE_FULL_SCREEN_INTENT permission. " +
-                            "Only phone, alarm, and similar critical apps are eligible."
+                        stringResource(R.string.app_fsi_denied_desc)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = textColor.copy(alpha = 0.8f),
@@ -284,15 +280,14 @@ fun PermissionStatusCardFSI(
             } else {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "On Android 13 and below, this permission is automatically " +
-                        "granted to all apps that declare it in the manifest.",
+                    text = stringResource(R.string.app_fsi_below_api34_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = textColor.copy(alpha = 0.8f),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(onClick = onRefresh, modifier = Modifier.fillMaxWidth()) {
-                Text("Refresh Permission Status")
+                Text(stringResource(R.string.app_fsi_refresh))
             }
         }
     }
@@ -308,26 +303,26 @@ fun EligibleUseCasesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Eligible Use Cases",
+                text = stringResource(R.string.app_fsi_eligible_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 14+, USE_FULL_SCREEN_INTENT is only appropriate for:",
+                text = stringResource(R.string.app_fsi_eligible_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
             Spacer(modifier = Modifier.height(6.dp))
 
-            EligibleItem("Phone Calls", "Incoming call notifications that must be answered immediately")
-            EligibleItem("Alarms", "Active alarm notifications that require user interaction")
-            EligibleItem("Emergency Alerts", "Critical safety notifications that need immediate attention")
+            EligibleItem(stringResource(R.string.app_fsi_eligible_phone), stringResource(R.string.app_fsi_eligible_phone_desc))
+            EligibleItem(stringResource(R.string.app_fsi_eligible_alarms), stringResource(R.string.app_fsi_eligible_alarms_desc))
+            EligibleItem(stringResource(R.string.app_fsi_eligible_emergency), stringResource(R.string.app_fsi_eligible_emergency_desc))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Apps that automatically qualify (auto-granted):",
+                text = stringResource(R.string.app_fsi_auto_granted_title),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
@@ -339,9 +334,7 @@ fun EligibleUseCasesCard() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "\u2022 Apps with CALL_REDIRECTION role\n" +
-                            "\u2022 Apps with DIALER role (default phone app)\n" +
-                            "\u2022 Apps installed before Android 14 (grandfathered)",
+                        text = stringResource(R.string.app_fsi_auto_granted_list),
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = Color(0xFF0D47A1),
@@ -393,14 +386,13 @@ fun DemoCardFSI(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Demo: Full-Screen Notification",
+                text = stringResource(R.string.app_fsi_demo_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Send a full-screen notification simulating an incoming call. " +
-                    "This demonstrates the fullScreenIntent pattern used by phone apps.",
+                text = stringResource(R.string.app_fsi_demo_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -426,13 +418,13 @@ fun DemoCardFSI(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Incoming Call",
+                        text = stringResource(R.string.app_fsi_incoming_call),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                     )
                     Text(
-                        text = "+1 (555) 012-3456",
+                        text = "+1 (555) 012-3456", // Demo: sample data
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.8f),
                     )
@@ -451,13 +443,12 @@ fun DemoCardFSI(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (notificationSent) "Send Again" else "Send Full-Screen Notification")
+                Text(if (notificationSent) stringResource(R.string.app_fsi_send_again) else stringResource(R.string.app_fsi_send_notification))
             }
             if (!permissionGranted) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Permission not granted. On a real device, only eligible apps " +
-                        "(phone, alarm) would receive this permission.",
+                    text = stringResource(R.string.app_fsi_not_granted_desc),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -484,7 +475,7 @@ fun WarningCardFSI() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Important Warning",
+                    text = stringResource(R.string.app_fsi_warning_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFB71C1C),
@@ -492,29 +483,20 @@ fun WarningCardFSI() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Improper use of USE_FULL_SCREEN_INTENT can result in:",
+                text = stringResource(R.string.app_fsi_warning_desc),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFFC62828),
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "\u2022 Google Play Store rejection — apps that don't qualify " +
-                    "will be rejected during review\n" +
-                    "\u2022 Permission revoked by the system — users can revoke this " +
-                    "permission in settings\n" +
-                    "\u2022 Poor user experience — full-screen interruptions for " +
-                    "non-critical notifications frustrate users\n" +
-                    "\u2022 On Android 14+, non-eligible apps can still declare the " +
-                    "permission but it will be DENIED by default",
+                text = stringResource(R.string.app_fsi_warning_bullets),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFC62828),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Alternative: Use heads-up notifications (IMPORTANCE_HIGH) " +
-                    "for non-critical alerts that need attention but don't require " +
-                    "taking over the entire screen.",
+                text = stringResource(R.string.app_fsi_alternative),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFFB71C1C),
@@ -533,7 +515,7 @@ fun CodeReferenceCardFSI() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -615,10 +597,10 @@ private fun sendFullScreenNotification(context: Context) {
     if (notificationManager.getNotificationChannel(CHANNEL_ID) == null) {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Full Screen Intent Demo",
+            context.getString(R.string.app_fsi_channel_name),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Demo channel for full-screen intent notifications"
+            description = context.getString(R.string.app_fsi_channel_desc)
         }
         notificationManager.createNotificationChannel(channel)
     }
@@ -637,8 +619,8 @@ private fun sendFullScreenNotification(context: Context) {
     // Build the notification
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(android.R.drawable.ic_menu_call)
-        .setContentTitle("Incoming Call")
-        .setContentText("+1 (555) 012-3456")
+        .setContentTitle(context.getString(R.string.app_fsi_notif_title))
+        .setContentText("+1 (555) 012-3456") // Demo: sample data
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setCategory(NotificationCompat.CATEGORY_CALL)
         .setFullScreenIntent(fullScreenPendingIntent, true)

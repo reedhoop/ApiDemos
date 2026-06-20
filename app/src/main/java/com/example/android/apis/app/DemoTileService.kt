@@ -89,11 +89,11 @@ class DemoTileService : TileService() {
 
         if (isActive) {
             tile.state = Tile.STATE_ACTIVE
-            tile.label = "Smart Light On"
+            tile.label = getString(R.string.app_tile_smart_light_on)
             tile.icon = Icon.createWithResource(this, R.drawable.ic_qs_demo_tile)
         } else {
             tile.state = Tile.STATE_INACTIVE
-            tile.label = "Smart Light Off"
+            tile.label = getString(R.string.app_tile_smart_light_off)
             tile.icon = Icon.createWithResource(this, R.drawable.ic_qs_demo_tile)
         }
         tile.updateTile()

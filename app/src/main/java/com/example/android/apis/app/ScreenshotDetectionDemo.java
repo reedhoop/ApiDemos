@@ -17,6 +17,7 @@
 package com.example.android.apis.app;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 import android.app.Activity;
 import android.os.Build;
@@ -62,12 +63,8 @@ public class ScreenshotDetectionDemo extends Activity {
         mLogView = new TextView(this);
         mLogView.setPadding(32, 32, 32, 32);
         mLogView.setTextSize(16);
-        mLogView.setText("Screenshot Detection Demo (API 34+)\n\n"
-                + "Take a screenshot while this activity is visible.\n"
-                + "On Android 14+, the system will notify this app.\n\n"
-                + "Note: This requires the DETECT_SCREEN_CAPTURE permission "
-                + "which is granted automatically on API 34+.\n\n"
-                + "--- Log ---\n");
+        mLogView.setText(getString(R.string.app_screenshot_detection_demo_info)
+                + "\n--- Log ---\n");
 
         scrollView.addView(mLogView);
         setContentView(scrollView);

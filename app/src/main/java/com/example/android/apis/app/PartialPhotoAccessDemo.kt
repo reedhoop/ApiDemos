@@ -76,6 +76,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 14+ (API 34) partial photo access feature.
@@ -133,12 +135,12 @@ fun PartialPhotoAccessDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Partial Photo Access") },
+                title = { Text(stringResource(R.string.app_partial_photo_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -244,18 +246,14 @@ fun OverviewCardPartial() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Partial Photo Access (API 34+)",
+                    text = stringResource(R.string.app_partial_photo_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 14, users can grant access to only SELECTED " +
-                    "photos and videos instead of their entire library. When a user chooses " +
-                    "\"Select photos and videos\" in the permission dialog, your app receives " +
-                    "READ_MEDIA_VISUAL_USER_SELECTED instead of READ_MEDIA_IMAGES/VIDEO. " +
-                    "Your app must handle this partial access gracefully.",
+                text = stringResource(R.string.app_partial_photo_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -268,19 +266,19 @@ fun AccessLevelCard(accessLevel: PhotoAccessLevel) {
     val (icon, text, color, bgColor) = when (accessLevel) {
         PhotoAccessLevel.FULL_ACCESS -> tuple4(
             Icons.Filled.CheckCircle,
-            "Full Access",
+            stringResource(R.string.app_partial_photo_full_access),
             Color(0xFF2E7D32),
             Color(0xFFE8F5E9),
         )
         PhotoAccessLevel.PARTIAL_ACCESS -> tuple4(
             Icons.Filled.Collections,
-            "Partial Access",
+            stringResource(R.string.app_partial_photo_partial_access),
             Color(0xFFE65100),
             Color(0xFFFFF3E0),
         )
         PhotoAccessLevel.NO_ACCESS -> tuple4(
             Icons.Filled.Info,
-            "No Access",
+            stringResource(R.string.app_partial_photo_no_access),
             Color(0xFFC62828),
             Color(0xFFFFEBEE),
         )
@@ -292,7 +290,7 @@ fun AccessLevelCard(accessLevel: PhotoAccessLevel) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Current Access Level",
+                text = stringResource(R.string.app_partial_photo_current_level),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = color,
@@ -316,11 +314,11 @@ fun AccessLevelCard(accessLevel: PhotoAccessLevel) {
                     Text(
                         text = when (accessLevel) {
                             PhotoAccessLevel.FULL_ACCESS ->
-                                "READ_MEDIA_IMAGES is granted — app can access all photos"
+                                stringResource(R.string.app_partial_photo_full_access_desc)
                             PhotoAccessLevel.PARTIAL_ACCESS ->
-                                "Only READ_MEDIA_VISUAL_USER_SELECTED is granted — app can access selected photos only"
+                                stringResource(R.string.app_partial_photo_partial_access_desc)
                             PhotoAccessLevel.NO_ACCESS ->
-                                "No photo permissions granted"
+                                stringResource(R.string.app_partial_photo_no_access_desc)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = color.copy(alpha = 0.8f),
@@ -344,21 +342,21 @@ fun PermissionStatusCardPartial(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Permission Status",
+                text = stringResource(R.string.app_partial_photo_perm_status),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             PermissionRowPartial(
-                name = "READ_MEDIA_IMAGES",
-                description = "Full access to all photos (API 33+)",
+                name = "READ_MEDIA_IMAGES", // Demo: permission constant
+                description = stringResource(R.string.app_partial_photo_images_desc),
                 granted = imagesGranted,
             )
             Spacer(modifier = Modifier.height(8.dp))
             PermissionRowPartial(
-                name = "READ_MEDIA_VISUAL_USER_SELECTED",
-                description = "Partial access — user-selected photos only (API 34+)",
+                name = "READ_MEDIA_VISUAL_USER_SELECTED", // Demo: permission constant
+                description = stringResource(R.string.app_partial_photo_visual_desc),
                 granted = visualSelectedGranted,
             )
         }
@@ -395,7 +393,7 @@ fun PermissionRowPartial(name: String, description: String, granted: Boolean) {
             shape = MaterialTheme.shapes.small,
         ) {
             Text(
-                text = if (granted) "Granted" else "Denied",
+                text = if (granted) stringResource(R.string.app_granted) else stringResource(R.string.app_denied),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = if (granted) Color(0xFF2E7D32) else Color(0xFFC62828),
@@ -420,15 +418,13 @@ fun RequestPermissionCardPartial(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Request Permissions",
+                text = stringResource(R.string.app_partial_photo_request_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Request photo access permissions. On Android 14+, the system " +
-                    "will show a dialog allowing users to choose between full access " +
-                    "or selecting specific photos.",
+                text = stringResource(R.string.app_partial_photo_request_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -446,7 +442,7 @@ fun RequestPermissionCardPartial(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Request Full Photo Access")
+                Text(stringResource(R.string.app_partial_photo_request_full))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -463,7 +459,7 @@ fun RequestPermissionCardPartial(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Request Partial Access Only")
+                    Text(stringResource(R.string.app_partial_photo_request_partial))
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -479,7 +475,7 @@ fun RequestPermissionCardPartial(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Re-select Photos")
+                    Text(stringResource(R.string.app_partial_photo_reselect))
                 }
             }
         }
@@ -504,7 +500,7 @@ fun ReSelectFlowCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Re-select Flow",
+                    text = stringResource(R.string.app_partial_photo_reselect_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF0D47A1),
@@ -512,19 +508,13 @@ fun ReSelectFlowCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "When your app has partial access (READ_MEDIA_VISUAL_USER_SELECTED " +
-                    "granted but READ_MEDIA_IMAGES denied), you should provide a way for " +
-                    "users to modify their photo selection. Re-requesting the " +
-                    "READ_MEDIA_IMAGES permission will show the system photo picker, " +
-                    "allowing the user to add or remove photos from their selection.",
+                text = stringResource(R.string.app_partial_photo_reselect_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Best Practice: Show a UI explanation before re-requesting, " +
-                    "so the user understands why you're asking for more photos. " +
-                    "Always respect the user's choice — don't repeatedly prompt.",
+                text = stringResource(R.string.app_partial_photo_reselect_best_practice),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
@@ -551,7 +541,7 @@ fun DetectingAccessCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Detecting Partial vs Full Access",
+                    text = stringResource(R.string.app_partial_photo_detecting_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF4A148C),
@@ -559,14 +549,7 @@ fun DetectingAccessCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "To determine if your app has partial or full access:\n\n" +
-                    "1. Check READ_MEDIA_IMAGES — if granted, you have FULL access\n" +
-                    "2. If READ_MEDIA_IMAGES is denied but READ_MEDIA_VISUAL_USER_SELECTED " +
-                    "is granted, you have PARTIAL access\n" +
-                    "3. If neither is granted, you have NO access\n\n" +
-                    "With partial access, ContentResolver queries will only return " +
-                    "the photos the user selected. You can detect this by comparing " +
-                    "the query result count with what you'd expect from full access.",
+                text = stringResource(R.string.app_partial_photo_detecting_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
@@ -584,7 +567,7 @@ fun CodeReferenceCardPartial() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

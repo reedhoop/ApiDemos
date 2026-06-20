@@ -46,7 +46,7 @@ public class FragmentArguments extends Activity {
         if (savedInstanceState == null) {
             // First-time init; create fragment to embed in activity.
             FragmentTransaction ft = getFragmentManager().beginTransaction();
-            Fragment newFragment = MyFragment.newInstance("From Arguments");
+            Fragment newFragment = MyFragment.newInstance(getString(R.string.app_fragment_arguments_from_arguments));
             ft.add(R.id.created, newFragment);
             ft.commit();
         }
@@ -103,7 +103,7 @@ public class FragmentArguments extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.hello_world, container, false);
             View tv = v.findViewById(R.id.text);
-            ((TextView)tv).setText(mLabel != null ? mLabel : "(no label)");
+            ((TextView)tv).setText(mLabel != null ? mLabel : getString(R.string.app_fragment_arguments_no_label));
             tv.setBackgroundDrawable(getResources().getDrawable(android.R.drawable.gallery_thumb));
             return v;
         }

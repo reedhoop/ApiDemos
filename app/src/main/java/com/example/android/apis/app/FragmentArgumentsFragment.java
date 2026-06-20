@@ -36,9 +36,9 @@ public class FragmentArgumentsFragment extends Fragment {
         if (savedInstanceState == null) {
             // First-time init; create fragment to embed in activity.
             FragmentTransaction ft = getChildFragmentManager().beginTransaction();
-            Fragment newFragment = FragmentArguments.MyFragment.newInstance("From Arguments 1");
+            Fragment newFragment = FragmentArguments.MyFragment.newInstance(getString(R.string.app_fragment_arguments_from_arguments_1));
             ft.add(R.id.created1, newFragment);
-            newFragment = FragmentArguments.MyFragment.newInstance("From Arguments 2");
+            newFragment = FragmentArguments.MyFragment.newInstance(getString(R.string.app_fragment_arguments_from_arguments_2));
             ft.add(R.id.created2, newFragment);
             ft.commit();
         }

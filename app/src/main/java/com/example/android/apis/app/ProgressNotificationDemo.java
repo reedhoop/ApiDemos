@@ -71,18 +71,14 @@ public class ProgressNotificationDemo extends Activity {
         TextView header = new TextView(this);
         header.setTextSize(20);
         header.setPadding(0, 0, 0, 16);
-        header.setText("Progress Notification Demo");
+        header.setText(getString(R.string.app_progress_notification_demo_title));
         layout.addView(header);
 
         // Info
         TextView info = new TextView(this);
         info.setTextSize(14);
         info.setPadding(0, 0, 0, 24);
-        info.setText("Android 16: Notification.ProgressStyle\n"
-                + "  - Segment-based progress visualization\n"
-                + "  - Milestone markers\n"
-                + "  - Ideal for rideshare, delivery, navigation\n\n"
-                + "Pre-Android 16: Falls back to setProgress()\n");
+        info.setText(getString(R.string.app_progress_notification_demo_info));
         layout.addView(info);
 
         // Create notification channel
@@ -91,25 +87,25 @@ public class ProgressNotificationDemo extends Activity {
 
         // Progress notification button
         Button btn = new Button(this);
-        btn.setText("Show Progress Notification");
+        btn.setText(getString(R.string.app_progress_notification_show));
         btn.setOnClickListener(v -> showProgressNotification());
         layout.addView(btn);
 
         // Update progress button
         Button updateBtn = new Button(this);
-        updateBtn.setText("Update Progress (+20%)");
+        updateBtn.setText(getString(R.string.app_progress_notification_update));
         updateBtn.setOnClickListener(v -> updateProgress());
         layout.addView(updateBtn);
 
         // Indeterminate progress button
         Button indetBtn = new Button(this);
-        indetBtn.setText("Show Indeterminate Progress");
+        indetBtn.setText(getString(R.string.app_progress_notification_indeterminate));
         indetBtn.setOnClickListener(v -> showIndeterminateProgress());
         layout.addView(indetBtn);
 
         // Cancel notification button
         Button cancelBtn = new Button(this);
-        cancelBtn.setText("Cancel Notification");
+        cancelBtn.setText(getString(R.string.app_progress_notification_cancel));
         cancelBtn.setOnClickListener(v -> mNotificationManager.cancel(NOTIFICATION_ID));
         layout.addView(cancelBtn);
 
@@ -121,9 +117,9 @@ public class ProgressNotificationDemo extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    "Progress Demo",
+                    getString(R.string.app_progress_notification_channel_name),
                     NotificationManager.IMPORTANCE_LOW);
-            channel.setDescription("Demo channel for progress notifications");
+            channel.setDescription(getString(R.string.app_progress_notification_channel_desc));
             mNotificationManager.createNotificationChannel(channel);
         }
     }
@@ -143,8 +139,8 @@ public class ProgressNotificationDemo extends Activity {
     private void showIndeterminateProgress() {
         Notification.Builder builder = new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.stat_sample)
-                .setContentTitle("Uploading...")
-                .setContentText("Please wait")
+                .setContentTitle(getString(R.string.app_progress_notification_uploading))
+                .setContentText(getString(R.string.app_progress_notification_please_wait))
                 .setProgress(0, 0, true); // Indeterminate
 
         mNotificationManager.notify(NOTIFICATION_ID, builder.build());
@@ -153,8 +149,8 @@ public class ProgressNotificationDemo extends Activity {
     private Notification buildProgressNotification(int progress) {
         Notification.Builder builder = new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.stat_sample)
-                .setContentTitle("Delivery in progress")
-                .setContentText("Your order is on its way")
+                .setContentTitle(getString(R.string.app_progress_notification_delivery_in_progress))
+                .setContentText(getString(R.string.app_progress_notification_on_its_way))
                 .setProgress(100, progress, false);
 
         // On Android 16+, we could use ProgressStyle for a richer visualization.
@@ -176,8 +172,8 @@ public class ProgressNotificationDemo extends Activity {
         // builder.setStyle(progressStyle);
 
         if (progress >= 100) {
-            builder.setContentTitle("Delivered!")
-                    .setContentText("Your order has been delivered")
+            builder.setContentTitle(getString(R.string.app_progress_notification_delivered))
+                    .setContentText(getString(R.string.app_progress_notification_has_been_delivered))
                     .setProgress(0, 0, false);
         }
 

@@ -21,9 +21,7 @@ import com.example.android.apis.EdgeToEdgeHelper;
  */
 public class SoftInputModes extends Activity {
     Spinner mResizeMode;
-    final CharSequence[] mResizeModeLabels = new CharSequence[] {
-            "Unspecified", "Resize", "Pan", "Nothing"
-    };
+    CharSequence[] mResizeModeLabels;
     final int[] mResizeModeValues = new int[] {
             WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED,
             WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
@@ -46,6 +44,14 @@ public class SoftInputModes extends Activity {
         // view layout definition, which is being set here as
         // the content of our screen.
         setContentView(R.layout.soft_input_modes);
+
+        // Initialize resize mode labels from resources
+        mResizeModeLabels = new CharSequence[] {
+                getText(R.string.app_soft_input_mode_unspecified),
+                getText(R.string.app_soft_input_mode_resize),
+                getText(R.string.app_soft_input_mode_pan),
+                getText(R.string.app_soft_input_mode_nothing)
+        };
 
         // Enable edge-to-edge: content draws behind system bars
         EdgeToEdgeHelper.enable(this);

@@ -80,12 +80,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 13+ (API 33) POST_NOTIFICATIONS runtime permission
@@ -155,12 +157,12 @@ fun NotificationPermissionDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Notification Permission") },
+                title = { Text(stringResource(R.string.app_notification_permission_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -203,7 +205,7 @@ fun NotificationPermissionDemoScreen(onBack: () -> Unit) {
                     enabled = permissionGranted,
                     onSend = {
                         sendTestNotification(context)
-                        Toast.makeText(context, "Notification sent!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.app_notification_permission_sent_toast), Toast.LENGTH_SHORT).show()
                     },
                 )
             }
@@ -267,7 +269,7 @@ fun PermissionStatusCard(granted: Boolean) {
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text(
-                    text = if (granted) "Permission Granted" else "Permission Denied",
+                    text = if (granted) stringResource(R.string.app_notification_permission_granted) else stringResource(R.string.app_notification_permission_denied),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = if (granted) Color(0xFF2E7D32) else Color(0xFFC62828),
@@ -275,11 +277,11 @@ fun PermissionStatusCard(granted: Boolean) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = if (granted) {
-                        "POST_NOTIFICATIONS permission is granted. You can send notifications."
+                        stringResource(R.string.app_notification_permission_granted_desc)
                     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        "POST_NOTIFICATIONS permission is required on Android 13+ to show notifications."
+                        stringResource(R.string.app_notification_permission_required_desc)
                     } else {
-                        "On Android 12 and below, no runtime permission is needed."
+                        stringResource(R.string.app_notification_permission_not_required_desc)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -313,16 +315,14 @@ fun RequestPermissionCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Request Permission",
+                    text = stringResource(R.string.app_notification_permission_request_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 13 (API 33) and above, apps must request the " +
-                    "POST_NOTIFICATIONS runtime permission before posting notifications. " +
-                    "On earlier versions, notifications work without a runtime permission.",
+                text = stringResource(R.string.app_notification_permission_request_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -334,7 +334,7 @@ fun RequestPermissionCard(
                     enabled = !granted,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(if (granted) "Permission Already Granted" else "Request POST_NOTIFICATIONS")
+                    Text(if (granted) stringResource(R.string.app_notification_permission_already_granted) else stringResource(R.string.app_notification_permission_request_button))
                 }
             } else {
                 FilledTonalButton(
@@ -342,7 +342,7 @@ fun RequestPermissionCard(
                     enabled = false,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Not required below Android 13")
+                    Text(stringResource(R.string.app_notification_permission_not_required))
                 }
             }
 
@@ -371,9 +371,7 @@ fun RequestPermissionCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "shouldShowRequestPermissionRationale() = true\n" +
-                                    "The user previously denied the permission. " +
-                                    "Explain why notifications are needed before asking again.",
+                                text = stringResource(R.string.app_notification_permission_rationale),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color(0xFF5D4037),
                             )
@@ -407,9 +405,7 @@ fun RequestPermissionCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Permission permanently denied. The user selected " +
-                                    "\"Don't ask again\". You must direct them to Settings " +
-                                    "to re-enable notifications.",
+                                text = stringResource(R.string.app_notification_permission_permanently_denied),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color(0xFFB71C1C),
                             )
@@ -440,16 +436,14 @@ fun SendNotificationCard(enabled: Boolean, onSend: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Send Test Notification",
+                    text = stringResource(R.string.app_notification_permission_send_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Simulate a food delivery notification. This will post a " +
-                    "notification to the \"order_updates\" channel with a realistic " +
-                    "order tracking message.",
+                text = stringResource(R.string.app_notification_permission_send_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -474,12 +468,12 @@ fun SendNotificationCard(enabled: Boolean, onSend: () -> Unit) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Order Update",
+                            text = stringResource(R.string.app_notification_permission_order_update),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            text = "Your pizza is on the way! \uD83C\uDF55 Estimated delivery: 15 min",
+                            text = stringResource(R.string.app_notification_permission_order_message),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -499,7 +493,7 @@ fun SendNotificationCard(enabled: Boolean, onSend: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (enabled) "Send Notification" else "Grant Permission First")
+                Text(if (enabled) stringResource(R.string.app_notification_permission_send_button) else stringResource(R.string.app_notification_permission_grant_first))
             }
         }
     }
@@ -516,7 +510,7 @@ fun ChannelInfoCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Notification Channel",
+                text = stringResource(R.string.app_notification_perm_channel_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -526,8 +520,7 @@ fun ChannelInfoCard() {
             ChannelInfoRow("Required Since", "Android 8.0 (API 26)")
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Notification channels are required on API 26+. They let users " +
-                    "customize notification behavior per channel in system settings.",
+                text = stringResource(R.string.app_notification_perm_channel_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -575,16 +568,14 @@ fun SettingsRedirectCard(onOpenSettings: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Notification Settings",
+                    text = stringResource(R.string.app_notification_perm_settings_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Open the system notification settings for this app. " +
-                    "Use this when the user has permanently denied the permission " +
-                    "and you need to direct them to re-enable notifications manually.",
+                text = stringResource(R.string.app_notification_perm_settings_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -599,7 +590,7 @@ fun SettingsRedirectCard(onOpenSettings: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Open App Notification Settings")
+                Text(stringResource(R.string.app_notification_perm_open_settings))
             }
         }
     }
@@ -616,7 +607,7 @@ fun CodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -680,10 +671,10 @@ private fun sendTestNotification(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val channel = NotificationChannel(
             channelId,
-            "Order Updates",
+            context.getString(R.string.app_notification_perm_channel_name),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = "Notifications for food delivery order updates"
+            description = context.getString(R.string.app_notification_perm_channel_desc_text)
         }
         notificationManager.createNotificationChannel(channel)
     }
@@ -691,8 +682,8 @@ private fun sendTestNotification(context: Context) {
     // Build and send notification
     val notification = NotificationCompat.Builder(context, channelId)
         .setSmallIcon(android.R.drawable.ic_dialog_info)
-        .setContentTitle("Order Update")
-        .setContentText("Your pizza is on the way! \uD83C\uDF55 Estimated delivery: 15 min")
+        .setContentTitle(context.getString(R.string.app_notification_permission_order_update))
+        .setContentText(context.getString(R.string.app_notification_permission_order_message))
         .setPriority(NotificationCompat.PRIORITY_DEFAULT)
         .setAutoCancel(true)
         .build()

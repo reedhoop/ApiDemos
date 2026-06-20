@@ -59,6 +59,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 16 Embedded Photo Picker.
@@ -92,12 +94,12 @@ fun EmbeddedPhotoPickerDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Embedded Photo Picker") },
+                title = { Text(stringResource(R.string.app_embedded_picker_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -153,17 +155,14 @@ fun EmbeddedPickerOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Embedded Photo Picker (Android 16)",
+                    text = stringResource(R.string.app_embedded_picker_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 16 introduces an embedded Photo Picker that can be placed " +
-                    "directly within your app's view hierarchy. Unlike the full-screen " +
-                    "Photo Picker, this version provides a seamless in-app experience " +
-                    "without context switching.",
+                text = stringResource(R.string.app_embedded_picker_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -175,8 +174,7 @@ fun EmbeddedPickerOverviewCard() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Note: The embedded Photo Picker API requires Android 16+ " +
-                        "(API 36+) device. Uses android.widget.photopicker package.",
+                    text = stringResource(R.string.app_embedded_picker_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF5D4037),
                     modifier = Modifier.padding(8.dp),
@@ -204,7 +202,7 @@ fun PickerComparisonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Full-Screen vs Embedded Photo Picker",
+                    text = stringResource(R.string.app_embedded_picker_comparison_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF0D47A1),
@@ -221,7 +219,7 @@ fun PickerComparisonCard() {
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = "Full-Screen",
+                        text = stringResource(R.string.app_embedded_picker_full_screen),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF0D47A1),
@@ -230,10 +228,10 @@ fun PickerComparisonCard() {
                 }
             }
             Spacer(modifier = Modifier.height(4.dp))
-            ComparisonItem("Opens as a separate full-screen activity")
-            ComparisonItem("System-provided UI, consistent across apps")
-            ComparisonItem("User leaves your app context")
-            ComparisonItem("Uses ActivityResultContracts.PickVisualMedia")
+            ComparisonItem(stringResource(R.string.app_embedded_picker_fs_opens_separate))
+            ComparisonItem(stringResource(R.string.app_embedded_picker_fs_system_ui))
+            ComparisonItem(stringResource(R.string.app_embedded_picker_fs_leaves_context))
+            ComparisonItem("Uses ActivityResultContracts.PickVisualMedia") // Demo: API identifier
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -246,7 +244,7 @@ fun PickerComparisonCard() {
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = "Embedded",
+                        text = stringResource(R.string.app_embedded_picker_embedded),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2E7D32),
@@ -255,10 +253,10 @@ fun PickerComparisonCard() {
                 }
             }
             Spacer(modifier = Modifier.height(4.dp))
-            ComparisonItem("Embedded within your app's view hierarchy")
-            ComparisonItem("Customizable layout and integration")
-            ComparisonItem("No context switching for the user")
-            ComparisonItem("Uses PhotoPickerView and PhotoPickerSession")
+            ComparisonItem(stringResource(R.string.app_embedded_picker_em_in_hierarchy))
+            ComparisonItem(stringResource(R.string.app_embedded_picker_em_customizable))
+            ComparisonItem(stringResource(R.string.app_embedded_picker_em_no_switching))
+            ComparisonItem("Uses PhotoPickerView and PhotoPickerSession") // Demo: API identifier
         }
     }
 }
@@ -300,7 +298,7 @@ fun ApiClassesCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "API Class Structure",
+                    text = stringResource(R.string.app_embedded_picker_api_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF2E7D32),
@@ -310,19 +308,17 @@ fun ApiClassesCard() {
 
             // PhotoPickerView
             ApiClassEntry(
-                name = "PhotoPickerView",
-                pkg = "android.widget.photopicker",
-                description = "A View component that can be embedded in your layout. " +
-                    "Displays the photo picker UI within your app's view hierarchy.",
+                name = "PhotoPickerView", // Demo: API class name
+                pkg = "android.widget.photopicker", // Demo: package identifier
+                description = stringResource(R.string.app_embedded_picker_ppv_desc),
             )
             Spacer(modifier = Modifier.height(8.dp))
 
             // PhotoPickerSession
             ApiClassEntry(
-                name = "PhotoPickerSession",
-                pkg = "android.widget.photopicker",
-                description = "Manages the photo picker session lifecycle. Handles " +
-                    "user selections, pagination, and result delivery.",
+                name = "PhotoPickerSession", // Demo: API class name
+                pkg = "android.widget.photopicker", // Demo: package identifier
+                description = stringResource(R.string.app_embedded_picker_pps_desc),
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -398,18 +394,18 @@ fun EmbeddedPickerBenefitsCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Benefits of Embedded Photo Picker",
+                    text = stringResource(R.string.app_embedded_picker_benefits_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF4A148C),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            BenefitEntry("Better App Integration", "Picker is part of your app's UI flow")
-            BenefitEntry("No Context Switching", "Users stay within your app experience")
-            BenefitEntry("Customizable Layout", "Control size, position, and surrounding UI")
-            BenefitEntry("Privacy Preserved", "Same privacy guarantees as full-screen picker")
-            BenefitEntry("Consistent UX", "System-provided UI ensures consistency")
+            BenefitEntry(stringResource(R.string.app_embedded_picker_benefit_integration), stringResource(R.string.app_embedded_picker_benefit_integration_desc))
+            BenefitEntry(stringResource(R.string.app_embedded_picker_benefit_no_switching), stringResource(R.string.app_embedded_picker_benefit_no_switching_desc))
+            BenefitEntry(stringResource(R.string.app_embedded_picker_benefit_customizable), stringResource(R.string.app_embedded_picker_benefit_customizable_desc))
+            BenefitEntry(stringResource(R.string.app_embedded_picker_benefit_privacy), stringResource(R.string.app_embedded_picker_benefit_privacy_desc))
+            BenefitEntry(stringResource(R.string.app_embedded_picker_benefit_consistent), stringResource(R.string.app_embedded_picker_benefit_consistent_desc))
         }
     }
 }
@@ -449,7 +445,7 @@ fun EmbeddedPickerCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

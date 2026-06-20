@@ -41,7 +41,7 @@ public class FinishAffinity extends Activity {
         EdgeToEdgeHelper.enable(this);
 
         mNesting = getIntent().getIntExtra("nesting", 1);
-        ((TextView)findViewById(R.id.seq)).setText("Current nesting: " + mNesting);
+        ((TextView)findViewById(R.id.seq)).setText(getString(R.string.app_finish_affinity_current_nesting, mNesting));
 
         // Watch for button clicks.
         Button button = (Button)findViewById(R.id.nest);

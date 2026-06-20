@@ -86,7 +86,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
             speakButton.setOnClickListener(this);
         } else {
             speakButton.setEnabled(false);
-            speakButton.setText("Recognizer not present");
+            speakButton.setText(R.string.app_voice_recognition_not_present);
         }
 
         // Most of the applications do not have to handle the voice settings. If the application
@@ -114,7 +114,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
         intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getClass().getPackage().getName());
 
         // Display an hint to the user about what they should say.
-        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speech recognition demo");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speech recognition demo"); // Demo: API parameter
 
         // Given an hint to the recognizer about what the user is going to say
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
@@ -127,7 +127,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
         // Specify the recognition language. This parameter has to be specified only if the
         // recognition has to be done in a specific language and not the default one (i.e., the
         // system locale). Most of the applications do not have to set this parameter.
-        if (!mSupportedLanguageView.getSelectedItem().toString().equals("Default")) {
+        if (!mSupportedLanguageView.getSelectedItem().toString().equals(getString(R.string.app_voice_recognition_default))) {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,
                     mSupportedLanguageView.getSelectedItem().toString());
         }
@@ -159,7 +159,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
 
     private void updateSupportedLanguages(List<String> languages) {
         // We add "Default" at the beginning of the list to simulate default language.
-        languages.add(0, "Default");
+        languages.add(0, getString(R.string.app_voice_recognition_default));
 
         SpinnerAdapter adapter = new ArrayAdapter<CharSequence>(this,
                 android.R.layout.simple_spinner_item, languages.toArray(
@@ -190,7 +190,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
                 mHandler.post(new Runnable() {
                     @Override
                     public void run() {
-                        showToast("Error code:" + getResultCode());
+                        showToast(getString(R.string.app_voice_recognition_error_code, getResultCode()));
                     }
                 });
             }
@@ -199,7 +199,7 @@ public class VoiceRecognition extends Activity implements OnClickListener {
                 mHandler.post(new Runnable() {
                     @Override
                     public void run() {
-                        showToast("No extra");
+                        showToast(getString(R.string.app_voice_recognition_no_extra));
                     }
                 });
             }

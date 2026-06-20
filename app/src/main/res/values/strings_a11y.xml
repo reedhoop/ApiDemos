@@ -132,4 +132,9 @@
     <string name="views_alert_dialog_password_hint">Password</string>
     <string name="views_animation_password_hint">Password</string>
 
+    <!-- ===== Phase 12c: New Kotlin Demo contentDescription ===== -->
+    <string name="app_photo_picker_profile_photo_cd">Profile photo</string>
+    <string name="app_photo_picker_change_photo_cd">Change photo</string>
+    <string name="app_photo_picker_remove_cd">Remove</string>
+
 </resources>

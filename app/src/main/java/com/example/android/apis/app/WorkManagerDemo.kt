@@ -63,6 +63,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.compose.ui.unit.dp
 import androidx.work.Constraints
 import androidx.work.Data
@@ -127,12 +129,12 @@ fun WorkManagerDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("WorkManager") },
+                title = { Text(stringResource(R.string.app_wm_demo_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -236,32 +238,30 @@ private fun WmOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is WorkManager?",
+                    text = stringResource(R.string.app_wm_what_is),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "WorkManager is the recommended solution for deferrable, " +
-                    "guaranteed background work in Android. It is part of Jetpack " +
-                    "and provides a unified API that works across all Android versions.",
+                text = stringResource(R.string.app_wm_what_is_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key characteristics:",
+                text = stringResource(R.string.app_wm_key_characteristics),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "\u2022 Deferrable \u2014 work doesn't need to run immediately\n" +
-                    "\u2022 Guaranteed \u2014 work will run even if app exits or device restarts\n" +
-                    "\u2022 Backward compatible \u2014 uses JobScheduler on API 23+, AlarmManager + BroadcastReceiver on older\n" +
-                    "\u2022 Lifecycle-aware \u2014 respects app and OS lifecycle\n" +
-                    "\u2022 Constraint-aware \u2014 only runs when conditions are met",
+                text = stringResource(R.string.app_wm_char_deferrable) + "\n" +
+                    stringResource(R.string.app_wm_char_guaranteed) + "\n" +
+                    stringResource(R.string.app_wm_char_compatible) + "\n" +
+                    stringResource(R.string.app_wm_char_lifecycle) + "\n" +
+                    stringResource(R.string.app_wm_char_constraint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -279,15 +279,15 @@ private fun WmComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "WorkManager vs Alternatives",
+                text = stringResource(R.string.app_wm_vs_alternatives),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            WmComparisonRow("JobScheduler", "API 21+", "Deprecated for most use cases")
-            WmComparisonRow("AlarmManager", "All", "Only for exact alarms, not guaranteed")
-            WmComparisonRow("Firebase JobDispatcher", "With Play Services", "Deprecated, use WorkManager")
-            WmComparisonRow("WorkManager", "API 14+", "Recommended for deferrable background work")
+            WmComparisonRow("JobScheduler", "API 21+", "Deprecated for most use cases") // Demo: technical identifier
+            WmComparisonRow("AlarmManager", "All", "Only for exact alarms, not guaranteed") // Demo: technical identifier
+            WmComparisonRow("Firebase JobDispatcher", "With Play Services", "Deprecated, use WorkManager") // Demo: technical identifier
+            WmComparisonRow("WorkManager", "API 14+", "Recommended for deferrable background work") // Demo: technical identifier
         }
     }
 }
@@ -338,15 +338,14 @@ private fun OneTimeWorkCard(workStatus: String, onEnqueue: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "OneTime Work Request",
+                    text = stringResource(R.string.app_wm_onetime_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Trigger a OneTimeWorkRequest to simulate image compression. " +
-                    "The worker will run for ~2 seconds and report its status.",
+                text = stringResource(R.string.app_wm_onetime_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -363,7 +362,7 @@ private fun OneTimeWorkCard(workStatus: String, onEnqueue: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Compress Image")
+                Text(stringResource(R.string.app_wm_compress_image))
             }
         }
     }
@@ -407,19 +406,19 @@ private fun WorkStatusCard(status: String) {
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = "Work Status: $status",
+                    text = stringResource(R.string.app_wm_work_status, status),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     text = when (status) {
-                        "ENQUEUED" -> "Work is waiting for conditions to be met"
-                        "RUNNING" -> "Work is currently being executed"
-                        "SUCCEEDED" -> "Work completed successfully"
-                        "FAILED" -> "Work failed and will not retry"
-                        "CANCELLED" -> "Work was explicitly cancelled"
-                        "BLOCKED" -> "Work is blocked by prerequisite work"
-                        else -> "No work has been enqueued yet"
+                        "ENQUEUED" -> stringResource(R.string.app_wm_status_enqueued) // Demo: WorkInfo.State
+                        "RUNNING" -> stringResource(R.string.app_wm_status_running) // Demo: WorkInfo.State
+                        "SUCCEEDED" -> stringResource(R.string.app_wm_status_succeeded) // Demo: WorkInfo.State
+                        "FAILED" -> stringResource(R.string.app_wm_status_failed) // Demo: WorkInfo.State
+                        "CANCELLED" -> stringResource(R.string.app_wm_status_cancelled) // Demo: WorkInfo.State
+                        "BLOCKED" -> stringResource(R.string.app_wm_status_blocked) // Demo: WorkInfo.State
+                        else -> stringResource(R.string.app_wm_status_idle)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -439,21 +438,21 @@ private fun ConstraintsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Work Constraints",
+                text = stringResource(R.string.app_wm_constraints),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Constraints ensure work only runs when conditions are met:",
+                text = stringResource(R.string.app_wm_constraints_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            ConstraintRow("Network", "CONNECTED, METERED, UNMETERED, NOT_REQUIRED")
-            ConstraintRow("Battery", "NOT_LOW \u2014 device not in low battery")
-            ConstraintRow("Storage", "NOT_LOW \u2014 storage not low")
-            ConstraintRow("Charging", "REQUIRES_CHARGING \u2014 device is charging")
+            ConstraintRow("Network", "CONNECTED, METERED, UNMETERED, NOT_REQUIRED") // Demo: constraint names
+            ConstraintRow("Battery", "NOT_LOW \u2014 device not in low battery") // Demo: constraint name
+            ConstraintRow("Storage", "NOT_LOW \u2014 storage not low") // Demo: constraint name
+            ConstraintRow("Charging", "REQUIRES_CHARGING \u2014 device is charging") // Demo: constraint name
         }
     }
 }
@@ -488,22 +487,22 @@ private fun WmWhenToUseCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "When to Use What?",
+                text = stringResource(R.string.app_wm_when_to_use),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             WmWhenToUseRow(
-                "WorkManager",
-                "Deferrable, guaranteed work (uploads, syncs, compression)",
+                "WorkManager", // Demo: class name
+                stringResource(R.string.app_wm_use_workmanager_desc),
             )
             WmWhenToUseRow(
-                "Foreground Service",
-                "User-visible work that needs immediate execution (music, navigation)",
+                "Foreground Service", // Demo: class name
+                stringResource(R.string.app_wm_use_foreground_desc),
             )
             WmWhenToUseRow(
-                "AlarmManager",
-                "Exact timing needed (alarms, calendars) \u2014 use SCHEDULE_EXACT_ALARM",
+                "AlarmManager", // Demo: class name
+                stringResource(R.string.app_wm_use_alarm_desc),
             )
         }
     }

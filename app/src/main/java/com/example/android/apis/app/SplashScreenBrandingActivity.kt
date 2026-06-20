@@ -51,6 +51,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 /**
@@ -95,12 +97,12 @@ fun BrandingSplashContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Branding Splash") },
+                title = { Text(stringResource(R.string.app_splash_branding_title_bar)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -125,15 +127,13 @@ fun BrandingSplashContent(
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "Branding Splash Dismissed!",
+                text = stringResource(R.string.app_splash_branding_dismissed),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "The splash screen displayed a branding image at the " +
-                    "bottom of the screen, below the centered icon. This is " +
-                    "useful for showing company logos or app identifiers.",
+                text = stringResource(R.string.app_splash_branding_explanation),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -161,7 +161,7 @@ fun BrandingSplashContent(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "Configuration",
+                            text = stringResource(R.string.app_splash_configuration),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
@@ -169,11 +169,7 @@ fun BrandingSplashContent(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Theme: Theme.SplashScreenDemo.Branding\n" +
-                            "• Background: Teal (#004D40)\n" +
-                            "• Icon: Custom Android robot vector\n" +
-                            "• Branding: \"ALIDEMOS\" text vector\n" +
-                            "• Animation: None (instant dismiss)",
+                        text = stringResource(R.string.app_splash_branding_config), // Demo: contains Theme.SplashScreenDemo.Branding, #004D40
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -193,27 +189,20 @@ fun BrandingSplashContent(
                     modifier = Modifier.padding(16.dp),
                 ) {
                     Text(
-                        text = "About Branding Image",
+                        text = stringResource(R.string.app_splash_about_branding),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "The windowSplashScreenBrandingImage attribute " +
-                            "accepts a drawable that is displayed at the bottom " +
-                            "of the splash screen. On Android 12+, the branding " +
-                            "area has a maximum height of 80dp. The image is " +
-                            "centered horizontally within the branding area.",
+                        text = stringResource(R.string.app_splash_branding_image_desc), // Demo: contains windowSplashScreenBrandingImage
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Note: The branding image is only visible on " +
-                            "Android 12+ (API 31). On earlier versions, the " +
-                            "core-splashscreen compat library does not render " +
-                            "the branding area.",
+                        text = stringResource(R.string.app_splash_branding_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outline,
                     )
@@ -222,8 +211,12 @@ fun BrandingSplashContent(
 
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "API Level: ${Build.VERSION.SDK_INT} " +
-                    "(Branding ${if (Build.VERSION.SDK_INT >= 31) "supported" else "not supported"})",
+                text = stringResource(
+                    R.string.app_splash_branding_api_level,
+                    Build.VERSION.SDK_INT,
+                    if (Build.VERSION.SDK_INT >= 31) stringResource(R.string.app_splash_supported)
+                    else stringResource(R.string.app_splash_not_supported)
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )

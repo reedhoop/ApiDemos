@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import com.example.android.apis.R
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -75,6 +76,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -155,12 +157,12 @@ fun ApproximateLocationDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Approximate Location") },
+                title = { Text(stringResource(R.string.app_approx_loc_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -270,17 +272,14 @@ fun LocationOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Location Permission Model",
+                    text = stringResource(R.string.app_approx_loc_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 12 (API 31), users can choose to grant " +
-                    "only approximate location instead of precise location. This gives " +
-                    "users more control over their privacy while still allowing apps to " +
-                    "function with reduced accuracy.",
+                text = stringResource(R.string.app_approx_loc_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -310,13 +309,13 @@ fun LocationOverviewCard() {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "ACCESS_FINE_LOCATION",
+                            text = "ACCESS_FINE_LOCATION", // Demo: permission constant
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF0D47A1),
                         )
                         Text(
-                            text = "~10m accuracy",
+                            text = "~10m accuracy", // Demo: technical label
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF1565C0),
                         )
@@ -341,13 +340,13 @@ fun LocationOverviewCard() {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "ACCESS_COARSE_LOCATION",
+                            text = "ACCESS_COARSE_LOCATION", // Demo: permission constant
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF5D4037),
                         )
                         Text(
-                            text = "~3km accuracy",
+                            text = "~3km accuracy", // Demo: technical label
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFF57F17),
                         )
@@ -372,7 +371,7 @@ fun LocationPermissionStatusCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Current Permission Status",
+                text = stringResource(R.string.app_approx_loc_status_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -435,7 +434,7 @@ fun LocationStatusChip(granted: Boolean) {
         shape = MaterialTheme.shapes.small,
     ) {
         Text(
-            text = if (granted) "Granted" else "Denied",
+            text = if (granted) stringResource(R.string.app_approx_loc_granted) else stringResource(R.string.app_approx_loc_denied),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = if (granted) Color(0xFF2E7D32) else Color(0xFFC62828),
@@ -461,7 +460,7 @@ fun LocationVisualCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Accuracy Comparison",
+                text = stringResource(R.string.app_approx_loc_accuracy_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.fillMaxWidth(),
@@ -498,13 +497,13 @@ fun LocationVisualCard(
                         }
                     }
                     Text(
-                        text = "Precise",
+                        text = stringResource(R.string.app_approx_loc_precise),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = if (fineGranted) Color(0xFF1565C0) else Color(0xFF757575),
                     )
                     Text(
-                        text = "~10m radius",
+                        text = "~10m radius", // Demo: technical label
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -544,13 +543,13 @@ fun LocationVisualCard(
                         }
                     }
                     Text(
-                        text = "Approximate",
+                        text = stringResource(R.string.app_approx_loc_approximate),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = if (coarseGranted) Color(0xFFE65100) else Color(0xFF757575),
                     )
                     Text(
-                        text = "~3km radius",
+                        text = "~3km radius", // Demo: technical label
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -576,15 +575,13 @@ fun LocationRequestCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Request Location Permissions",
+                text = stringResource(R.string.app_approx_loc_request_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 12+, requesting ACCESS_FINE_LOCATION shows the " +
-                    "permission dialog with options for precise or approximate location. " +
-                    "Requesting ACCESS_COARSE_LOCATION only requests approximate location.",
+                text = stringResource(R.string.app_approx_loc_request_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -602,7 +599,7 @@ fun LocationRequestCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (fineGranted) "Fine Location Granted" else "Request Fine Location")
+                Text(if (fineGranted) stringResource(R.string.app_approx_loc_fine_granted) else stringResource(R.string.app_approx_loc_request_fine))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -619,7 +616,7 @@ fun LocationRequestCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (coarseGranted) "Coarse Location Granted" else "Request Coarse Location Only")
+                Text(if (coarseGranted) stringResource(R.string.app_approx_loc_coarse_granted) else stringResource(R.string.app_approx_loc_request_coarse))
             }
         }
     }
@@ -636,15 +633,14 @@ fun UserChoiceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Android 12+ Permission Dialog",
+                text = stringResource(R.string.app_approx_loc_dialog_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "When you request ACCESS_FINE_LOCATION on Android 12+, " +
-                    "the system dialog offers three choices:",
+                text = stringResource(R.string.app_approx_loc_dialog_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -653,8 +649,8 @@ fun UserChoiceCard() {
             // Dialog option 1
             DialogOptionRow(
                 icon = Icons.Filled.GpsFixed,
-                label = "While using the app",
-                description = "Grants both FINE and COARSE location (precise)",
+                label = stringResource(R.string.app_approx_loc_dialog_opt1_label),
+                description = stringResource(R.string.app_approx_loc_dialog_opt1_desc),
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(6.dp))
@@ -662,8 +658,8 @@ fun UserChoiceCard() {
             // Dialog option 2
             DialogOptionRow(
                 icon = Icons.Filled.LocationOn,
-                label = "Approximate",
-                description = "Grants only COARSE location (city-level accuracy)",
+                label = stringResource(R.string.app_approx_loc_dialog_opt2_label),
+                description = stringResource(R.string.app_approx_loc_dialog_opt2_desc),
                 color = Color(0xFFF57F17),
             )
             Spacer(modifier = Modifier.height(6.dp))
@@ -671,8 +667,8 @@ fun UserChoiceCard() {
             // Dialog option 3
             DialogOptionRow(
                 icon = Icons.Filled.LocationOn,
-                label = "Deny",
-                description = "No location permission granted",
+                label = stringResource(R.string.app_approx_loc_dialog_opt3_label),
+                description = stringResource(R.string.app_approx_loc_dialog_opt3_desc),
                 color = Color(0xFFC62828),
             )
         }
@@ -735,17 +731,14 @@ fun UpgradeToPreciseCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Upgrade to Precise Location",
+                text = stringResource(R.string.app_approx_loc_upgrade_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF6A1B9A),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "If the user has granted only approximate location, you can " +
-                    "request an upgrade to precise location by requesting " +
-                    "ACCESS_FINE_LOCATION again. The system will show an " +
-                    "\"Upgrade to precise location\" dialog.",
+                text = stringResource(R.string.app_approx_loc_upgrade_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
@@ -773,8 +766,7 @@ fun UpgradeToPreciseCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "You currently have approximate location. " +
-                                "Tap below to request an upgrade to precise.",
+                            text = stringResource(R.string.app_approx_loc_upgrade_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF4A148C),
                         )
@@ -796,9 +788,9 @@ fun UpgradeToPreciseCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     when {
-                        fineGranted -> "Precise Location Already Granted"
-                        coarseGranted -> "Upgrade to Precise Location"
-                        else -> "Grant Coarse Location First"
+                        fineGranted -> stringResource(R.string.app_approx_loc_upgrade_already)
+                        coarseGranted -> stringResource(R.string.app_approx_loc_upgrade_btn)
+                        else -> stringResource(R.string.app_approx_loc_grant_coarse_first)
                     }
                 )
             }
@@ -817,15 +809,14 @@ fun LocationBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Always request the least precise location your app needs. " +
-                    "If approximate location is sufficient, don't request fine location.",
+                text = stringResource(R.string.app_approx_loc_bp_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -834,8 +825,8 @@ fun LocationBestPracticesCard() {
             // Weather app
             BestPracticeRow(
                 icon = Icons.Filled.WbSunny,
-                appType = "Weather apps",
-                recommendation = "Approximate is sufficient",
+                appType = stringResource(R.string.app_approx_loc_bp_weather),
+                recommendation = stringResource(R.string.app_approx_loc_bp_weather_rec),
                 color = Color(0xFFFFA726),
             )
             Spacer(modifier = Modifier.height(6.dp))
@@ -843,8 +834,8 @@ fun LocationBestPracticesCard() {
             // Navigation app
             BestPracticeRow(
                 icon = Icons.Filled.Navigation,
-                appType = "Navigation apps",
-                recommendation = "Need precise location",
+                appType = stringResource(R.string.app_approx_loc_bp_nav),
+                recommendation = stringResource(R.string.app_approx_loc_bp_nav_rec),
                 color = Color(0xFF42A5F5),
             )
             Spacer(modifier = Modifier.height(6.dp))
@@ -852,8 +843,8 @@ fun LocationBestPracticesCard() {
             // Local search
             BestPracticeRow(
                 icon = Icons.Filled.LocationOn,
-                appType = "Local search",
-                recommendation = "Approximate usually enough",
+                appType = stringResource(R.string.app_approx_loc_bp_search),
+                recommendation = stringResource(R.string.app_approx_loc_bp_search_rec),
                 color = Color(0xFF66BB6A),
             )
         }
@@ -911,7 +902,7 @@ fun LocationCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

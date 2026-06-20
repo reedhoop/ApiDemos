@@ -63,6 +63,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import kotlinx.coroutines.delay
 
@@ -135,12 +137,12 @@ fun AnimatedSplashContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Animated + Keep-On") },
+                title = { Text(stringResource(R.string.app_splash_animated_keep_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -174,7 +176,7 @@ fun AnimatedSplashContent(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Data Loaded Successfully!",
+                            text = stringResource(R.string.app_splash_data_loaded),
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -184,7 +186,7 @@ fun AnimatedSplashContent(
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "Loading Data...",
+                            text = stringResource(R.string.app_splash_loading_data),
                             style = MaterialTheme.typography.headlineMedium,
                         )
                     }
@@ -212,25 +214,20 @@ fun AnimatedSplashContent(
             // Info cards
             InfoCard(
                 icon = Icons.Filled.Animation,
-                title = "Animated Icon",
-                description = "The splash screen used an AnimatedVectorDrawable " +
-                    "that plays an eye-blink animation on the Android robot icon.",
+                title = stringResource(R.string.app_splash_animated_icon_title),
+                description = stringResource(R.string.app_splash_animated_icon_desc),
             )
             Spacer(modifier = Modifier.height(12.dp))
             InfoCard(
                 icon = Icons.Filled.Timer,
-                title = "Keep-On Condition",
-                description = "The splash screen stayed visible while data was " +
-                    "loading using setKeepOnScreenCondition { !isReady }. " +
-                    "This ensures the user doesn't see an empty or loading UI.",
+                title = stringResource(R.string.app_splash_keep_on_title),
+                description = stringResource(R.string.app_splash_keep_on_desc),
             )
             Spacer(modifier = Modifier.height(12.dp))
             InfoCard(
                 icon = Icons.Filled.CloudDownload,
-                title = "Simulated Loading",
-                description = "A 3-second simulated data load was performed. " +
-                    "In a real app, this could be a network request, database " +
-                    "query, or other initialization task.",
+                title = stringResource(R.string.app_splash_simulated_loading_title),
+                description = stringResource(R.string.app_splash_simulated_loading_desc),
             )
         }
     }

@@ -48,7 +48,7 @@ public class ActionBarTabs extends Activity {
     public void onAddTab(View v) {
         final ActionBar bar = getActionBar();
         final int tabCount = bar.getTabCount();
-        final String text = "Tab " + tabCount;
+        final String text = getString(R.string.app_action_bar_tab_number, tabCount);
         bar.addTab(bar.newTab()
                 .setText(text)
                 .setTabListener(new TabListener(new TabContentFragment(text))));
@@ -106,7 +106,7 @@ public class ActionBarTabs extends Activity {
         }
 
         public void onTabReselected(Tab tab, FragmentTransaction ft) {
-            Toast.makeText(ActionBarTabs.this, "Reselected!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ActionBarTabs.this, R.string.app_tab_reselected, Toast.LENGTH_SHORT).show();
         }
 
     }

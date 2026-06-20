@@ -59,11 +59,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.example.android.apis.R
 
 /**
  * Demonstrates Bubble Notifications - floating notifications that
@@ -101,12 +103,12 @@ fun BubbleNotificationDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Bubble Notification") },
+                title = { Text(stringResource(R.string.app_bubble_notification_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -142,7 +144,7 @@ fun BubbleNotificationDemoScreen(onBack: () -> Unit) {
                         sendBubbleNotification(context)
                         Toast.makeText(
                             context,
-                            "Bubble notification sent! Check notification shade.",
+                            context.getString(R.string.app_bubble_sent_toast),
                             Toast.LENGTH_LONG,
                         ).show()
                     },
@@ -176,32 +178,26 @@ private fun BubbleOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What are Bubble Notifications?",
+                    text = stringResource(R.string.app_bubble_what_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Bubbles are a special type of notification that float on top " +
-                    "of other apps, similar to chat heads in messaging apps. They were " +
-                    "introduced in Android 10 (API 29) and expanded in Android 12 (API 31).",
+                text = stringResource(R.string.app_bubble_what_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key characteristics:",
+                text = stringResource(R.string.app_bubble_key_characteristics),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "\u2022 Float on top of other app content\n" +
-                    "\u2022 Expand to show an Activity when tapped\n" +
-                    "\u2022 Collapse to a small icon when dismissed\n" +
-                    "\u2022 Ideal for ongoing conversations or tasks\n" +
-                    "\u2022 Users can choose which apps show bubbles",
+                text = stringResource(R.string.app_bubble_characteristics_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -219,22 +215,22 @@ private fun BubbleRequirementsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Requirements for Bubbles",
+                text = stringResource(R.string.app_bubble_requirements_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "To create a bubble notification, you need:",
+                text = stringResource(R.string.app_bubble_requirements_intro),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            RequirementRow("1", "A Notification with a valid NotificationChannel")
-            RequirementRow("2", "BubbleMetadata with a PendingIntent targeting an Activity")
-            RequirementRow("3", "The target Activity must be resizeable (android:resizeableActivity=\"true\")")
-            RequirementRow("4", "The Activity must support embedding (not launchExclusive)")
-            RequirementRow("5", "A small icon for the collapsed bubble state")
+            RequirementRow("1", stringResource(R.string.app_bubble_req_1))
+            RequirementRow("2", stringResource(R.string.app_bubble_req_2))
+            RequirementRow("3", stringResource(R.string.app_bubble_req_3))
+            RequirementRow("4", stringResource(R.string.app_bubble_req_4))
+            RequirementRow("5", stringResource(R.string.app_bubble_req_5))
         }
     }
 }
@@ -270,33 +266,29 @@ private fun BubblePermissionCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Permission Requirements",
+                text = stringResource(R.string.app_bubble_permission_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "API 29-30 (Android 10-11):",
+                text = stringResource(R.string.app_bubble_permission_29_30),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
-                text = "Bubbles are a developer option. Users must enable " +
-                    "\"Show bubbles\" in Developer Settings. Only the app's own " +
-                    "notifications can be bubbled during development.",
+                text = stringResource(R.string.app_bubble_permission_29_30_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "API 31+ (Android 12+):",
+                text = stringResource(R.string.app_bubble_permission_31_plus),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
-                text = "Bubbles are enabled by default. Users can control which " +
-                    "apps can show bubbles in notification settings. Apps using " +
-                    "the conversation notification style are automatically eligible.",
+                text = stringResource(R.string.app_bubble_permission_31_plus_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -314,19 +306,13 @@ private fun BubbleHowItWorksCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "How Bubbles Work",
+                text = stringResource(R.string.app_bubble_how_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "1. Create a NotificationChannel (required since API 26)\n" +
-                    "2. Create a PendingIntent targeting your bubble Activity\n" +
-                    "3. Create BubbleMetadata with the PendingIntent and icon\n" +
-                    "4. Set BubbleMetadata on your Notification\n" +
-                    "5. Post the notification via NotificationManager\n" +
-                    "6. The system shows the bubble on screen\n" +
-                    "7. User taps to expand, or dismisses to collapse",
+                text = stringResource(R.string.app_bubble_how_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -352,16 +338,14 @@ private fun SendBubbleCard(onSendBubble: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Send Bubble Notification",
+                    text = stringResource(R.string.app_bubble_send_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Send a test bubble notification. The bubble will appear " +
-                    "in the notification shade. On supported devices with bubbles " +
-                    "enabled, it will float on screen as a chat head.",
+                text = stringResource(R.string.app_bubble_send_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -376,7 +360,7 @@ private fun SendBubbleCard(onSendBubble: () -> Unit) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Send Bubble Notification")
+                Text(stringResource(R.string.app_bubble_send_button))
             }
         }
     }
@@ -392,7 +376,7 @@ private fun BubbleCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -473,10 +457,10 @@ private fun sendBubbleNotification(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val channel = NotificationChannel(
             channelId,
-            "Bubble Notifications",
+            context.getString(R.string.app_bubble_channel_name),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Channel for bubble notification demos"
+            description = context.getString(R.string.app_bubble_channel_desc)
         }
         notificationManager.createNotificationChannel(channel)
     }
@@ -502,8 +486,8 @@ private fun sendBubbleNotification(context: Context) {
 
         val notification = Notification.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Bubble Chat")
-            .setContentText("You have a new message!")
+            .setContentTitle(context.getString(R.string.app_bubble_notification_title_text))
+            .setContentText(context.getString(R.string.app_bubble_notification_text))
             .setBubbleMetadata(bubbleData)
             .setCategory(Notification.CATEGORY_MESSAGE)
             .setAutoCancel(true)
@@ -511,6 +495,6 @@ private fun sendBubbleNotification(context: Context) {
 
         NotificationManagerCompat.from(context).notify(notificationId, notification)
     } else {
-        Toast.makeText(context, "Bubbles require Android 10+", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.app_bubble_requires_api29_toast), Toast.LENGTH_SHORT).show()
     }
 }

@@ -70,6 +70,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -127,10 +129,10 @@ fun VulkanDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Vulkan") },
+                title = { Text(stringResource(R.string.app_vulkan_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -143,9 +145,9 @@ fun VulkanDemoScreen(onBack: () -> Unit) {
                 .padding(innerPadding),
         ) {
             TabRow(selectedTabIndex = selectedTab) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Overview") })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Pipeline") })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Comparison") })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text(stringResource(R.string.app_vulkan_tab_overview)) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text(stringResource(R.string.app_vulkan_tab_pipeline)) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text(stringResource(R.string.app_vulkan_tab_comparison)) })
             }
 
             when (selectedTab) {
@@ -166,11 +168,9 @@ fun VulkanOverviewTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("What is Vulkan?", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_vulkan_what_is), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Vulkan is a low-level graphics and compute API that provides\n" +
-                "explicit control over GPU operations. It is the successor to\n" +
-                "OpenGL ES, designed for high-performance applications.",
+                stringResource(R.string.app_vulkan_what_is_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -179,13 +179,13 @@ fun VulkanOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Key Characteristics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_key_characteristics), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    CharacteristicRow("Low-level", "Explicit control over GPU — no hidden driver work")
-                    CharacteristicRow("Multi-threaded", "Record commands from multiple threads simultaneously")
-                    CharacteristicRow("Predictable", "No driver surprises — you control everything")
-                    CharacteristicRow("Cross-platform", "Windows, Linux, Android, Nintendo Switch")
-                    CharacteristicRow("Available", "Since Android 7.0 (API 24)")
+                    CharacteristicRow(stringResource(R.string.app_vulkan_char_low_level), stringResource(R.string.app_vulkan_char_low_level_desc))
+                    CharacteristicRow(stringResource(R.string.app_vulkan_char_multithreaded), stringResource(R.string.app_vulkan_char_multithreaded_desc))
+                    CharacteristicRow(stringResource(R.string.app_vulkan_char_predictable), stringResource(R.string.app_vulkan_char_predictable_desc))
+                    CharacteristicRow(stringResource(R.string.app_vulkan_char_cross_platform), stringResource(R.string.app_vulkan_char_cross_platform_desc))
+                    CharacteristicRow(stringResource(R.string.app_vulkan_char_available), stringResource(R.string.app_vulkan_char_available_desc))
                 }
             }
         }
@@ -193,14 +193,14 @@ fun VulkanOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Vulkan vs OpenGL ES at a Glance", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_glance_comparison), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    GlanceComparisonRow("Control", "Implicit (driver manages)", "Explicit (you manage)")
-                    GlanceComparisonRow("State", "Global state machine", "Stateless — pipeline objects")
-                    GlanceComparisonRow("Threading", "Single-threaded", "Multi-threaded command recording")
-                    GlanceComparisonRow("Error Checking", "Always on (runtime)", "Validation layers (debug only)")
-                    GlanceComparisonRow("Code for Triangle", "~50 lines", "~700 lines")
-                    GlanceComparisonRow("Driver Overhead", "Higher (hidden work)", "Lower (explicit control)")
+                    GlanceComparisonRow("Control", "Implicit (driver manages)", "Explicit (you manage)") // Demo: technical comparison
+                    GlanceComparisonRow("State", "Global state machine", "Stateless — pipeline objects") // Demo: technical comparison
+                    GlanceComparisonRow("Threading", "Single-threaded", "Multi-threaded command recording") // Demo: technical comparison
+                    GlanceComparisonRow("Error Checking", "Always on (runtime)", "Validation layers (debug only)") // Demo: technical comparison
+                    GlanceComparisonRow("Code for Triangle", "~50 lines", "~700 lines") // Demo: technical comparison
+                    GlanceComparisonRow("Driver Overhead", "Higher (hidden work)", "Lower (explicit control)") // Demo: technical comparison
                 }
             }
         }
@@ -208,17 +208,16 @@ fun VulkanOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("When to Use Vulkan?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_when_to_use), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    UseCaseRow("Complex 3D games with many draw calls", true)
-                    UseCaseRow("Applications needing multi-threaded rendering", true)
-                    UseCaseRow("Scenarios requiring predictable performance", true)
-                    UseCaseRow("Simple 2D games or UI rendering", false)
-                    UseCaseRow("Quick prototypes or demos", false)
+                    UseCaseRow(stringResource(R.string.app_vulkan_use_complex_3d), true)
+                    UseCaseRow(stringResource(R.string.app_vulkan_use_multithreaded), true)
+                    UseCaseRow(stringResource(R.string.app_vulkan_use_predictable), true)
+                    UseCaseRow(stringResource(R.string.app_vulkan_use_simple_2d), false)
+                    UseCaseRow(stringResource(R.string.app_vulkan_use_prototypes), false)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "Consider using game engines (Unity, Unreal, Godot) instead\n" +
-                        "of raw Vulkan — they handle the complexity for you.",
+                        stringResource(R.string.app_vulkan_engine_advice),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -280,10 +279,9 @@ fun VulkanPipelineTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Vulkan Rendering Pipeline", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_vulkan_pipeline_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "The Vulkan pipeline requires explicit setup of each stage.\n" +
-                "This is the initialization sequence for a typical Vulkan app.",
+                stringResource(R.string.app_vulkan_pipeline_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -297,7 +295,7 @@ fun VulkanPipelineTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Frame Rendering Loop", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_frame_loop), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Card(
                         shape = RoundedCornerShape(8.dp),
@@ -384,10 +382,9 @@ fun VulkanComparisonTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("API Complexity Comparison", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_vulkan_complexity_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Toggle between APIs to see the difference in code complexity\n" +
-                "for rendering a simple triangle.",
+                stringResource(R.string.app_vulkan_complexity_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -400,14 +397,14 @@ fun VulkanComparisonTab() {
                     onClick = { selectedApi = 0 },
                     shape = SegmentedButtonDefaults.itemShape(0, 2),
                 ) {
-                    Text("OpenGL ES")
+                    Text(stringResource(R.string.app_vulkan_opengl_es))
                 }
                 SegmentedButton(
                     selected = selectedApi == 1,
                     onClick = { selectedApi = 1 },
                     shape = SegmentedButtonDefaults.itemShape(1, 2),
                 ) {
-                    Text("Vulkan")
+                    Text(stringResource(R.string.app_vulkan_vulkan))
                 }
             }
         }
@@ -424,19 +421,17 @@ fun VulkanComparisonTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Lines of Code for a Triangle", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_lines_of_code), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // Visual bar comparison
-                    CodeBarRow("OpenGL ES", 50, 700, Color(0xFF4CAF50))
+                    CodeBarRow("OpenGL ES", 50, 700, Color(0xFF4CAF50)) // Demo: technical comparison
                     Spacer(modifier = Modifier.height(8.dp))
-                    CodeBarRow("Vulkan", 700, 700, Color(0xFFF44336))
+                    CodeBarRow("Vulkan", 700, 700, Color(0xFFF44336)) // Demo: technical comparison
 
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        "Vulkan requires ~14× more code for the simplest example.\n" +
-                        "However, this overhead is amortized in complex applications\n" +
-                        "where Vulkan's explicit control provides significant performance gains.",
+                        stringResource(R.string.app_vulkan_code_overhead),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -447,15 +442,15 @@ fun VulkanComparisonTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Detailed Feature Comparison", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_detailed_comparison), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DetailComparisonRow("Shader Compilation", "Runtime compile", "Pre-compiled SPIR-V")
-                    DetailComparisonRow("Memory Management", "Driver-managed", "Explicit allocation")
-                    DetailComparisonRow("Synchronization", "Implicit (driver)", "Explicit (fences, semaphores)")
-                    DetailComparisonRow("Command Recording", "Immediate mode", "Deferred (command buffers)")
-                    DetailComparisonRow("Error Detection", "Always active", "Validation layers (opt-in)")
-                    DetailComparisonRow("Debugging", "glGetError()", "Debug utils + validation layers")
-                    DetailComparisonRow("Compute Shaders", "Separate API", "Integrated in Vulkan")
+                    DetailComparisonRow("Shader Compilation", "Runtime compile", "Pre-compiled SPIR-V") // Demo: technical comparison
+                    DetailComparisonRow("Memory Management", "Driver-managed", "Explicit allocation") // Demo: technical comparison
+                    DetailComparisonRow("Synchronization", "Implicit (driver)", "Explicit (fences, semaphores)") // Demo: technical comparison
+                    DetailComparisonRow("Command Recording", "Immediate mode", "Deferred (command buffers)") // Demo: technical comparison
+                    DetailComparisonRow("Error Detection", "Always active", "Validation layers (opt-in)") // Demo: technical comparison
+                    DetailComparisonRow("Debugging", "glGetError()", "Debug utils + validation layers") // Demo: technical comparison
+                    DetailComparisonRow("Compute Shaders", "Separate API", "Integrated in Vulkan") // Demo: technical comparison
                 }
             }
         }
@@ -463,14 +458,14 @@ fun VulkanComparisonTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Best Practices", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_vulkan_best_practices), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("• Use Vulkan for complex 3D applications with many draw calls")
-                    Text("• Use OpenGL ES for simpler graphics and rapid prototyping")
-                    Text("• Consider game engines (Unity, Unreal, Godot) for production games")
-                    Text("• Use Vulkan validation layers during development")
-                    Text("• Profile before optimizing — driver overhead varies by device")
-                    Text("• On Android, check vkEnumeratePhysicalDevices() availability")
+                    Text(stringResource(R.string.app_vulkan_bp_use_vulkan))
+                    Text(stringResource(R.string.app_vulkan_bp_use_opengl))
+                    Text(stringResource(R.string.app_vulkan_bp_use_engines))
+                    Text(stringResource(R.string.app_vulkan_bp_validation))
+                    Text(stringResource(R.string.app_vulkan_bp_profile))
+                    Text(stringResource(R.string.app_vulkan_bp_check))
                 }
             }
         }
@@ -624,7 +619,7 @@ fun CodeBarRow(label: String, lines: Int, maxLines: Int, color: Color) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-            Text("$lines lines", style = MaterialTheme.typography.bodySmall, color = color, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.app_vulkan_lines_label, lines), style = MaterialTheme.typography.bodySmall, color = color, fontWeight = FontWeight.SemiBold)
         }
         Spacer(modifier = Modifier.height(4.dp))
         Box(

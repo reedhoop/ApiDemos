@@ -23,7 +23,7 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_weight="0" android:paddingBottom="4dip"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="No matter how deep you go, Activity.finishAffinity() will get you back."/>
+        android:text="@string/app_finish_affinity_description"/>
 
     <TextView android:id="@+id/seq"
         android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -32,13 +32,13 @@
 
     <Button android:id="@+id/nest"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Nest some more">
+        android:text="@string/app_finish_affinity_nest">
         <requestFocus />
     </Button>
 
     <Button android:id="@+id/finish"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="FINISH!">
+        android:text="@string/app_finish_affinity_finish">
         <requestFocus />
     </Button>
 

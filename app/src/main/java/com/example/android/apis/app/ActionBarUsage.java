@@ -69,7 +69,7 @@ public class ActionBarUsage extends Activity implements OnQueryTextListener {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        Toast.makeText(this, "Selected Item: " + item.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.app_action_bar_selected_item, item.getTitle()), Toast.LENGTH_SHORT).show();
         return true;
     }
 
@@ -85,13 +85,13 @@ public class ActionBarUsage extends Activity implements OnQueryTextListener {
     // The following callbacks are called for the SearchView.OnQueryChangeListener
     // For more about using SearchView, see src/.../view/SearchView1.java and SearchView2.java
     public boolean onQueryTextChange(String newText) {
-        newText = newText.isEmpty() ? "" : "Query so far: " + newText;
+        newText = newText.isEmpty() ? "" : getString(R.string.app_action_bar_query_so_far, newText);
         mSearchText.setText(newText);
         return true;
     }
 
     public boolean onQueryTextSubmit(String query) {
-        Toast.makeText(this, "Searching for: " + query + "...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.app_action_bar_searching_for, query), Toast.LENGTH_SHORT).show();
         return true;
     }
 }

@@ -78,7 +78,7 @@ public class FragmentDialogOrActivity extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.hello_world, container, false);
             View tv = v.findViewById(R.id.text);
-            ((TextView)tv).setText("This is an instance of MyDialogFragment");
+            ((TextView)tv).setText(R.string.app_fragment_dialog_or_activity_instance);
             return v;
         }
     }

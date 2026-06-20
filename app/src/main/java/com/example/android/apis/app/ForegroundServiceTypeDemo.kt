@@ -62,6 +62,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 14+ (API 34) Foreground Service Types requirement.
@@ -106,7 +108,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "mediaPlayback",
             permission = "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-            useCase = "Music/podcast playback",
+            useCase = stringResource(R.string.app_fgs_use_case_media_playback),
             icon = Icons.Filled.MusicNote,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -114,7 +116,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "location",
             permission = "FOREGROUND_SERVICE_LOCATION",
-            useCase = "Navigation/fitness tracking",
+            useCase = stringResource(R.string.app_fgs_use_case_location),
             icon = Icons.Filled.LocationOn,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -122,7 +124,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "connectedDevice",
             permission = "FOREGROUND_SERVICE_CONNECTED_DEVICE",
-            useCase = "BLE/wearable communication",
+            useCase = stringResource(R.string.app_fgs_use_case_connected_device),
             icon = Icons.Filled.Devices,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -130,7 +132,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "camera",
             permission = "FOREGROUND_SERVICE_CAMERA",
-            useCase = "Camera preview/capture",
+            useCase = stringResource(R.string.app_fgs_use_case_camera),
             icon = Icons.Filled.CameraAlt,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -138,7 +140,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "microphone",
             permission = "FOREGROUND_SERVICE_MICROPHONE",
-            useCase = "Audio recording/voice input",
+            useCase = stringResource(R.string.app_fgs_use_case_microphone),
             icon = Icons.Filled.Mic,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -146,7 +148,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "phoneCall",
             permission = "FOREGROUND_SERVICE_PHONE_CALL",
-            useCase = "Ongoing phone calls",
+            useCase = stringResource(R.string.app_fgs_use_case_phone_call),
             icon = Icons.Filled.Phone,
             apiLevel = 29,
             color = Color(0xFF4CAF50),
@@ -154,7 +156,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "health",
             permission = "FOREGROUND_SERVICE_HEALTH",
-            useCase = "Health data collection",
+            useCase = stringResource(R.string.app_fgs_use_case_health),
             icon = Icons.Filled.Favorite,
             apiLevel = 34,
             color = Color(0xFFFF9800),
@@ -162,7 +164,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "specialUse",
             permission = "FOREGROUND_SERVICE_SPECIAL_USE",
-            useCase = "Special cases requiring justification",
+            useCase = stringResource(R.string.app_fgs_use_case_special_use),
             icon = Icons.Filled.Star,
             apiLevel = 34,
             color = Color(0xFFFF9800),
@@ -170,7 +172,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         FgsTypeEntry(
             typeName = "mediaProcessing",
             permission = "FOREGROUND_SERVICE_MEDIA_PROCESSING",
-            useCase = "Media transcoding/processing",
+            useCase = stringResource(R.string.app_fgs_use_case_media_processing),
             icon = Icons.Filled.VideoSettings,
             apiLevel = 35,
             color = Color(0xFF2196F3),
@@ -181,12 +183,12 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Foreground Service Types") },
+                title = { Text(stringResource(R.string.app_foreground_service_types)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -215,7 +217,7 @@ fun ForegroundServiceTypeDemoScreen(onBack: () -> Unit) {
             // FGS Types Grid
             item {
                 Text(
-                    text = "Available FGS Types",
+                    text = stringResource(R.string.app_fgs_available_types),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(top = 4.dp),
@@ -273,30 +275,27 @@ fun FgsOverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Foreground Service Types (Android 14+)",
+                text = stringResource(R.string.app_fgs_overview_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting in Android 14 (API 34), all foreground services must declare " +
-                    "a specific type in both the manifest and when starting the service. " +
-                    "Each type requires a corresponding permission. If the type doesn't match " +
-                    "the declared manifest type, the system throws an exception.",
+                text = stringResource(R.string.app_fgs_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key Requirements:",
+                text = stringResource(R.string.app_fgs_key_requirements),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
-            BulletPoint("Declare android:foregroundServiceType in the <service> manifest element")
-            BulletPoint("Declare the corresponding FOREGROUND_SERVICE_* permission")
-            BulletPoint("Pass the type when calling startForeground()")
-            BulletPoint("Type must match between manifest declaration and runtime call")
+            BulletPoint(stringResource(R.string.app_fgs_req_manifest))
+            BulletPoint(stringResource(R.string.app_fgs_req_permission))
+            BulletPoint(stringResource(R.string.app_fgs_req_start))
+            BulletPoint(stringResource(R.string.app_fgs_req_match))
         }
     }
 }
@@ -316,9 +315,9 @@ fun ColorLegendCard() {
                 .padding(12.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
         ) {
-            LegendItem(color = Color(0xFF4CAF50), label = "Standard (API 29+)")
-            LegendItem(color = Color(0xFFFF9800), label = "New in API 34")
-            LegendItem(color = Color(0xFF2196F3), label = "New in API 35")
+            LegendItem(color = Color(0xFF4CAF50), label = stringResource(R.string.app_fgs_legend_standard))
+            LegendItem(color = Color(0xFFFF9800), label = stringResource(R.string.app_fgs_legend_api34))
+            LegendItem(color = Color(0xFF2196F3), label = stringResource(R.string.app_fgs_legend_api35))
         }
     }
 }
@@ -406,7 +405,7 @@ fun ManifestDeclarationCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Manifest Declaration",
+                text = stringResource(R.string.app_fgs_manifest_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -438,7 +437,7 @@ fun StartServiceCodeCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Start Service Code",
+                text = stringResource(R.string.app_fgs_start_service_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -454,8 +453,7 @@ fun StartServiceCodeCard() {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "The foregroundServiceType parameter must match the type " +
-                    "declared in the manifest. Mismatch causes SecurityException on API 34+.",
+                text = stringResource(R.string.app_fgs_mismatch_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -474,45 +472,40 @@ fun TimelineCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "FGS Requirements Evolution",
+                text = stringResource(R.string.app_fgs_evolution_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(12.dp))
 
             FgsTimelineEntry(
-                apiLevel = "API 26",
-                title = "Notification Channel Required",
-                description = "Foreground services must display a notification with a channel.",
+                apiLevel = "API 26", // Demo: technical identifier
+                title = stringResource(R.string.app_fgs_timeline_api26_title),
+                description = stringResource(R.string.app_fgs_timeline_api26_desc),
                 color = Color(0xFF9E9E9E),
             )
             FgsTimelineEntry(
-                apiLevel = "API 28",
-                title = "5-Second startForeground() Deadline",
-                description = "Must call startForeground() within 5 seconds of service creation, " +
-                    "or ANR is thrown.",
+                apiLevel = "API 28", // Demo: technical identifier
+                title = stringResource(R.string.app_fgs_timeline_api28_title),
+                description = stringResource(R.string.app_fgs_timeline_api28_desc),
                 color = Color(0xFF78909C),
             )
             FgsTimelineEntry(
-                apiLevel = "API 31",
-                title = "Background Launch Restrictions",
-                description = "Apps cannot start FGS from background except in specific cases. " +
-                    "Throws ForegroundServiceStartNotAllowedException.",
+                apiLevel = "API 31", // Demo: technical identifier
+                title = stringResource(R.string.app_fgs_timeline_api31_title),
+                description = stringResource(R.string.app_fgs_timeline_api31_desc),
                 color = Color(0xFF5C6BC0),
             )
             FgsTimelineEntry(
-                apiLevel = "API 34",
-                title = "FGS Type & Permission Required",
-                description = "Must declare a specific type in manifest + startForeground(). " +
-                    "Each type requires a corresponding FOREGROUND_SERVICE_* permission. " +
-                    "New types: health, specialUse.",
+                apiLevel = "API 34", // Demo: technical identifier
+                title = stringResource(R.string.app_fgs_timeline_api34_title),
+                description = stringResource(R.string.app_fgs_timeline_api34_desc),
                 color = Color(0xFFFF9800),
             )
             FgsTimelineEntry(
-                apiLevel = "API 35",
-                title = "mediaProcessing Type Added",
-                description = "New foreground service type for media transcoding operations. " +
-                    "Has a 6-hour time limit.",
+                apiLevel = "API 35", // Demo: technical identifier
+                title = stringResource(R.string.app_fgs_timeline_api35_title),
+                description = stringResource(R.string.app_fgs_timeline_api35_desc),
                 color = Color(0xFF2196F3),
                 isLast = true,
             )

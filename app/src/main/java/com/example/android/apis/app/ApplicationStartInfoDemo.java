@@ -23,6 +23,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
@@ -67,7 +68,7 @@ public class ApplicationStartInfoDemo extends Activity {
         mLogView = new TextView(this);
         mLogView.setPadding(32, 32, 32, 32);
         mLogView.setTextSize(14);
-        mLogView.setText("Application Start Info Demo (API 35+)\n\n");
+        mLogView.setText(getString(R.string.app_application_start_info_demo_title));
 
         scrollView.addView(mLogView);
         setContentView(scrollView);

@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import android.os.Build
@@ -79,6 +80,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 
 /**
@@ -233,12 +235,12 @@ fun AgslShaderDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Photo Filter") },
+                title = { Text(stringResource(R.string.app_agsl_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -328,17 +330,14 @@ private fun AgslOverviewCard(sdkInt: Int) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "AGSL Shader",
+                    text = stringResource(R.string.app_agsl_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "AGSL (Android Graphics Shading Language) is new in Android 13 " +
-                    "(API 33+). It is similar to GLSL but runs on the CPU as a " +
-                    "RenderScript replacement. It is used with RenderEffect and " +
-                    "RuntimeShader to create custom visual effects.",
+                text = stringResource(R.string.app_agsl_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -360,8 +359,8 @@ private fun AgslOverviewCard(sdkInt: Int) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (sdkInt >= 33) "AGSL is supported on this device (API $sdkInt)"
-                        else "AGSL requires Android 13 (API 33+). Current API: $sdkInt",
+                        text = if (sdkInt >= 33) stringResource(R.string.app_agsl_supported, sdkInt)
+                        else stringResource(R.string.app_agsl_not_supported, sdkInt),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                     )
@@ -391,7 +390,7 @@ private fun ShaderPreviewCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Shader Preview: ${effect.name}",
+                text = "Shader Preview: ${effect.name}", // Demo: dynamic text with data class name
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -446,7 +445,7 @@ private fun EffectSelectionCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Select Effect",
+                text = stringResource(R.string.app_agsl_select_effect),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -510,7 +509,7 @@ private fun IntensitySliderCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Effect Intensity: ${(intensity * 100).toInt()}%",
+                text = "Effect Intensity: ${(intensity * 100).toInt()}%", // Demo: dynamic text
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -525,8 +524,8 @@ private fun IntensitySliderCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("0%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("100%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("0%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) // Demo: technical label
+                Text("100%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) // Demo: technical label
             }
         }
     }
@@ -542,7 +541,7 @@ private fun AgslCodeCard(effect: ShaderEffect) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "AGSL Shader Code: ${effect.name}",
+                text = "AGSL Shader Code: ${effect.name}", // Demo: dynamic text with data class name
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -550,13 +549,13 @@ private fun AgslCodeCard(effect: ShaderEffect) {
             CodeSnippet(effect.agslCode)
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "AGSL Syntax Notes:",
+                text = stringResource(R.string.app_agsl_syntax_notes),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• uniform shader inputImage — the input image\n" +
+                text = "• uniform shader inputImage — the input image\n" + // Demo: code reference
                     "• uniform float intensity — the effect intensity\n" +
                     "• half4 main(float2 fragCoord) — entry point\n" +
                     "• inputImage.eval(fragCoord) — sample the image\n" +
@@ -586,7 +585,7 @@ private fun ApiLevelNotSupportedCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "AGSL Requires Android 13+",
+                    text = stringResource(R.string.app_agsl_requires_api33),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFC62828),
@@ -594,13 +593,7 @@ private fun ApiLevelNotSupportedCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "AGSL (Android Graphics Shading Language) requires " +
-                    "Android 13 (API 33) or higher. Your device is running " +
-                    "API ${Build.VERSION.SDK_INT}.\n\n" +
-                    "On older devices, you can use:\n" +
-                    "• RenderScript (deprecated but still works)\n" +
-                    "• ColorMatrix for simple color adjustments\n" +
-                    "• OpenGL ES shaders via GLSurfaceView",
+                text = stringResource(R.string.app_agsl_requires_api33_desc, Build.VERSION.SDK_INT),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFC62828),
             )
@@ -618,30 +611,30 @@ private fun AgslBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Check API level before using AGSL",
-                "Always verify Build.VERSION.SDK_INT >= 33 before using RuntimeShader.",
+                stringResource(R.string.app_agsl_bp_1),
+                stringResource(R.string.app_agsl_bp_1_desc),
             )
             BestPracticeRow(
-                "Provide fallback for older devices",
-                "Use ColorMatrix or RenderScript as fallback for pre-Android 13 devices.",
+                stringResource(R.string.app_agsl_bp_2),
+                stringResource(R.string.app_agsl_bp_2_desc),
             )
             BestPracticeRow(
-                "Keep shaders simple for performance",
-                "Complex shaders can be slow. Avoid heavy computations in the main function.",
+                stringResource(R.string.app_agsl_bp_3),
+                stringResource(R.string.app_agsl_bp_3_desc),
             )
             BestPracticeRow(
-                "Use half precision types",
-                "Use half4, half3 instead of float4, float3 for better GPU performance.",
+                stringResource(R.string.app_agsl_bp_4),
+                stringResource(R.string.app_agsl_bp_4_desc),
             )
             BestPracticeRow(
-                "Test on real devices",
-                "Shader performance varies across devices. Always test on target hardware.",
+                stringResource(R.string.app_agsl_bp_5),
+                stringResource(R.string.app_agsl_bp_5_desc),
             )
         }
     }
@@ -687,7 +680,7 @@ private fun AgslCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

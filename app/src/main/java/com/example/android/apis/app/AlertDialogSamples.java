@@ -205,7 +205,7 @@ public class AlertDialogSamples extends Activity {
                         /* User clicked so do some stuff */
                         String[] items = getResources().getStringArray(R.array.select_dialog_items);
                         new AlertDialog.Builder(AlertDialogSamples.this)
-                                .setMessage("You selected: " + which + " , " + items[which])
+                                .setMessage(getString(R.string.app_alert_dialog_you_selected, which, items[which]))
                                 .show();
                     }
                 })
@@ -301,8 +301,8 @@ public class AlertDialogSamples extends Activity {
                             public void onClick(DialogInterface dialog, int whichButton,
                                     boolean isChecked) {
                                 Toast.makeText(AlertDialogSamples.this,
-                                        "Readonly Demo Only - Data will not be updated",
-                                        Toast.LENGTH_SHORT).show();
+                                    R.string.app_alert_dialog_readonly_demo,
+                                    Toast.LENGTH_SHORT).show();
                             }
                         })
                .create();

@@ -46,6 +46,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 /**
@@ -90,12 +92,12 @@ fun DefaultSplashContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Default Splash") },
+                title = { Text(stringResource(R.string.app_splash_default_title_bar)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -119,39 +121,37 @@ fun DefaultSplashContent(
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "Splash Screen Dismissed!",
+                text = stringResource(R.string.app_splash_default_dismissed),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "The default splash screen was displayed with a custom icon " +
-                    "and background color, then dismissed automatically when this " +
-                    "activity drew its first frame.",
+                text = stringResource(R.string.app_splash_default_explanation),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "Configuration used:",
+                text = stringResource(R.string.app_splash_config_used),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "• Theme: Theme.SplashScreenDemo.Default\n" +
-                    "• Background: Dark (#1B1B1F)\n" +
-                    "• Icon: Custom Android robot vector\n" +
-                    "• Animation: None (instant dismiss)\n" +
-                    "• Keep-on condition: Not used",
+                text = stringResource(R.string.app_splash_default_config), // Demo: contains Theme.SplashScreenDemo.Default, #1B1B1F
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "API Level: ${Build.VERSION.SDK_INT} " +
-                    "(SplashScreen API ${if (Build.VERSION.SDK_INT >= 31) "native" else "compat"})",
+                text = stringResource(
+                    R.string.app_splash_default_api_level,
+                    Build.VERSION.SDK_INT,
+                    if (Build.VERSION.SDK_INT >= 31) stringResource(R.string.app_splash_native)
+                    else stringResource(R.string.app_splash_compat)
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.outline,
             )

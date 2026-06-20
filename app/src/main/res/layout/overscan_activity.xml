@@ -32,7 +32,7 @@
         android:layout_marginTop="3dp"
         android:layout_marginLeft="3dp"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Overscan" />
+        android:text="@string/app_overscan_label" />
 
     <!-- This FrameLayout uses android:fitsSystemWindows to have its padding adjusted so
          that within that space its content is offset to not be obscured by the overscan
@@ -61,7 +61,7 @@
             android:layout_marginTop="3dp"
             android:layout_marginLeft="3dp"
             android:textAppearance="?android:attr/textAppearanceMedium"
-            android:text="Content" />
+            android:text="@string/app_overscan_content" />
 
     </FrameLayout>
 

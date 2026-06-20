@@ -73,9 +73,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates Hilt - Google's recommended dependency injection framework.
@@ -214,12 +216,12 @@ fun HiltDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Hilt DI") },
+                title = { Text(stringResource(R.string.app_hilt_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -258,7 +260,7 @@ fun HiltDemoScreen(onBack: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Informational Demo: Hilt requires modifying the Application class and adding the Hilt Gradle plugin.",
+                            text = stringResource(R.string.app_hilt_info_banner),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onTertiaryContainer,
                         )
@@ -269,7 +271,7 @@ fun HiltDemoScreen(onBack: () -> Unit) {
             // Tab Selector
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("Annotations", "Components", "Migration").forEachIndexed { index, label ->
+                    listOf(stringResource(R.string.app_hilt_tab_annotations), stringResource(R.string.app_hilt_tab_components), stringResource(R.string.app_hilt_tab_migration)).forEachIndexed { index, label ->
                         FilledTonalButton(
                             onClick = { selectedTab = index },
                             colors = if (selectedTab == index) {
@@ -327,25 +329,23 @@ private fun HiltOverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Hilt Dependency Injection",
+                text = stringResource(R.string.app_hilt_overview_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Hilt is Google's recommended DI framework built on Dagger. " +
-                    "It provides a standard way to incorporate Dagger dependency injection " +
-                    "into an Android application with reduced boilerplate.",
+                text = stringResource(R.string.app_hilt_overview_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoBadge("Built on Dagger")
-                InfoBadge("Android-Specific")
-                InfoBadge("Compile-Time Checks")
-                InfoBadge("ViewModel Support")
+                InfoBadge(stringResource(R.string.app_hilt_badge_dagger))
+                InfoBadge(stringResource(R.string.app_hilt_badge_android))
+                InfoBadge(stringResource(R.string.app_hilt_badge_compile))
+                InfoBadge(stringResource(R.string.app_hilt_badge_viewmodel))
             }
         }
     }
@@ -407,7 +407,7 @@ private fun AnnotationCard(annotation: HiltAnnotation) {
                     )
                 }
                 TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Hide" else "Show Code")
+                    Text(if (expanded) stringResource(R.string.app_hilt_hide_code) else stringResource(R.string.app_hilt_show_code))
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -440,15 +440,14 @@ private fun ComponentHierarchyCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Hilt Component Hierarchy",
+                text = stringResource(R.string.app_hilt_component_hierarchy_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Hilt components form a hierarchy. Bindings in a parent component " +
-                    "are available in all child components. The SingletonComponent is the root.",
+                text = stringResource(R.string.app_hilt_component_hierarchy_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -518,7 +517,7 @@ private fun MigrationCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Manual DI → Hilt Migration",
+                text = stringResource(R.string.app_hilt_migration_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -527,12 +526,12 @@ private fun MigrationCard() {
 
             // Step-by-step migration
             val steps = listOf(
-                "Step 1: Add Hilt Plugin" to "Add the Hilt Gradle plugin to your root build.gradle and apply it in the app module.",
-                "Step 2: Annotate Application" to "Add @HiltAndroidApp to your Application class.",
-                "Step 3: Annotate Activities" to "Add @AndroidEntryPoint to each Activity that needs injection.",
-                "Step 4: Create Modules" to "Replace manual dependency creation with @Module + @InstallIn classes.",
-                "Step 5: Use @Inject" to "Replace manual constructor calls with @Inject constructor and field injection.",
-                "Step 6: Remove Manual DI" to "Remove the manual ServiceLocator or dependency container.",
+                stringResource(R.string.app_hilt_migration_step_1_title) to stringResource(R.string.app_hilt_migration_step_1_desc),
+                stringResource(R.string.app_hilt_migration_step_2_title) to stringResource(R.string.app_hilt_migration_step_2_desc),
+                stringResource(R.string.app_hilt_migration_step_3_title) to stringResource(R.string.app_hilt_migration_step_3_desc),
+                stringResource(R.string.app_hilt_migration_step_4_title) to stringResource(R.string.app_hilt_migration_step_4_desc),
+                stringResource(R.string.app_hilt_migration_step_5_title) to stringResource(R.string.app_hilt_migration_step_5_desc),
+                stringResource(R.string.app_hilt_migration_step_6_title) to stringResource(R.string.app_hilt_migration_step_6_desc),
             )
             steps.forEachIndexed { index, (title, desc) ->
                 Row(verticalAlignment = Alignment.Top) {
@@ -575,7 +574,7 @@ private fun MigrationCard() {
 
             // Comparison
             Text(
-                text = "Before vs After",
+                text = stringResource(R.string.app_hilt_before_vs_after),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -613,7 +612,7 @@ private fun HiltCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

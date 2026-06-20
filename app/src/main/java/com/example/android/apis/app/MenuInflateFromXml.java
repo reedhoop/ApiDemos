@@ -51,11 +51,7 @@ public class MenuInflateFromXml extends Activity {
     /**
      * Names corresponding to the different example menu resources.
      */
-    private static final String sMenuExampleNames[] = {
-        "Title only", "Title and Icon", "Submenu", "Groups",
-        "Checkable", "Shortcuts", "Order", "Category and Order",
-        "Visible", "Disabled"
-    };
+    private String sMenuExampleNames[];
    
     /**
      * Lets the user choose a menu resource.
@@ -79,6 +75,20 @@ public class MenuInflateFromXml extends Activity {
         // Create a simple layout
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
+        
+        // Initialize menu example names from resources
+        sMenuExampleNames = new String[] {
+            getString(R.string.app_menu_example_title_only),
+            getString(R.string.app_menu_example_title_icon),
+            getString(R.string.app_menu_example_submenu),
+            getString(R.string.app_menu_example_groups),
+            getString(R.string.app_menu_example_checkable),
+            getString(R.string.app_menu_example_shortcuts),
+            getString(R.string.app_menu_example_order),
+            getString(R.string.app_menu_example_category_order),
+            getString(R.string.app_menu_example_visible),
+            getString(R.string.app_menu_example_disabled)
+        };
         
         // Create the spinner to allow the user to choose a menu XML
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
@@ -144,11 +154,11 @@ public class MenuInflateFromXml extends Activity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.jump) {
-            Toast.makeText(this, "Jump up in the air!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.app_menu_jump, Toast.LENGTH_SHORT).show();
             invalidateOptionsMenu();
             return true;
         } else if (id == R.id.dive) {
-            Toast.makeText(this, "Dive into the water!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.app_menu_dive, Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.browser_visibility) {
             final boolean shouldShowBrowser = !mMenu.findItem(R.id.refresh).isVisible();

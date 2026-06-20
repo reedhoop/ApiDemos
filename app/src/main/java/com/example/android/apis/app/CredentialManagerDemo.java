@@ -24,6 +24,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 /**
  * Demonstrates the Android 14 Credential Manager API.
@@ -63,20 +64,14 @@ public class CredentialManagerDemo extends Activity {
         TextView header = new TextView(this);
         header.setTextSize(20);
         header.setPadding(0, 0, 0, 16);
-        header.setText("Credential Manager Demo (API 34+)");
+        header.setText(getString(R.string.app_credential_manager_demo_title));
         layout.addView(header);
 
         // Info text
         TextView info = new TextView(this);
         info.setTextSize(14);
         info.setPadding(0, 0, 0, 24);
-        info.setText("Credential Manager unifies sign-in flows:\n\n"
-                + "\u2022 Passkeys (FIDO2/WebAuthn) - passwordless auth\n"
-                + "\u2022 Passwords - traditional credentials\n"
-                + "\u2022 Federated - e.g., Sign in with Google\n\n"
-                + "Platform API: android.credentials.CredentialManager\n"
-                + "Jetpack: androidx.credentials.CredentialManager\n"
-                + "(Jetpack provides backward compat to API 21)");
+        info.setText(getString(R.string.app_credential_manager_demo_info));
         layout.addView(info);
 
         // Status
@@ -87,19 +82,19 @@ public class CredentialManagerDemo extends Activity {
 
         // Get Credential button
         Button getCredentialBtn = new Button(this);
-        getCredentialBtn.setText("Get Credential (Sign In)");
+        getCredentialBtn.setText(getString(R.string.app_credential_manager_get_credential));
         getCredentialBtn.setOnClickListener(v -> getCredential());
         layout.addView(getCredentialBtn);
 
         // Create Passkey button
         Button createPasskeyBtn = new Button(this);
-        createPasskeyBtn.setText("Create Passkey (Register)");
+        createPasskeyBtn.setText(getString(R.string.app_credential_manager_create_passkey));
         createPasskeyBtn.setOnClickListener(v -> createPasskey());
         layout.addView(createPasskeyBtn);
 
         // Create Password button
         Button createPasswordBtn = new Button(this);
-        createPasswordBtn.setText("Save Password");
+        createPasswordBtn.setText(getString(R.string.app_credential_manager_save_password));
         createPasswordBtn.setOnClickListener(v -> createPassword());
         layout.addView(createPasswordBtn);
 
@@ -107,7 +102,7 @@ public class CredentialManagerDemo extends Activity {
         TextView codeSample = new TextView(this);
         codeSample.setTextSize(12);
         codeSample.setPadding(0, 24, 0, 0);
-        codeSample.setText("--- Platform API Usage (API 34+) ---\n\n"
+        codeSample.setText("--- Platform API Usage (API 34+) ---\n\n" // Demo: code sample text
                 + "// Get CredentialManager instance\n"
                 + "CredentialManager cm = CredentialManager.create(context);\n\n"
                 + "// Create a GetCredentialRequest\n"
@@ -143,49 +138,33 @@ public class CredentialManagerDemo extends Activity {
                 java.lang.reflect.Method createMethod = cmClass.getMethod("create", android.content.Context.class);
                 Object cm = createMethod.invoke(null, this);
                 if (cm != null) {
-                    mStatusText.setText("CredentialManager instance created successfully.\n"
-                            + "Ready to handle credential requests.");
+                    mStatusText.setText(getString(R.string.app_credential_manager_created_success));
                 } else {
-                    mStatusText.setText("CredentialManager.create() returned null.");
+                    mStatusText.setText(getString(R.string.app_credential_manager_null));
                 }
             } catch (Exception e) {
-                mStatusText.setText("CredentialManager error: " + e.getMessage());
+                mStatusText.setText(getString(R.string.app_credential_manager_error, e.getMessage()));
             }
         } else {
-            mStatusText.setText("CredentialManager requires API 34+.\n"
-                    + "Use Jetpack androidx.credentials for backward compatibility.");
+            mStatusText.setText(getString(R.string.app_credential_manager_requires_api34));
         }
     }
 
     private void getCredential() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            mStatusText.setText("GetCredential launched.\n"
-                    + "In a real app, this would show the credential selector bottom sheet.\n\n"
-                    + "Note: A real implementation requires:\n"
-                    + "1. A relying party server to generate challenges\n"
-                    + "2. Proper credential option configuration\n"
-                    + "3. Handling the CredentialResponse callback");
+            mStatusText.setText(getString(R.string.app_credential_manager_get_launched));
         }
     }
 
     private void createPasskey() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            mStatusText.setText("CreatePasskey launched.\n"
-                    + "In a real app, this would:\n"
-                    + "1. Request a registration challenge from your server\n"
-                    + "2. Create a CreatePublicKeyCredentialRequest\n"
-                    + "3. Call cm.createCredential() to show the biometric prompt\n"
-                    + "4. Send the public key credential to your server for storage");
+            mStatusText.setText(getString(R.string.app_credential_manager_passkey_launched));
         }
     }
 
     private void createPassword() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            mStatusText.setText("SavePassword launched.\n"
-                    + "In a real app, this would:\n"
-                    + "1. Create a CreatePasswordRequest with username/password\n"
-                    + "2. Call cm.createCredential() to save to the credential provider\n"
-                    + "3. The credential is stored securely for future sign-in");
+            mStatusText.setText(getString(R.string.app_credential_manager_password_launched));
         }
     }
 }

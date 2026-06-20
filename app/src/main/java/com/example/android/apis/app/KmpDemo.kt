@@ -58,9 +58,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates Kotlin Multiplatform (KMP) patterns.
@@ -137,10 +139,10 @@ fun KmpDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("KMP") },
+                title = { Text(stringResource(R.string.app_kmp_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -153,9 +155,9 @@ fun KmpDemoScreen(onBack: () -> Unit) {
                 .padding(innerPadding),
         ) {
             TabRow(selectedTabIndex = selectedTab) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Overview") })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Platform Demo") })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Code Patterns") })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text(stringResource(R.string.app_kmp_tab_overview)) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text(stringResource(R.string.app_kmp_tab_platform)) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text(stringResource(R.string.app_kmp_tab_code)) })
             }
 
             when (selectedTab) {
@@ -176,11 +178,9 @@ fun KmpOverviewTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("What is KMP?", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_kmp_what_is), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Kotlin Multiplatform (KMP) lets you share business logic between\n" +
-                "Android, iOS, Desktop, and Web — while keeping UI platform-native\n" +
-                "or using Compose Multiplatform for shared UI.",
+                stringResource(R.string.app_kmp_what_is_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -189,7 +189,7 @@ fun KmpOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Project Structure", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_project_structure), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     ProjectStructureTree()
                 }
@@ -199,12 +199,12 @@ fun KmpOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Key Concepts", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_key_concepts), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    ConceptRow("expect/actual", "Declare in common, implement per platform")
-                    ConceptRow("commonMain", "Shared code accessible by all platforms")
-                    ConceptRow("platformMain", "Platform-specific implementations")
-                    ConceptRow("Compose Multiplatform", "Shared UI for Android, iOS, Desktop, Web")
+                    ConceptRow("expect/actual", stringResource(R.string.app_kmp_concept_expect_actual_desc)) // Demo: technical term
+                    ConceptRow("commonMain", stringResource(R.string.app_kmp_concept_common_main_desc)) // Demo: technical term
+                    ConceptRow("platformMain", stringResource(R.string.app_kmp_concept_platform_main_desc)) // Demo: technical term
+                    ConceptRow("Compose Multiplatform", stringResource(R.string.app_kmp_concept_compose_desc)) // Demo: technical term
                 }
             }
         }
@@ -212,7 +212,7 @@ fun KmpOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("What Can You Share?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_what_can_share), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     ShareRow("Networking (Ktor)", true)
                     ShareRow("Database (SQLDelight)", true)
@@ -228,7 +228,7 @@ fun KmpOverviewTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Current Platform", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_current_platform), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val platform = AndroidPlatform()
                     val greeting = GreetingService(platform)
@@ -239,8 +239,7 @@ fun KmpOverviewTab() {
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        "This demo is running on Android. The Platform Demo tab\n" +
-                        "simulates what the same shared code would output on other platforms.",
+                        stringResource(R.string.app_kmp_current_platform_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -319,7 +318,7 @@ fun ShareRow(name: String, canShare: Boolean) {
         Text(name, style = MaterialTheme.typography.bodySmall)
         Spacer(modifier = Modifier.weight(1f))
         Text(
-            if (canShare) "Shared" else "Platform-specific",
+            if (canShare) stringResource(R.string.app_kmp_shared) else stringResource(R.string.app_kmp_platform_specific),
             style = MaterialTheme.typography.labelSmall,
             color = if (canShare) Color(0xFF4CAF50) else Color(0xFF9E9E9E),
         )
@@ -342,10 +341,9 @@ fun PlatformDemoTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Simulated Platform Output", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_kmp_simulated_output), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "The same shared code running on different platforms.\n" +
-                "Only Android is real — others are simulated.",
+                stringResource(R.string.app_kmp_simulated_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -377,7 +375,7 @@ fun PlatformDemoTab() {
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF4CAF50).copy(alpha = 0.2f)),
                             ) {
                                 Text(
-                                    "RUNNING",
+                                    stringResource(R.string.app_kmp_running), // Demo: status badge
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color(0xFF4CAF50),
@@ -390,7 +388,7 @@ fun PlatformDemoTab() {
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFF9800).copy(alpha = 0.2f)),
                             ) {
                                 Text(
-                                    "SIMULATED",
+                                    stringResource(R.string.app_kmp_simulated), // Demo: status badge
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color(0xFFFF9800),
@@ -410,7 +408,7 @@ fun PlatformDemoTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Shared Business Logic", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_shared_logic), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     val calc = CalculatorService()
                     Text("CalculatorService (shared code):", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
@@ -419,8 +417,7 @@ fun PlatformDemoTab() {
                     Text("  6! = ${calc.factorial(6)}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "This CalculatorService code would be in commonMain\n" +
-                        "and produce identical results on all platforms.",
+                        stringResource(R.string.app_kmp_calc_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -439,7 +436,7 @@ fun CodePatternsTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("KMP Code Patterns", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_kmp_code_patterns), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
 
         item {
@@ -555,14 +552,10 @@ fun UserListScreen(viewModel: SharedViewModel) {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Getting Started", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_kmp_getting_started), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "1. Use the KMP project wizard: kmp.jetbrains.com\n" +
-                        "2. Start with shared business logic only\n" +
-                        "3. Add Compose Multiplatform for shared UI\n" +
-                        "4. Use expect/actual for platform-specific code\n" +
-                        "5. Gradually share more code as you go",
+                        stringResource(R.string.app_kmp_getting_started_steps),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

@@ -25,6 +25,8 @@ import android.app.FragmentTransaction;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import com.example.android.apis.R;
+
 /**
  * This demonstrates the use of action bar tabs and how they interact
  * with other action bar features.
@@ -40,19 +42,19 @@ public class FragmentNestingTabs extends Activity {
         bar.setDisplayOptions(0, ActionBar.DISPLAY_SHOW_TITLE);
 
         bar.addTab(bar.newTab()
-                .setText("Menus")
+                .setText(R.string.app_tab_menus)
                 .setTabListener(new TabListener<FragmentMenuFragment>(
                         this, "menus", FragmentMenuFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Args")
+                .setText(R.string.app_tab_args)
                 .setTabListener(new TabListener<FragmentArgumentsFragment>(
                         this, "args", FragmentArgumentsFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Stack")
+                .setText(R.string.app_tab_stack)
                 .setTabListener(new TabListener<FragmentStackFragment>(
                         this, "stack", FragmentStackFragment.class)));
         bar.addTab(bar.newTab()
-                .setText("Tabs")
+                .setText(R.string.app_tab_tabs)
                 .setTabListener(new TabListener<FragmentTabsFragment>(
                         this, "tabs", FragmentTabsFragment.class)));
 
@@ -111,7 +113,7 @@ public class FragmentNestingTabs extends Activity {
         }
 
         public void onTabReselected(Tab tab, FragmentTransaction ft) {
-            Toast.makeText(mActivity, "Reselected!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(mActivity, R.string.app_tab_reselected, Toast.LENGTH_SHORT).show();
         }
     }
 }

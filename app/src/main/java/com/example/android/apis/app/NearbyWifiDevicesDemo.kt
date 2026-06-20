@@ -75,6 +75,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import androidx.core.content.ContextCompat
 
 /**
@@ -128,12 +130,12 @@ fun NearbyWifiDevicesDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Nearby Wi-Fi Devices") },
+                title = { Text(stringResource(R.string.app_nearby_wifi_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -210,17 +212,14 @@ fun OverviewCardWifi() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Nearby Wi-Fi Devices (API 33+)",
+                    text = stringResource(R.string.app_nearby_wifi_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 13, the NEARBY_WIFI_DEVICES permission " +
-                    "replaces the need for ACCESS_FINE_LOCATION for Wi-Fi related " +
-                    "operations. This separates Wi-Fi device discovery from location " +
-                    "tracking, giving users more clarity about what an app is doing.",
+                text = stringResource(R.string.app_nearby_wifi_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -242,7 +241,7 @@ fun PermissionStatusCardWifi(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Permission Status",
+                text = stringResource(R.string.app_nearby_wifi_perm_status),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -251,8 +250,8 @@ fun PermissionStatusCardWifi(
 
             // NEARBY_WIFI_DEVICES
             PermissionRowWifi(
-                name = "NEARBY_WIFI_DEVICES",
-                description = "Access to nearby Wi-Fi devices (API 33+)",
+                name = "NEARBY_WIFI_DEVICES", // Demo: permission constant
+                description = stringResource(R.string.app_nearby_wifi_nearby_desc),
                 granted = nearbyWifiGranted,
                 isApi33Plus = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
             )
@@ -261,8 +260,8 @@ fun PermissionStatusCardWifi(
 
             // ACCESS_FINE_LOCATION
             PermissionRowWifi(
-                name = "ACCESS_FINE_LOCATION",
-                description = "Legacy: required for Wi-Fi ops before API 33",
+                name = "ACCESS_FINE_LOCATION", // Demo: permission constant
+                description = stringResource(R.string.app_nearby_wifi_location_desc),
                 granted = fineLocationGranted,
                 isApi33Plus = true, // Always applicable, but different role now
             )
@@ -281,7 +280,7 @@ fun PermissionStatusCardWifi(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (nearbyWifiGranted) "Permission Granted" else "Request NEARBY_WIFI_DEVICES")
+                    Text(if (nearbyWifiGranted) stringResource(R.string.app_nearby_wifi_perm_granted) else stringResource(R.string.app_nearby_wifi_request_perm))
                 }
             } else {
                 Card(
@@ -291,8 +290,7 @@ fun PermissionStatusCardWifi(
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = "Not applicable on this device (requires API 33+). " +
-                            "Use ACCESS_FINE_LOCATION for Wi-Fi operations.",
+                        text = stringResource(R.string.app_nearby_wifi_not_applicable),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFF5D4037),
                         modifier = Modifier.padding(8.dp),
@@ -338,7 +336,7 @@ fun PermissionRowWifi(
             shape = MaterialTheme.shapes.small,
         ) {
             Text(
-                text = if (granted) "Granted" else "Denied",
+                text = if (granted) stringResource(R.string.app_granted) else stringResource(R.string.app_denied),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = if (granted) Color(0xFF2E7D32) else Color(0xFFC62828),
@@ -366,7 +364,7 @@ fun NeverForLocationCardWifi() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "neverForLocation Flag",
+                    text = stringResource(R.string.app_nearby_wifi_never_for_location_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF0D47A1),
@@ -374,8 +372,7 @@ fun NeverForLocationCardWifi() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Similar to BLUETOOTH_SCAN, NEARBY_WIFI_DEVICES supports " +
-                    "the neverForLocation attribute in the manifest:",
+                text = stringResource(R.string.app_nearby_wifi_never_for_location_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -399,10 +396,7 @@ fun NeverForLocationCardWifi() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "When you declare neverForLocation, you assert that your app " +
-                    "never derives physical location from Wi-Fi scan results. This " +
-                    "means your app won't need ACCESS_FINE_LOCATION for Wi-Fi " +
-                    "operations, even on devices that could use Wi-Fi for location.",
+                text = stringResource(R.string.app_nearby_wifi_never_for_location_detail),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -414,9 +408,7 @@ fun NeverForLocationCardWifi() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Important: If you declare neverForLocation but later " +
-                        "derive location from Wi-Fi data, your app may be rejected " +
-                        "from the Play Store.",
+                    text = stringResource(R.string.app_nearby_wifi_never_for_location_warning),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF5D4037),
@@ -437,7 +429,7 @@ fun UseCasesCardWifi() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Use Cases",
+                text = stringResource(R.string.app_nearby_wifi_use_cases_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF4A148C),
@@ -446,36 +438,36 @@ fun UseCasesCardWifi() {
 
             UseCaseEntry(
                 icon = Icons.Filled.WifiFind,
-                title = "Wi-Fi Discovery",
-                description = "Scan for nearby Wi-Fi networks and access points",
+                title = stringResource(R.string.app_nearby_wifi_use_case_discovery),
+                description = stringResource(R.string.app_nearby_wifi_use_case_discovery_desc),
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
             UseCaseEntry(
                 icon = Icons.Filled.Wifi,
-                title = "Local Network Communication",
-                description = "Connect to and communicate with devices on the local network",
+                title = stringResource(R.string.app_nearby_wifi_use_case_local),
+                description = stringResource(R.string.app_nearby_wifi_use_case_local_desc),
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
             UseCaseEntry(
                 icon = Icons.Filled.Wifi,
-                title = "Wi-Fi Direct (P2P)",
-                description = "Discover and connect to nearby devices via Wi-Fi Direct",
+                title = stringResource(R.string.app_nearby_wifi_use_case_direct),
+                description = stringResource(R.string.app_nearby_wifi_use_case_direct_desc),
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
             UseCaseEntry(
                 icon = Icons.Filled.Info,
-                title = "Wi-Fi Aware (NAN)",
-                description = "Neighborhood Aware Networking for device discovery and communication",
+                title = stringResource(R.string.app_nearby_wifi_use_case_aware),
+                description = stringResource(R.string.app_nearby_wifi_use_case_aware_desc),
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
             UseCaseEntry(
                 icon = Icons.Filled.Wifi,
-                title = "Suggested Wi-Fi Networks",
-                description = "Suggest Wi-Fi networks for the user to connect to",
+                title = stringResource(R.string.app_nearby_wifi_use_case_suggested),
+                description = stringResource(R.string.app_nearby_wifi_use_case_suggested_desc),
                 color = Color(0xFF7B1FA2),
             )
         }
@@ -531,14 +523,14 @@ fun MigrationCardWifi() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Migration Pattern",
+                text = stringResource(R.string.app_nearby_wifi_migration_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF5D4037),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Migrate from ACCESS_FINE_LOCATION to NEARBY_WIFI_DEVICES:",
+                text = stringResource(R.string.app_nearby_wifi_migration_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF795548),
             )
@@ -553,7 +545,7 @@ fun MigrationCardWifi() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "Before (API < 33):",
+                        text = stringResource(R.string.app_nearby_wifi_before),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFFC62828),
@@ -593,7 +585,7 @@ fun MigrationCardWifi() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "After (API 33+):",
+                        text = stringResource(R.string.app_nearby_wifi_after),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2E7D32),
@@ -626,7 +618,7 @@ fun CodeReferenceCardWifi() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

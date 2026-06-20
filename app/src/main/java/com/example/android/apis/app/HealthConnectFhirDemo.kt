@@ -60,9 +60,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Health Connect FHIR Records feature in Android 16.
@@ -103,39 +105,39 @@ fun HealthConnectFhirDemoScreen(onBack: () -> Unit) {
 
     val recordTypes = listOf(
         FhirRecordType(
-            name = "Lab Results",
+            name = stringResource(R.string.app_hc_fhir_lab_results),
             icon = Icons.Filled.Biotech,
             color = Color(0xFF2E7D32),
-            fhirResource = "Observation",
-            description = "Blood tests, urine tests, imaging results, and other laboratory findings",
+            fhirResource = "Observation", // Demo: FHIR resource type
+            description = stringResource(R.string.app_hc_fhir_lab_results_desc),
         ),
         FhirRecordType(
-            name = "Medications",
+            name = stringResource(R.string.app_hc_fhir_medications),
             icon = Icons.Filled.Medication,
             color = Color(0xFF1565C0),
-            fhirResource = "MedicationStatement",
-            description = "Current and past medications, dosages, and prescribing information",
+            fhirResource = "MedicationStatement", // Demo: FHIR resource type
+            description = stringResource(R.string.app_hc_fhir_medications_desc),
         ),
         FhirRecordType(
-            name = "Allergies",
+            name = stringResource(R.string.app_hc_fhir_allergies),
             icon = Icons.Filled.HealthAndSafety,
             color = Color(0xFFC62828),
-            fhirResource = "AllergyIntolerance",
-            description = "Allergies and intolerances with severity and reaction details",
+            fhirResource = "AllergyIntolerance", // Demo: FHIR resource type
+            description = stringResource(R.string.app_hc_fhir_allergies_desc),
         ),
         FhirRecordType(
-            name = "Conditions",
+            name = stringResource(R.string.app_hc_fhir_conditions),
             icon = Icons.Filled.MedicalInformation,
             color = Color(0xFF6A1B9A),
-            fhirResource = "Condition",
-            description = "Diagnoses, problems, and health conditions with clinical status",
+            fhirResource = "Condition", // Demo: FHIR resource type
+            description = stringResource(R.string.app_hc_fhir_conditions_desc),
         ),
         FhirRecordType(
-            name = "Procedures",
+            name = stringResource(R.string.app_hc_fhir_procedures),
             icon = Icons.Filled.Science,
             color = Color(0xFFE65100),
-            fhirResource = "Procedure",
-            description = "Medical procedures, surgeries, and interventions performed",
+            fhirResource = "Procedure", // Demo: FHIR resource type
+            description = stringResource(R.string.app_hc_fhir_procedures_desc),
         ),
     )
 
@@ -143,12 +145,12 @@ fun HealthConnectFhirDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Health Connect FHIR") },
+                title = { Text(stringResource(R.string.app_hc_fhir_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -212,17 +214,14 @@ fun FhirOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Health Connect FHIR Records (Android 16)",
+                    text = stringResource(R.string.app_hc_fhir_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 16 introduces FHIR (Fast Healthcare Interoperability " +
-                    "Resources) medical records support in Health Connect. Apps can " +
-                    "read and write medical records in the standardized FHIR format " +
-                    "with explicit user consent.",
+                text = stringResource(R.string.app_hc_fhir_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -234,8 +233,7 @@ fun FhirOverviewCard() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Note: This is an informational demo. FHIR API is currently " +
-                        "in early access program and requires specific enrollment.",
+                    text = stringResource(R.string.app_hc_fhir_overview_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF5D4037),
                     modifier = Modifier.padding(8.dp),
@@ -263,7 +261,7 @@ fun FhirConsentModelCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Consent Model",
+                    text = stringResource(R.string.app_hc_fhir_consent_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF4A148C),
@@ -271,17 +269,16 @@ fun FhirConsentModelCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Users explicitly grant access to specific medical record types. " +
-                    "This granular consent model ensures users have full control:",
+                text = stringResource(R.string.app_hc_fhir_consent_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
             Spacer(modifier = Modifier.height(6.dp))
-            ConsentStep("1", "App requests access to specific FHIR resource types")
-            ConsentStep("2", "System shows detailed consent screen with data descriptions")
-            ConsentStep("3", "User reviews and grants/denies each record type individually")
-            ConsentStep("4", "App can only access the granted record types")
-            ConsentStep("5", "User can revoke access at any time from Health Connect settings")
+            ConsentStep("1", stringResource(R.string.app_hc_fhir_consent_step_1))
+            ConsentStep("2", stringResource(R.string.app_hc_fhir_consent_step_2))
+            ConsentStep("3", stringResource(R.string.app_hc_fhir_consent_step_3))
+            ConsentStep("4", stringResource(R.string.app_hc_fhir_consent_step_4))
+            ConsentStep("5", stringResource(R.string.app_hc_fhir_consent_step_5))
         }
     }
 }
@@ -322,24 +319,22 @@ fun FhirDataFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Data Flow with Consent",
+                text = stringResource(R.string.app_hc_fhir_data_flow_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
 
-            FhirFlowStep("Health App", "Requests medical record access", Color(0xFF1565C0))
+            FhirFlowStep(stringResource(R.string.app_hc_fhir_flow_health_app), stringResource(R.string.app_hc_fhir_flow_health_app_desc), Color(0xFF1565C0))
             FhirFlowArrow()
-            FhirFlowStep("Health Connect", "Validates consent & permissions", Color(0xFF2E7D32))
+            FhirFlowStep(stringResource(R.string.app_hc_fhir_flow_health_connect), stringResource(R.string.app_hc_fhir_flow_health_connect_desc), Color(0xFF2E7D32))
             FhirFlowArrow()
-            FhirFlowStep("FHIR Records", "Returns authorized data only", Color(0xFF6A1B9A))
+            FhirFlowStep(stringResource(R.string.app_hc_fhir_flow_fhir_records), stringResource(R.string.app_hc_fhir_flow_fhir_records_desc), Color(0xFF6A1B9A))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "All data access is logged and auditable. Apps must declare " +
-                    "specific medical record permissions in their manifest and " +
-                    "receive explicit user consent at runtime.",
+                text = stringResource(R.string.app_hc_fhir_data_flow_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF1565C0),
             )
@@ -429,7 +424,7 @@ fun FhirRecordTypeCard(recordType: FhirRecordType) {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "FHIR Resource: ${recordType.fhirResource}",
+                    text = stringResource(R.string.app_hc_fhir_resource_label, recordType.fhirResource), // Demo: FHIR resource label
                     style = MaterialTheme.typography.labelSmall,
                     fontFamily = FontFamily.Monospace,
                     color = recordType.color,
@@ -459,7 +454,7 @@ fun FhirComparisonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Fitness Data vs Medical Records",
+                    text = stringResource(R.string.app_hc_fhir_comparison_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100),
@@ -469,26 +464,26 @@ fun FhirComparisonCard() {
 
             // Fitness data
             ComparisonSection(
-                title = "Fitness Data (API 34+)",
+                title = stringResource(R.string.app_hc_fhir_fitness_title),
                 color = Color(0xFF2E7D32),
                 items = listOf(
-                    "Steps, heart rate, exercise sessions",
-                    "User-entered or device-collected",
-                    "Health Connect fitness permissions",
-                    "Read/write by fitness apps",
+                    stringResource(R.string.app_hc_fhir_fitness_item_1),
+                    stringResource(R.string.app_hc_fhir_fitness_item_2),
+                    stringResource(R.string.app_hc_fhir_fitness_item_3),
+                    stringResource(R.string.app_hc_fhir_fitness_item_4),
                 ),
             )
             Spacer(modifier = Modifier.height(8.dp))
 
             // Medical records
             ComparisonSection(
-                title = "Medical Records (API 36+)",
+                title = stringResource(R.string.app_hc_fhir_medical_title),
                 color = Color(0xFF6A1B9A),
                 items = listOf(
-                    "Lab results, medications, allergies",
-                    "Clinician-authored medical data",
-                    "FHIR-specific medical permissions",
-                    "Read/write by health apps with consent",
+                    stringResource(R.string.app_hc_fhir_medical_item_1),
+                    stringResource(R.string.app_hc_fhir_medical_item_2),
+                    stringResource(R.string.app_hc_fhir_medical_item_3),
+                    stringResource(R.string.app_hc_fhir_medical_item_4),
                 ),
             )
         }
@@ -542,7 +537,7 @@ fun FhirCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

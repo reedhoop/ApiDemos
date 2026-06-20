@@ -50,11 +50,11 @@ public class FragmentHideShow extends Activity {
         Fragment fragment1 = fm.findFragmentById(R.id.fragment1);
         addShowHideListener(R.id.frag1hide, fragment1);
         final Button button1 = (Button)findViewById(R.id.frag1hide);
-        button1.setText(fragment1.isHidden() ? "Show" : "Hide");
+        button1.setText(fragment1.isHidden() ? R.string.show : R.string.app_hide);
         Fragment fragment2 = fm.findFragmentById(R.id.fragment2);
         addShowHideListener(R.id.frag2hide, fragment2);
         final Button button2 = (Button)findViewById(R.id.frag2hide);
-        button2.setText(fragment2.isHidden() ? "Show" : "Hide");
+        button2.setText(fragment2.isHidden() ? R.string.show : R.string.app_hide);
     }
 
     void addShowHideListener(int buttonId, final Fragment fragment) {
@@ -66,10 +66,10 @@ public class FragmentHideShow extends Activity {
                         android.R.animator.fade_out);
                 if (fragment.isHidden()) {
                     ft.show(fragment);
-                    button.setText("Hide");
+                    button.setText(R.string.app_hide);
                 } else {
                     ft.hide(fragment);
-                    button.setText("Show");
+                    button.setText(R.string.show);
                 }
                 ft.commit();
             }
@@ -84,7 +84,7 @@ public class FragmentHideShow extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.labeled_text_edit, container, false);
             View tv = v.findViewById(R.id.msg);
-            ((TextView)tv).setText("The fragment saves and restores this text.");
+            ((TextView)tv).setText(R.string.app_fragment_hide_show_first_msg);
 
             // Retrieve the text editor, and restore the last saved state if needed.
             mTextView = (TextView)v.findViewById(R.id.saved);
@@ -110,7 +110,7 @@ public class FragmentHideShow extends Activity {
                 Bundle savedInstanceState) {
             View v = inflater.inflate(R.layout.labeled_text_edit, container, false);
             View tv = v.findViewById(R.id.msg);
-            ((TextView)tv).setText("The TextView saves and restores this text.");
+            ((TextView)tv).setText(R.string.app_fragment_hide_show_second_msg);
 
             // Retrieve the text editor and tell it to save and restore its state.
             // Note that you will often set this in the layout XML, but since

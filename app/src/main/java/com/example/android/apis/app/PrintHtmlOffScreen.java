@@ -131,6 +131,6 @@ public class PrintHtmlOffScreen extends Activity {
         };
 
         // Pass in the ViewView's document adapter.
-        printManager.print("MotoGP stats", adapter, null);
+        printManager.print(getString(R.string.app_print_motogp_stats), adapter, null);
     }
 }

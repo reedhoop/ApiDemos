@@ -122,24 +122,24 @@ public class SearchInvoke extends Activity
         switch (mMenuMode.getSelectedItemPosition())
         {
         case MENUMODE_SEARCH_KEY:
-            item = menu.add( 0, 0, 0, "(Search Key)");
+            item = menu.add( 0, 0, 0, getString(R.string.app_search_menu_search_key));
             break;
             
         case MENUMODE_MENU_ITEM:
-            item = menu.add( 0, 0, 0, "Search");
+            item = menu.add( 0, 0, 0, getString(R.string.app_search_menu_search));
             item.setAlphabeticShortcut(SearchManager.MENU_KEY);
             break;
             
         case MENUMODE_TYPE_TO_SEARCH:
-            item = menu.add( 0, 0, 0, "(Type-To-Search)");
+            item = menu.add( 0, 0, 0, getString(R.string.app_search_menu_type_to_search));
             break;
             
         case MENUMODE_DISABLED:
-            item = menu.add( 0, 0, 0, "(Disabled)");
+            item = menu.add( 0, 0, 0, getString(R.string.app_search_menu_disabled));
             break;
         }
         
-        item = menu.add(0, 1, 0, "Clear History");
+        item = menu.add(0, 1, 0, getString(R.string.app_search_menu_clear_history));
         return true;
     }
     
@@ -151,9 +151,8 @@ public class SearchInvoke extends Activity
             switch (mMenuMode.getSelectedItemPosition()) {
             case MENUMODE_SEARCH_KEY:
                 new AlertDialog.Builder(this)
-                    .setMessage("To invoke search, dismiss this dialog and press the search key" +
-                                " (F5 on the simulator).")
-                    .setPositiveButton("OK", null)
+                    .setMessage(getString(R.string.app_search_dialog_search_key_msg))
+                    .setPositiveButton(android.R.string.ok, null)
                     .show();
                 break;
                 
@@ -163,15 +162,15 @@ public class SearchInvoke extends Activity
                 
             case MENUMODE_TYPE_TO_SEARCH:
                 new AlertDialog.Builder(this)
-                    .setMessage("To invoke search, dismiss this dialog and start typing.")
-                    .setPositiveButton("OK", null)
+                    .setMessage(getString(R.string.app_search_dialog_type_to_search_msg))
+                    .setPositiveButton(android.R.string.ok, null)
                     .show();
                 break;
                 
             case MENUMODE_DISABLED:
                 new AlertDialog.Builder(this)
-                    .setMessage("You have disabled search.")
-                    .setPositiveButton("OK", null)
+                    .setMessage(getString(R.string.app_search_dialog_disabled_msg))
+                    .setPositiveButton(android.R.string.ok, null)
                     .show();
                 break;
             }

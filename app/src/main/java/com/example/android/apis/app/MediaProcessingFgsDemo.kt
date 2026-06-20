@@ -57,9 +57,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates the mediaProcessing foreground service type (Android 15, API 35+).
@@ -91,12 +93,12 @@ fun MediaProcessingFgsDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Media Processing FGS") },
+                title = { Text(stringResource(R.string.app_media_proc_fgs_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -161,17 +163,14 @@ fun MediaProcessingOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "mediaProcessing FGS Type (Android 15)",
+                    text = stringResource(R.string.app_media_proc_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 15 (API 35) introduces the mediaProcessing foreground " +
-                    "service type for operations like media transcoding, file format " +
-                    "conversion, and audio/video processing. This type requires the " +
-                    "FOREGROUND_SERVICE_MEDIA_PROCESSING permission.",
+                text = stringResource(R.string.app_media_proc_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -184,16 +183,16 @@ fun MediaProcessingOverviewCard() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "Key Requirements:",
+                        text = stringResource(R.string.app_media_proc_key_req),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF0D47A1),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    MediaProcessingBullet("Declare android:foregroundServiceType=\"mediaProcessing\"")
-                    MediaProcessingBullet("Declare FOREGROUND_SERVICE_MEDIA_PROCESSING permission")
-                    MediaProcessingBullet("Pass FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING to startForeground()")
-                    MediaProcessingBullet("System enforces a 6-hour time limit per 24-hour period")
+                    MediaProcessingBullet("Declare android:foregroundServiceType=\"mediaProcessing\"") // Demo: manifest attribute
+                    MediaProcessingBullet("Declare FOREGROUND_SERVICE_MEDIA_PROCESSING permission") // Demo: permission constant
+                    MediaProcessingBullet("Pass FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING to startForeground()") // Demo: API constant
+                    MediaProcessingBullet("System enforces a 6-hour time limit per 24-hour period") // Demo: API behavior description
                 }
             }
         }
@@ -229,17 +228,17 @@ fun MediaProcessingUseCasesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Use Cases",
+                text = stringResource(R.string.app_media_proc_use_cases),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(8.dp))
-            UseCaseMediaEntry("Media Transcoding", "Convert video between formats (e.g., HEVC to AVC)")
-            UseCaseMediaEntry("File Format Conversion", "Convert audio/video files to different formats")
-            UseCaseMediaEntry("Audio Processing", "Apply effects, normalize audio, or re-encode")
-            UseCaseMediaEntry("Video Processing", "Compress, trim, or apply filters to video")
-            UseCaseMediaEntry("Export Operations", "Export edited media to a specific format")
+            UseCaseMediaEntry(stringResource(R.string.app_media_proc_uc_transcoding), stringResource(R.string.app_media_proc_uc_transcoding_desc))
+            UseCaseMediaEntry(stringResource(R.string.app_media_proc_uc_conversion), stringResource(R.string.app_media_proc_uc_conversion_desc))
+            UseCaseMediaEntry(stringResource(R.string.app_media_proc_uc_audio), stringResource(R.string.app_media_proc_uc_audio_desc))
+            UseCaseMediaEntry(stringResource(R.string.app_media_proc_uc_video), stringResource(R.string.app_media_proc_uc_video_desc))
+            UseCaseMediaEntry(stringResource(R.string.app_media_proc_uc_export), stringResource(R.string.app_media_proc_uc_export_desc))
         }
     }
 }
@@ -287,7 +286,7 @@ fun MediaProcessingTimeLimitCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Time Limit: 6 Hours per 24-Hour Period",
+                    text = stringResource(R.string.app_media_proc_time_limit_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100),
@@ -295,9 +294,7 @@ fun MediaProcessingTimeLimitCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "The system allows mediaProcessing FGS to run for up to 6 hours " +
-                    "within every 24-hour period. This limit is shared across all " +
-                    "mediaProcessing FGS instances from your app.",
+                text = stringResource(R.string.app_media_proc_time_limit_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFBF360C),
             )
@@ -316,18 +313,18 @@ fun MediaProcessingTimeLimitCard() {
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            text = "0h",
+                            text = "0h", // Demo: technical label
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFFE65100),
                         )
                         Text(
-                            text = "6h limit",
+                            text = "6h limit", // Demo: technical label
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFE65100),
                         )
                         Text(
-                            text = "24h",
+                            text = "24h", // Demo: technical label
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFFE65100),
                         )
@@ -350,7 +347,7 @@ fun MediaProcessingTimeLimitCard() {
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Example: 1.5 hours used of 6-hour limit",
+                        text = stringResource(R.string.app_media_proc_time_limit_example),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFBF360C),
                     )
@@ -376,8 +373,7 @@ fun MediaProcessingTimeLimitCard() {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "When the time limit is reached, the system stops the " +
-                            "service and the app receives a callback to handle cleanup.",
+                        text = stringResource(R.string.app_media_proc_time_limit_warning),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFC62828),
                     )
@@ -397,13 +393,13 @@ fun MediaProcessingManifestCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Manifest Declaration",
+                text = stringResource(R.string.app_media_proc_manifest_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(8.dp))
-            CodeSnippetMediaProcessing(
+            CodeSnippetMediaProcessing( // Demo: code snippet
                 "<!-- Required permissions -->\n" +
                     "<uses-permission android:name=\n" +
                     "  \"android.permission.FOREGROUND_SERVICE\" />\n" +
@@ -432,13 +428,13 @@ fun MediaProcessingCodePatternCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Starting the Service",
+                text = stringResource(R.string.app_media_proc_starting_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF4A148C),
             )
             Spacer(modifier = Modifier.height(8.dp))
-            CodeSnippetMediaProcessing(
+            CodeSnippetMediaProcessing( // Demo: code snippet
                 "// Inside your Service subclass\n" +
                     "override fun onStartCommand(\n" +
                     "  intent: Intent?,\n" +
@@ -483,7 +479,7 @@ fun MediaProcessingComparisonCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Comparison with Other FGS Types",
+                    text = stringResource(R.string.app_media_proc_comparison_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF2E7D32),
@@ -491,10 +487,10 @@ fun MediaProcessingComparisonCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
 
-            FgsComparisonRow("mediaPlayback", "Music/podcast playback", "No time limit", Color(0xFF4CAF50))
-            FgsComparisonRow("location", "Navigation/tracking", "No time limit", Color(0xFF4CAF50))
-            FgsComparisonRow("health", "Health data collection", "No time limit", Color(0xFFFF9800))
-            FgsComparisonRow("mediaProcessing", "Media transcoding", "6h / 24h limit", Color(0xFF2196F3))
+            FgsComparisonRow("mediaPlayback", "Music/podcast playback", "No time limit", Color(0xFF4CAF50)) // Demo: FGS type name, use case desc, time limit used in logic
+            FgsComparisonRow("location", "Navigation/tracking", "No time limit", Color(0xFF4CAF50)) // Demo: FGS type name, use case desc, time limit used in logic
+            FgsComparisonRow("health", "Health data collection", "No time limit", Color(0xFFFF9800)) // Demo: FGS type name, use case desc, time limit used in logic
+            FgsComparisonRow("mediaProcessing", "Media transcoding", "6h / 24h limit", Color(0xFF2196F3)) // Demo: FGS type name, use case desc, time limit used in logic
         }
     }
 }
@@ -564,19 +560,19 @@ fun MediaProcessingBestPracticesCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Best Practices",
+                    text = stringResource(R.string.app_best_practices),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            BestPracticeEntry("Use WorkManager for longer tasks that don't need FGS")
-            BestPracticeEntry("Only use mediaProcessing FGS for time-sensitive processing")
-            BestPracticeEntry("Monitor time usage to stay within the 6-hour limit")
-            BestPracticeEntry("Handle service stop callbacks gracefully")
-            BestPracticeEntry("Save progress periodically so work can resume if stopped")
-            BestPracticeEntry("Show clear notification explaining what's being processed")
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_1))
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_2))
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_3))
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_4))
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_5))
+            BestPracticeEntry(stringResource(R.string.app_media_proc_bp_6))
         }
     }
 }
@@ -610,13 +606,13 @@ fun MediaProcessingCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Complete Implementation Pattern",
+                text = stringResource(R.string.app_media_proc_impl_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            CodeSnippetMediaProcessing(
+            CodeSnippetMediaProcessing( // Demo: code snippet
                 "class MediaProcessingService :\n" +
                     "  Service() {\n" +
                     "\n" +

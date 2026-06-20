@@ -29,6 +29,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.android.apis.EdgeToEdgeHelper;
+import com.example.android.apis.R;
 
 import java.text.NumberFormat;
 import java.util.Currency;
@@ -72,7 +73,7 @@ public class PerAppLocaleDemo extends Activity {
         TextView header = new TextView(this);
         header.setTextSize(20);
         header.setPadding(0, 0, 0, 16);
-        header.setText("Per-App Locale Demo (API 33+)");
+        header.setText(getString(R.string.app_per_app_locale_demo_title));
         layout.addView(header);
 
         // Status
@@ -102,7 +103,7 @@ public class PerAppLocaleDemo extends Activity {
 
         // Reset button
         Button resetBtn = new Button(this);
-        resetBtn.setText("Reset to System Default");
+        resetBtn.setText(getString(R.string.app_per_app_locale_reset));
         resetBtn.setOnClickListener(v -> setAppLocale(null));
         layout.addView(resetBtn);
 
@@ -110,12 +111,7 @@ public class PerAppLocaleDemo extends Activity {
         TextView apiInfo = new TextView(this);
         apiInfo.setPadding(0, 24, 0, 0);
         apiInfo.setTextSize(12);
-        apiInfo.setText("Android 14 additions:\n"
-                + "• LocaleManager.setOverrideLocaleConfig() - dynamic config\n"
-                + "• LocaleManager.getOverrideLocaleConfig() - get override\n"
-                + "• AGP auto-generates localeConfig from resources\n\n"
-                + "Note: Requires locales-config.xml in res/xml/ and\n"
-                + "android:localeConfig in AndroidManifest.xml");
+        apiInfo.setText(getString(R.string.app_per_app_locale_api_info));
         layout.addView(apiInfo);
 
         ScrollView scrollView = new ScrollView(this);
@@ -141,8 +137,7 @@ public class PerAppLocaleDemo extends Activity {
         } else {
             // Pre-33: use AppCompatDelegate
             // AppCompatDelegate.setApplicationLocales(localeList)
-            mStatusText.setText("Per-app locale requires API 33+.\n"
-                    + "Use AppCompatDelegate for backward compatibility.");
+            mStatusText.setText(getString(R.string.app_per_app_locale_requires_api33));
         }
         updateStatus();
     }

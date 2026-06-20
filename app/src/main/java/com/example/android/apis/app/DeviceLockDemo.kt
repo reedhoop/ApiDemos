@@ -71,11 +71,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.example.android.apis.R
 
 /**
  * Demonstrates Device Lock / KeyguardManager API and BiometricPrompt.
@@ -114,7 +116,7 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
     var isDeviceSecure by remember { mutableStateOf(keyguardManager.isDeviceSecure) }
     var isKeyguardLocked by remember { mutableStateOf(keyguardManager.isKeyguardLocked) }
     var isAuthenticated by remember { mutableStateOf(false) }
-    var authResult by remember { mutableStateOf("Not authenticated") }
+    var authResult by remember { mutableStateOf(context.getString(R.string.app_device_lock_not_authenticated)) }
 
     // Monitor keyguard state changes
     DisposableEffect(Unit) {
@@ -124,14 +126,14 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
                     Intent.ACTION_SCREEN_OFF -> {
                         isKeyguardLocked = true
                         isAuthenticated = false
-                        authResult = "Device locked — authentication cleared"
+                        authResult = context.getString(R.string.app_device_lock_device_locked)
                     }
                     Intent.ACTION_SCREEN_ON -> {
                         isKeyguardLocked = keyguardManager.isKeyguardLocked
                     }
                     Intent.ACTION_USER_PRESENT -> {
                         isKeyguardLocked = false
-                        authResult = "User unlocked device"
+                        authResult = context.getString(R.string.app_device_lock_user_unlocked)
                     }
                 }
             }
@@ -158,12 +160,12 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Secure Notes") },
+                title = { Text(stringResource(R.string.app_device_lock_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -199,10 +201,10 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
                     isAuthenticated = isAuthenticated,
                     onAuthenticate = {
                         if (!isDeviceSecure) {
-                            authResult = "Device has no lock set up. Set a PIN in Settings first."
+                            authResult = context.getString(R.string.app_device_lock_auth_no_lock)
                             Toast.makeText(
                                 context,
-                                "Please set up a device lock in Settings",
+                                context.getString(R.string.app_device_lock_no_lock_toast),
                                 Toast.LENGTH_LONG,
                             ).show()
                             return@SecretNoteCard
@@ -210,9 +212,9 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
 
                         val executor = ContextCompat.getMainExecutor(activity)
                         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-                            .setTitle("View Secret Note")
-                            .setSubtitle("Authenticate to reveal your secure note")
-                            .setDescription("Use your fingerprint, face, or device PIN")
+                            .setTitle(context.getString(R.string.app_device_lock_biometric_title))
+                            .setSubtitle(context.getString(R.string.app_device_lock_biometric_subtitle))
+                            .setDescription(context.getString(R.string.app_device_lock_biometric_desc))
                             .setAllowedAuthenticators(
                                 BiometricManager.Authenticators.BIOMETRIC_STRONG or
                                     BiometricManager.Authenticators.DEVICE_CREDENTIAL,
@@ -227,18 +229,18 @@ fun DeviceLockDemoScreen(onBack: () -> Unit) {
                                     result: BiometricPrompt.AuthenticationResult,
                                 ) {
                                     isAuthenticated = true
-                                    authResult = "SUCCESS — Authentication succeeded!"
+                                    authResult = context.getString(R.string.app_device_lock_auth_success)
                                 }
 
                                 override fun onAuthenticationFailed() {
-                                    authResult = "FAILED — Not recognized"
+                                    authResult = context.getString(R.string.app_device_lock_auth_failed)
                                 }
 
                                 override fun onAuthenticationError(
                                     errorCode: Int,
                                     errString: CharSequence,
                                 ) {
-                                    authResult = "ERROR ($errorCode) — $errString"
+                                    authResult = context.getString(R.string.app_device_lock_auth_error, errorCode, errString)
                                 }
                             },
                         )
@@ -295,31 +297,26 @@ private fun DeviceLockOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Device Lock & Authentication",
+                    text = stringResource(R.string.app_device_lock_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Protect sensitive content by requiring device authentication " +
-                    "before displaying it. KeyguardManager checks the device lock state, " +
-                    "while BiometricPrompt provides the modern authentication dialog.",
+                text = stringResource(R.string.app_device_lock_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key APIs:",
+                text = stringResource(R.string.app_device_lock_key_apis),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• KeyguardManager.isDeviceSecure() — has PIN/pattern/password\n" +
-                    "• KeyguardManager.isKeyguardLocked() — is currently locked\n" +
-                    "• BiometricPrompt — modern authentication (recommended)\n" +
-                    "• BroadcastReceiver — monitor lock/unlock state",
+                text = stringResource(R.string.app_device_lock_key_apis_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -340,7 +337,7 @@ private fun DeviceSecurityStatusCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Device Security Status",
+                    text = stringResource(R.string.app_device_lock_security_status),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -365,8 +362,7 @@ private fun DeviceSecurityStatusCard(
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = if (isDeviceSecure) "Device has a lock (PIN/pattern/password)"
-                        else "No device lock set up",
+                        text = if (isDeviceSecure) stringResource(R.string.app_device_lock_secure_yes) else stringResource(R.string.app_device_lock_secure_no),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -399,8 +395,7 @@ private fun DeviceSecurityStatusCard(
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = if (isKeyguardLocked) "Device is currently locked"
-                        else "Device is currently unlocked",
+                        text = if (isKeyguardLocked) stringResource(R.string.app_device_lock_locked_yes) else stringResource(R.string.app_device_lock_locked_no),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -438,7 +433,7 @@ private fun SecretNoteCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Secret Note",
+                    text = stringResource(R.string.app_device_lock_secret_note_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -452,16 +447,14 @@ private fun SecretNoteCard(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Meeting Notes — Project Alpha",
+                            text = stringResource(R.string.app_device_lock_secret_content_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF1B5E20),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "The launch date is set for Q3 2026. " +
-                                "Budget approved: $2.5M. Key stakeholders: " +
-                                "Sarah, Mike, and the board. Keep this confidential!",
+                            text = stringResource(R.string.app_device_lock_secret_content),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF2E7D32),
                         )
@@ -469,7 +462,7 @@ private fun SecretNoteCard(
                 }
             } else {
                 Text(
-                    text = "This note is protected. Authenticate to reveal the content.",
+                    text = stringResource(R.string.app_device_lock_note_protected),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -485,7 +478,7 @@ private fun SecretNoteCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(if (isAuthenticated) "Re-authenticate" else "View Secret Note")
+                Text(if (isAuthenticated) stringResource(R.string.app_device_lock_reauthenticate) else stringResource(R.string.app_device_lock_view_note))
             }
         }
     }
@@ -505,7 +498,7 @@ private fun AuthResultCard(result: String) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Authentication Result",
+                    text = stringResource(R.string.app_device_lock_auth_result),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -534,7 +527,7 @@ private fun ApiComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "KeyguardManager vs BiometricPrompt",
+                    text = stringResource(R.string.app_device_lock_comparison_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -552,17 +545,14 @@ private fun ApiComparisonCard() {
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
-                            text = "KeyguardManager",
+                            text = stringResource(R.string.app_device_lock_kg_title),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFFC62828),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "• Check lock state only\n" +
-                                "• createConfirmDeviceCredentialIntent() is deprecated\n" +
-                                "• No biometric support\n" +
-                                "• Use for state checking only",
+                            text = stringResource(R.string.app_device_lock_kg_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFC62828),
                         )
@@ -577,17 +567,14 @@ private fun ApiComparisonCard() {
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         Text(
-                            text = "BiometricPrompt",
+                            text = stringResource(R.string.app_device_lock_bp_title),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF2E7D32),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "• Modern auth dialog\n" +
-                                "• Fingerprint, face, PIN\n" +
-                                "• CryptoObject support\n" +
-                                "• Recommended approach",
+                            text = stringResource(R.string.app_device_lock_bp_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF2E7D32),
                         )
@@ -616,20 +603,14 @@ private fun Android14ChangesCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Android 14+ Changes",
+                    text = stringResource(R.string.app_device_lock_android14_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "• Foreground service restrictions affect keyguard-related operations\n" +
-                    "• Apps must declare foreground service types for certain operations\n" +
-                    "• Best practice: Use BiometricPrompt for authentication instead of " +
-                    "KeyguardManager\n" +
-                    "• KeyguardManager is still useful for checking lock state\n" +
-                    "• requestDismissKeyguard() requires the SHOW_WHEN_LOCKED permission " +
-                    "on Android 14+",
+                text = stringResource(R.string.app_device_lock_android14_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -647,30 +628,30 @@ private fun DeviceLockBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Check isDeviceSecure() first",
-                "Before requesting authentication, verify the device has a lock set up.",
+                stringResource(R.string.app_device_lock_bp_check_secure),
+                stringResource(R.string.app_device_lock_bp_check_secure_desc),
             )
             BestPracticeRow(
-                "Use BiometricPrompt for authentication",
-                "It supports fingerprint, face, and device credential (PIN/pattern/password).",
+                stringResource(R.string.app_device_lock_bp_use_biometric),
+                stringResource(R.string.app_device_lock_bp_use_biometric_desc),
             )
             BestPracticeRow(
-                "Use KeyguardManager for state checking",
-                "isDeviceSecure() and isKeyguardLocked() are still the right APIs for checking state.",
+                stringResource(R.string.app_device_lock_bp_use_keyguard),
+                stringResource(R.string.app_device_lock_bp_use_keyguard_desc),
             )
             BestPracticeRow(
-                "Clear sensitive data on lock",
-                "Monitor ACTION_SCREEN_OFF to clear authenticated state when device is locked.",
+                stringResource(R.string.app_device_lock_bp_clear_on_lock),
+                stringResource(R.string.app_device_lock_bp_clear_on_lock_desc),
             )
             BestPracticeRow(
-                "Don't use deprecated APIs",
-                "Avoid createConfirmDeviceCredentialIntent() — use BiometricPrompt instead.",
+                stringResource(R.string.app_device_lock_bp_no_deprecated),
+                stringResource(R.string.app_device_lock_bp_no_deprecated_desc),
             )
         }
     }
@@ -716,7 +697,7 @@ private fun DeviceLockCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

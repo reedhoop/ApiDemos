@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -54,6 +55,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 
 /**
  * Demonstrates CameraX - the Jetpack camera library that replaces
@@ -92,12 +94,12 @@ fun CameraXDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("CameraX") },
+                title = { Text(stringResource(R.string.app_camerax_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -166,25 +168,22 @@ private fun CameraXOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is CameraX?",
+                    text = stringResource(R.string.app_camerax_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "CameraX is a Jetpack library that provides a consistent, " +
-                    "easy-to-use API for camera access across all Android devices. " +
-                    "It replaces the older Camera1 and Camera2 APIs with a simpler, " +
-                    "lifecycle-aware interface.",
+                text = stringResource(R.string.app_camerax_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Camera1 \u2192 Simple but limited, deprecated\n" +
-                    "Camera2 \u2192 Powerful but complex API\n" +
-                    "CameraX \u2192 Best of both: simple + powerful",
+                text = "Camera1 \u2192 Simple but limited, deprecated\n" + // Demo: API comparison
+                    "Camera2 \u2192 Powerful but complex API\n" + // Demo: API comparison
+                    "CameraX \u2192 Best of both: simple + powerful", // Demo: API comparison
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -203,16 +202,16 @@ private fun CameraXBenefitsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Key Benefits",
+                text = stringResource(R.string.app_camerax_benefits_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            BenefitRow("Device Compatibility", "Consistent behavior across 98%+ of Android devices")
-            BenefitRow("Ease of Use", "Simple use-case based API (Preview, Capture, Analysis)")
-            BenefitRow("Lifecycle-Aware", "Automatically starts/stops with Activity lifecycle")
-            BenefitRow("Device Rotation", "Handles rotation without extra code")
-            BenefitRow("Camera2 Interop", "Can access Camera2 features when needed")
+            BenefitRow(stringResource(R.string.app_camerax_benefit_compat), stringResource(R.string.app_camerax_benefit_compat_desc))
+            BenefitRow(stringResource(R.string.app_camerax_benefit_ease), stringResource(R.string.app_camerax_benefit_ease_desc))
+            BenefitRow(stringResource(R.string.app_camerax_benefit_lifecycle), stringResource(R.string.app_camerax_benefit_lifecycle_desc))
+            BenefitRow(stringResource(R.string.app_camerax_benefit_rotation), stringResource(R.string.app_camerax_benefit_rotation_desc))
+            BenefitRow(stringResource(R.string.app_camerax_benefit_interop), stringResource(R.string.app_camerax_benefit_interop_desc))
         }
     }
 }
@@ -252,7 +251,7 @@ private fun CameraXUseCasesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "3 Core Use Cases",
+                text = stringResource(R.string.app_camerax_use_cases_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -269,13 +268,12 @@ private fun CameraXUseCasesCard() {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Preview",
+                        text = stringResource(R.string.app_camerax_preview),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Displays a live camera feed on screen. " +
-                            "Binds to a PreviewView in your layout.",
+                        text = stringResource(R.string.app_camerax_preview_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -295,13 +293,12 @@ private fun CameraXUseCasesCard() {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "ImageCapture",
+                        text = stringResource(R.string.app_camerax_image_capture),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Captures photos. Supports JPEG and RAW output. " +
-                            "Can save to file, MediaStore, or in-memory buffer.",
+                        text = stringResource(R.string.app_camerax_image_capture_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -321,13 +318,12 @@ private fun CameraXUseCasesCard() {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "VideoCapture",
+                        text = stringResource(R.string.app_camerax_video_capture),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Records video with audio. Supports recording to " +
-                            "MediaStore. Requires Recorder and OutputOptions.",
+                        text = stringResource(R.string.app_camerax_video_capture_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -347,24 +343,23 @@ private fun PermissionFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Camera Permission Flow",
+                text = stringResource(R.string.app_camerax_perm_flow_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Camera access requires the CAMERA runtime permission. " +
-                    "The recommended flow is:",
+                text = stringResource(R.string.app_camerax_perm_flow_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "1. Check if permission is already granted\n" +
-                    "2. If not, check shouldShowRequestPermissionRationale()\n" +
-                    "3. Request permission using ActivityResultContracts\n" +
-                    "4. Handle the result (granted/denied)\n" +
-                    "5. If denied, show explanation and direct to Settings",
+                text = "1. Check if permission is already granted\n" + // Demo: code flow
+                    "2. If not, check shouldShowRequestPermissionRationale()\n" + // Demo: code flow
+                    "3. Request permission using ActivityResultContracts\n" + // Demo: code flow
+                    "4. Handle the result (granted/denied)\n" + // Demo: code flow
+                    "5. If denied, show explanation and direct to Settings", // Demo: code flow
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -401,23 +396,22 @@ private fun LifecycleBindingCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "ProcessCameraProvider & Lifecycle Binding",
+                text = stringResource(R.string.app_camerax_lifecycle_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "ProcessCameraProvider is the main entry point for CameraX. " +
-                    "It manages camera lifecycle and binds use cases to the camera:",
+                text = stringResource(R.string.app_camerax_lifecycle_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "\u2022 CameraSelector \u2014 choose front or back camera\n" +
-                    "\u2022 bindToLifecycle() \u2014 automatically start/stop with lifecycle\n" +
-                    "\u2022 unbindAll() \u2014 stop all camera use cases\n" +
-                    "\u2022 Use cases are combined: preview + capture simultaneously",
+                text = "\u2022 CameraSelector \u2014 choose front or back camera\n" + // Demo: API reference
+                    "\u2022 bindToLifecycle() \u2014 automatically start/stop with lifecycle\n" + // Demo: API reference
+                    "\u2022 unbindAll() \u2014 stop all camera use cases\n" + // Demo: API reference
+                    "\u2022 Use cases are combined: preview + capture simultaneously", // Demo: API reference
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -435,7 +429,7 @@ private fun CameraXCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

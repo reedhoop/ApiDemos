@@ -64,15 +64,15 @@ public class ActionBarDisplayOptions extends Activity implements View.OnClickLis
         bar.setCustomView(mCustomView,
                 new ActionBar.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
-        bar.addTab(bar.newTab().setText("Tab 1").setTabListener(this));
-        bar.addTab(bar.newTab().setText("Tab 2").setTabListener(this));
-        bar.addTab(bar.newTab().setText("Tab 3").setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.app_action_bar_tab_1).setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.app_action_bar_tab_2).setTabListener(this));
+        bar.addTab(bar.newTab().setText(R.string.app_action_bar_tab_3).setTabListener(this));
 
         final ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
                 android.R.layout.simple_list_item_1);
-        adapter.add("Item 1");
-        adapter.add("Item 2");
-        adapter.add("Item 3");
+        adapter.add(getString(R.string.app_action_bar_item_1));
+        adapter.add(getString(R.string.app_action_bar_item_2));
+        adapter.add(getString(R.string.app_action_bar_item_3));
         bar.setListNavigationCallbacks(adapter, this);
     }
 

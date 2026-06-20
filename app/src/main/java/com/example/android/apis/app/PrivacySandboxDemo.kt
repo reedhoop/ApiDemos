@@ -58,9 +58,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Privacy Sandbox / SDK Runtime on Android 16.
@@ -102,44 +104,36 @@ fun PrivacySandboxDemoScreen(onBack: () -> Unit) {
 
     val apis = listOf(
         SandboxApi(
-            name = "Topics API",
+            name = stringResource(R.string.app_ps_api_topics),
             icon = Icons.Filled.Interests,
             color = Color(0xFF2E7D32),
             bgColor = Color(0xFFE8F5E9),
-            description = "Provides interest-based advertising without cross-app tracking. " +
-                "The system determines topics of interest based on app usage and shares " +
-                "them with advertisers in a privacy-preserving way.",
-            benefit = "No cross-app tracking needed for relevant ads",
+            description = stringResource(R.string.app_ps_api_topics_desc),
+            benefit = stringResource(R.string.app_ps_api_topics_benefit),
         ),
         SandboxApi(
-            name = "Attribution Reporting API",
+            name = stringResource(R.string.app_ps_api_attribution),
             icon = Icons.Filled.Visibility,
             color = Color(0xFF1565C0),
             bgColor = Color(0xFFE3F2FD),
-            description = "Measures ad effectiveness privately using differential privacy. " +
-                "Reports are aggregated and noisy to prevent user identification while " +
-                "still providing useful measurement data.",
-            benefit = "Measure ad impact without tracking individuals",
+            description = stringResource(R.string.app_ps_api_attribution_desc),
+            benefit = stringResource(R.string.app_ps_api_attribution_benefit),
         ),
         SandboxApi(
-            name = "Protected Audiences API",
+            name = stringResource(R.string.app_ps_api_protected_audiences),
             icon = Icons.Filled.GppGood,
             color = Color(0xFF6A1B9A),
             bgColor = Color(0xFFF3E5F5),
-            description = "Enables custom audience targeting and remarketing without " +
-                "sharing user data with third parties. Bidding happens on-device " +
-                "to keep data private.",
-            benefit = "Relevant ads without sharing personal data",
+            description = stringResource(R.string.app_ps_api_protected_audiences_desc),
+            benefit = stringResource(R.string.app_ps_api_protected_audiences_benefit),
         ),
         SandboxApi(
-            name = "SDK Runtime",
+            name = stringResource(R.string.app_ps_api_sdk_runtime),
             icon = Icons.Filled.Storage,
             color = Color(0xFFE65100),
             bgColor = Color(0xFFFFF3E0),
-            description = "SDKs run in an isolated environment separate from the app. " +
-                "This prevents SDKs from accessing data they don't need and limits " +
-                "the impact of potential security vulnerabilities.",
-            benefit = "Isolated SDK execution for better security",
+            description = stringResource(R.string.app_ps_api_sdk_runtime_desc),
+            benefit = stringResource(R.string.app_ps_api_sdk_runtime_benefit),
         ),
     )
 
@@ -147,12 +141,12 @@ fun PrivacySandboxDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Privacy Sandbox") },
+                title = { Text(stringResource(R.string.app_ps_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -213,17 +207,14 @@ fun PrivacySandboxOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Privacy Sandbox (Android 16)",
+                    text = stringResource(R.string.app_ps_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Privacy Sandbox on Android is a framework that aims to create " +
-                    "privacy-preserving alternatives to cross-app tracking for advertising. " +
-                    "It provides APIs for interest-based advertising, ad measurement, " +
-                    "and custom audience targeting while protecting user privacy.",
+                text = stringResource(R.string.app_ps_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -235,8 +226,7 @@ fun PrivacySandboxOverviewCard() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Note: This is an informational demo. Full Privacy Sandbox " +
-                        "implementation requires ad tech partner registration and setup.",
+                    text = stringResource(R.string.app_ps_overview_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF5D4037),
                     modifier = Modifier.padding(8.dp),
@@ -256,7 +246,7 @@ fun DataFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Data Flow with Privacy Protections",
+                text = stringResource(R.string.app_ps_data_flow_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
@@ -264,26 +254,26 @@ fun DataFlowCard() {
             Spacer(modifier = Modifier.height(10.dp))
 
             // Flow visualization
-            FlowStep("App", "Requests ad or measurement", Color(0xFF1565C0))
+            FlowStep(stringResource(R.string.app_ps_flow_app), stringResource(R.string.app_ps_flow_app_desc), Color(0xFF1565C0))
             FlowArrow()
-            FlowStep("SDK Runtime", "Isolated execution environment", Color(0xFF2E7D32))
+            FlowStep(stringResource(R.string.app_ps_flow_sdk_runtime), stringResource(R.string.app_ps_flow_sdk_runtime_desc), Color(0xFF2E7D32))
             FlowArrow()
-            FlowStep("Privacy APIs", "Topics, Attribution, Protected Audiences", Color(0xFF6A1B9A))
+            FlowStep(stringResource(R.string.app_ps_flow_privacy_apis), stringResource(R.string.app_ps_flow_privacy_apis_desc), Color(0xFF6A1B9A))
             FlowArrow()
-            FlowStep("Ad Tech Server", "Receives privacy-preserving data", Color(0xFFE65100))
+            FlowStep(stringResource(R.string.app_ps_flow_ad_tech), stringResource(R.string.app_ps_flow_ad_tech_desc), Color(0xFFE65100))
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key privacy protections at each step:",
+                text = stringResource(R.string.app_ps_protections_title),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
             )
             Spacer(modifier = Modifier.height(4.dp))
-            PrivacyProtectionPoint("SDK Runtime isolates third-party code from app data")
-            PrivacyProtectionPoint("Topics are coarse-grained and reset weekly")
-            PrivacyProtectionPoint("Attribution reports are aggregated with noise")
-            PrivacyProtectionPoint("Bidding happens on-device for Protected Audiences")
+            PrivacyProtectionPoint(stringResource(R.string.app_ps_protection_sdk))
+            PrivacyProtectionPoint(stringResource(R.string.app_ps_protection_topics))
+            PrivacyProtectionPoint(stringResource(R.string.app_ps_protection_attribution))
+            PrivacyProtectionPoint(stringResource(R.string.app_ps_protection_bidding))
         }
     }
 }
@@ -421,17 +411,17 @@ fun UserBenefitsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Benefits for Users",
+                text = stringResource(R.string.app_ps_benefits_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(8.dp))
-            UserBenefitEntry("No Cross-App Tracking", "Your activity across apps is not tracked or shared")
-            UserBenefitEntry("Transparent Data Usage", "You can see and control what data is used for ads")
-            UserBenefitEntry("Reduced Data Collection", "Only necessary data is processed, with privacy guarantees")
-            UserBenefitEntry("On-Device Processing", "Sensitive operations like ad bidding happen locally")
-            UserBenefitEntry("User Controls", "You can opt out of interest-based advertising anytime")
+            UserBenefitEntry(stringResource(R.string.app_ps_benefit_tracking_title), stringResource(R.string.app_ps_benefit_tracking_desc))
+            UserBenefitEntry(stringResource(R.string.app_ps_benefit_transparent_title), stringResource(R.string.app_ps_benefit_transparent_desc))
+            UserBenefitEntry(stringResource(R.string.app_ps_benefit_reduced_title), stringResource(R.string.app_ps_benefit_reduced_desc))
+            UserBenefitEntry(stringResource(R.string.app_ps_benefit_ondevice_title), stringResource(R.string.app_ps_benefit_ondevice_desc))
+            UserBenefitEntry(stringResource(R.string.app_ps_benefit_controls_title), stringResource(R.string.app_ps_benefit_controls_desc))
         }
     }
 }
@@ -471,12 +461,13 @@ fun PrivacySandboxCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
+            // Demo: code snippet
             CodeSnippetPrivacy(
                 "// Check Privacy Sandbox availability\n" +
                     "val sandboxAvailable =\n" +
@@ -484,6 +475,7 @@ fun PrivacySandboxCodeReferenceCard() {
                     "    .isPrivacySandboxAvailable()",
             )
             Spacer(modifier = Modifier.height(6.dp))
+            // Demo: code snippet
             CodeSnippetPrivacy(
                 "// Topics API - Get user topics\n" +
                     "val topicsClient = Topics.getClient(\n" +
@@ -499,6 +491,7 @@ fun PrivacySandboxCodeReferenceCard() {
                     "}",
             )
             Spacer(modifier = Modifier.height(6.dp))
+            // Demo: code snippet
             CodeSnippetPrivacy(
                 "// SDK Runtime integration\n" +
                     "// In AndroidManifest.xml:\n" +

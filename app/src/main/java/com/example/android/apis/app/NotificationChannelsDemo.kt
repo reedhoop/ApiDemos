@@ -63,11 +63,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.example.android.apis.R
 
 /**
  * Demonstrates Notification Channels - required since API 26
@@ -95,22 +97,22 @@ class NotificationChannelsDemo : ComponentActivity() {
 /** Channel definitions. */
 data class ChannelDef(
     val id: String,
-    val name: String,
+    val nameResId: Int,
     val importance: Int,
-    val description: String,
+    val descriptionResId: Int,
 )
 
 private val channelDefs = listOf(
-    ChannelDef("channel_min", "Min Priority", NotificationManager.IMPORTANCE_MIN,
-        "Shows in shade, no alert. Lowest importance."),
-    ChannelDef("channel_low", "Low Priority", NotificationManager.IMPORTANCE_LOW,
-        "Shows in shade, no sound. Like silent notifications."),
-    ChannelDef("channel_default", "Default Priority", NotificationManager.IMPORTANCE_DEFAULT,
-        "Shows everywhere, makes sound. Standard notifications."),
-    ChannelDef("channel_high", "High Priority", NotificationManager.IMPORTANCE_HIGH,
-        "Shows everywhere, makes sound, peeks. Urgent notifications."),
-    ChannelDef("channel_max", "Max Priority", NotificationManager.IMPORTANCE_MAX,
-        "Shows everywhere, makes sound, peeks, full screen. Critical alerts."),
+    ChannelDef("channel_min", R.string.app_notification_channel_min_name, NotificationManager.IMPORTANCE_MIN,
+        R.string.app_notification_channel_min_desc),
+    ChannelDef("channel_low", R.string.app_notification_channel_low_name, NotificationManager.IMPORTANCE_LOW,
+        R.string.app_notification_channel_low_desc),
+    ChannelDef("channel_default", R.string.app_notification_channel_default_name, NotificationManager.IMPORTANCE_DEFAULT,
+        R.string.app_notification_channel_default_desc),
+    ChannelDef("channel_high", R.string.app_notification_channel_high_name, NotificationManager.IMPORTANCE_HIGH,
+        R.string.app_notification_channel_high_desc),
+    ChannelDef("channel_max", R.string.app_notification_channel_max_name, NotificationManager.IMPORTANCE_MAX,
+        R.string.app_notification_channel_max_desc),
 )
 
 /** Composable for the Notification Channels demo screen. */
@@ -125,12 +127,12 @@ fun NotificationChannelsDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Notification Channels") },
+                title = { Text(stringResource(R.string.app_notification_channels_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -158,13 +160,13 @@ fun NotificationChannelsDemoScreen(onBack: () -> Unit) {
                 CreateChannelsCard(
                     onCreateChannels = {
                         createChannels(context)
-                        statusMessage = "All channels created!"
-                        Toast.makeText(context, "Channels created!", Toast.LENGTH_SHORT).show()
+                        statusMessage = context.getString(R.string.app_notification_channels_all_created)
+                        Toast.makeText(context, context.getString(R.string.app_notification_channels_created_toast), Toast.LENGTH_SHORT).show()
                     },
                     onCreateGroup = {
                         createChannelGroup(context)
-                        statusMessage = "Channel group created!"
-                        Toast.makeText(context, "Group created!", Toast.LENGTH_SHORT).show()
+                        statusMessage = context.getString(R.string.app_notification_channels_group_created)
+                        Toast.makeText(context, context.getString(R.string.app_notification_channels_group_created_toast), Toast.LENGTH_SHORT).show()
                     },
                 )
             }
@@ -174,7 +176,7 @@ fun NotificationChannelsDemoScreen(onBack: () -> Unit) {
                 SendNotificationsCard(
                     onSendNotification = { channelDef ->
                         sendNotificationOnChannel(context, channelDef)
-                        statusMessage = "Sent on: ${channelDef.name}"
+                        statusMessage = context.getString(R.string.app_notification_channels_sent_on, context.getString(channelDef.nameResId))
                     },
                 )
             }
@@ -184,8 +186,8 @@ fun NotificationChannelsDemoScreen(onBack: () -> Unit) {
                 DeleteChannelsCard(
                     onDeleteChannels = {
                         deleteAllChannels(context)
-                        statusMessage = "All channels deleted!"
-                        Toast.makeText(context, "Channels deleted!", Toast.LENGTH_SHORT).show()
+                        statusMessage = context.getString(R.string.app_notification_channels_all_deleted)
+                        Toast.makeText(context, context.getString(R.string.app_notification_channels_deleted_toast), Toast.LENGTH_SHORT).show()
                     },
                 )
             }
@@ -240,17 +242,14 @@ private fun ChannelsOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Notification Channels",
+                    text = stringResource(R.string.app_notification_channels_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Since Android 8.0 (API 26), every notification MUST have a " +
-                    "channel. Channels let users customize notification behavior " +
-                    "(sound, vibration, importance) per category in system settings. " +
-                    "Once created, only the user can modify channel settings.",
+                text = stringResource(R.string.app_notification_channels_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -268,16 +267,16 @@ private fun ImportanceLevelsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "5 Importance Levels",
+                text = stringResource(R.string.app_notification_channels_importance_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            ImportanceRow("MIN (0)", "Shows in shade only, no alert", Color(0xFF9E9E9E))
-            ImportanceRow("LOW (1)", "Shows in shade, no sound", Color(0xFF4CAF50))
-            ImportanceRow("DEFAULT (3)", "Shows everywhere, makes sound", Color(0xFF2196F3))
-            ImportanceRow("HIGH (4)", "Shows everywhere, sound, peek notification", Color(0xFFFF9800))
-            ImportanceRow("MAX (5)", "Full-screen intent, critical alerts only", Color(0xFFF44336))
+            ImportanceRow("MIN (0)", stringResource(R.string.app_notification_channels_min_desc), Color(0xFF9E9E9E))
+            ImportanceRow("LOW (1)", stringResource(R.string.app_notification_channels_low_desc), Color(0xFF4CAF50))
+            ImportanceRow("DEFAULT (3)", stringResource(R.string.app_notification_channels_default_desc), Color(0xFF2196F3))
+            ImportanceRow("HIGH (4)", stringResource(R.string.app_notification_channels_high_desc), Color(0xFFFF9800))
+            ImportanceRow("MAX (5)", stringResource(R.string.app_notification_channels_max_desc), Color(0xFFF44336))
         }
     }
 }
@@ -324,14 +323,13 @@ private fun CreateChannelsCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Create Channels & Groups",
+                text = stringResource(R.string.app_notification_channels_create_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Create all 5 importance-level channels and a channel group. " +
-                    "Channels are safe to create multiple times (idempotent).",
+                text = stringResource(R.string.app_notification_channels_create_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -346,14 +344,14 @@ private fun CreateChannelsCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Create All Channels")
+                Text(stringResource(R.string.app_notification_channels_create_all))
             }
             Spacer(modifier = Modifier.height(8.dp))
             FilledTonalButton(
                 onClick = onCreateGroup,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Create Channel Group")
+                Text(stringResource(R.string.app_notification_channels_create_group))
             }
         }
     }
@@ -371,14 +369,13 @@ private fun SendNotificationsCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Send Test Notifications",
+                text = stringResource(R.string.app_notification_channels_send_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Send a notification on each channel to see how " +
-                    "different importance levels behave:",
+                text = stringResource(R.string.app_notification_channels_send_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -390,7 +387,7 @@ private fun SendNotificationsCard(
                         .fillMaxWidth()
                         .padding(vertical = 2.dp),
                 ) {
-                    Text("Send on: ${channelDef.name}")
+                    Text(stringResource(R.string.app_notification_channels_send_on, stringResource(channelDef.nameResId)))
                 }
             }
         }
@@ -407,15 +404,13 @@ private fun DeleteChannelsCard(onDeleteChannels: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Delete Channels",
+                text = stringResource(R.string.app_notification_channels_delete_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Deleting a channel removes it from the settings. " +
-                    "If you recreate it with the same ID, it will retain its " +
-                    "previous user settings (Android remembers deleted channels).",
+                text = stringResource(R.string.app_notification_channels_delete_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -424,7 +419,7 @@ private fun DeleteChannelsCard(onDeleteChannels: () -> Unit) {
                 onClick = onDeleteChannels,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Delete All Demo Channels")
+                Text(stringResource(R.string.app_notification_channels_delete_all))
             }
         }
     }
@@ -440,21 +435,13 @@ private fun UserCustomizationCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "User Customization",
+                text = stringResource(R.string.app_notification_channels_customization_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Users can customize each channel in system settings:\n" +
-                    "\u2022 Importance level\n" +
-                    "\u2022 Sound\n" +
-                    "\u2022 Vibration\n" +
-                    "\u2022 Show on lock screen\n" +
-                    "\u2022 Override Do Not Disturb\n" +
-                    "\u2022 Badge (app icon dot)\n\n" +
-                    "Apps cannot change these settings after creation. " +
-                    "Only the user controls channel behavior.",
+                text = stringResource(R.string.app_notification_channels_customization_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -472,7 +459,7 @@ private fun ChannelsCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -541,8 +528,8 @@ private fun createChannels(context: Context) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
     val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     channelDefs.forEach { def ->
-        val channel = NotificationChannel(def.id, def.name, def.importance).apply {
-            description = def.description
+        val channel = NotificationChannel(def.id, context.getString(def.nameResId), def.importance).apply {
+            description = context.getString(def.descriptionResId)
         }
         manager.createNotificationChannel(channel)
     }
@@ -552,7 +539,7 @@ private fun createChannels(context: Context) {
 private fun createChannelGroup(context: Context) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
     val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-    val group = NotificationChannelGroup("demo_group", "Demo Notifications")
+    val group = NotificationChannelGroup("demo_group", context.getString(R.string.app_notification_channel_group_name))
     manager.createNotificationChannelGroup(group)
     // Assign channels to group
     channelDefs.forEach { def ->
@@ -571,8 +558,8 @@ private fun sendNotificationOnChannel(context: Context, channelDef: ChannelDef) 
     val notificationId = (System.currentTimeMillis() % 10000).toInt()
     val notification = NotificationCompat.Builder(context, channelDef.id)
         .setSmallIcon(android.R.drawable.ic_dialog_info)
-        .setContentTitle("Channel: ${channelDef.name}")
-        .setContentText(channelDef.description)
+        .setContentTitle(context.getString(R.string.app_notification_channel_title_prefix, context.getString(channelDef.nameResId)))
+        .setContentText(context.getString(channelDef.descriptionResId))
         .setAutoCancel(true)
         .build()
 

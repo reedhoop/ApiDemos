@@ -25,13 +25,13 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Display a notification that will switch to the app in a new activity stack." />
+        android:text="@string/app_incoming_message_app_description" />
 
     <Button
         android:id="@+id/notify_app"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Show App Notification" />
+        android:text="@string/app_incoming_message_show_app_notification" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -39,12 +39,12 @@
         android:layout_gravity="center"
         android:paddingTop="16dp"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:text="Display a notification that will go to a dedicated interstitial activity." />
+        android:text="@string/app_incoming_message_interstitial_description" />
 
     <Button
         android:id="@+id/notify_interstitial"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Show Interstitial Notification" />
+        android:text="@string/app_incoming_message_show_interstitial_notification" />
 
 </LinearLayout>

@@ -62,18 +62,18 @@ public class FragmentContextMenu extends Activity {
         @Override
         public void onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo menuInfo) {
             super.onCreateContextMenu(menu, v, menuInfo);
-            menu.add(Menu.NONE, R.id.a_item, Menu.NONE, "Menu A");
-            menu.add(Menu.NONE, R.id.b_item, Menu.NONE, "Menu B");
+            menu.add(Menu.NONE, R.id.a_item, Menu.NONE, R.string.app_fragment_context_menu_a);
+            menu.add(Menu.NONE, R.id.b_item, Menu.NONE, R.string.app_fragment_context_menu_b);
         }
 
         @Override
         public boolean onContextItemSelected(MenuItem item) {
             int id = item.getItemId();
             if (id == R.id.a_item) {
-                Toast.makeText(getActivity(), "Item 1a was chosen", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.app_fragment_context_menu_item_1a_chosen, Toast.LENGTH_SHORT).show();
                 return true;
             } else if (id == R.id.b_item) {
-                Toast.makeText(getActivity(), "Item 1b was chosen", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.app_fragment_context_menu_item_1b_chosen, Toast.LENGTH_SHORT).show();
                 return true;
             }
             return super.onContextItemSelected(item);

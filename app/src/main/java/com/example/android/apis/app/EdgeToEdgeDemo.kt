@@ -18,6 +18,7 @@ package com.example.android.apis.app
 
 import android.os.Build
 import android.os.Bundle
+import com.example.android.apis.R
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -76,6 +77,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowInsetsCompat
 
 /**
@@ -118,12 +120,12 @@ fun EdgeToEdgeDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Edge-to-Edge") },
+                title = { Text(stringResource(R.string.app_edge_to_edge_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -201,7 +203,7 @@ fun E2EStatusCard(e2eEnabled: Boolean) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Edge-to-Edge Status",
+                    text = stringResource(R.string.app_e2e_status_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -209,19 +211,19 @@ fun E2EStatusCard(e2eEnabled: Boolean) {
             }
             Spacer(modifier = Modifier.height(12.dp))
 
-            StatusRow("SDK Level", "${Build.VERSION.SDK_INT} (API ${Build.VERSION.SDK_INT})")
+            StatusRow(stringResource(R.string.app_e2e_sdk_level), "${Build.VERSION.SDK_INT} (API ${Build.VERSION.SDK_INT})")
             StatusRow(
-                "E2E Enabled",
-                if (e2eEnabled) "Yes" else "No",
+                stringResource(R.string.app_e2e_enabled),
+                if (e2eEnabled) stringResource(R.string.app_e2e_yes) else stringResource(R.string.app_e2e_no),
                 valueColor = if (e2eEnabled) Color(0xFF2E7D32) else Color(0xFFC62828),
             )
             StatusRow(
-                "E2E Enforcement",
-                if (Build.VERSION.SDK_INT >= 35) "Enforced (API 35+)" else "Opt-in required",
+                stringResource(R.string.app_e2e_enforcement),
+                if (Build.VERSION.SDK_INT >= 35) stringResource(R.string.app_e2e_enforced) else stringResource(R.string.app_e2e_opt_in),
                 valueColor = if (Build.VERSION.SDK_INT >= 35) Color(0xFF2E7D32) else Color(0xFFF57F17),
             )
             StatusRow(
-                "targetSdk",
+                stringResource(R.string.app_e2e_target_sdk),
                 "36",
             )
         }
@@ -284,7 +286,7 @@ fun E2EToggleCard(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Enable Edge-to-Edge",
+                    text = stringResource(R.string.app_e2e_enable),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                 )
@@ -363,7 +365,7 @@ fun WindowInsetsVisualizationCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "WindowInsets Visualization",
+                    text = stringResource(R.string.app_e2e_insets_visualization),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -382,10 +384,10 @@ fun WindowInsetsVisualizationCard() {
             Spacer(modifier = Modifier.height(12.dp))
 
             // Legend
-            InsetLegendRow(Color(0x80F44336), "Status Bar", "${statusBarDp.value.toInt()}dp")
-            InsetLegendRow(Color(0x802196F3), "Navigation Bar", "${navBarDp.value.toInt()}dp")
-            InsetLegendRow(Color(0x809C27B0), "IME (Keyboard)", "${imeDp.value.toInt()}dp")
-            InsetLegendRow(Color(0x80FF9800), "Display Cutout", "${cutoutDp.value.toInt()}dp")
+            InsetLegendRow(Color(0x80F44336), stringResource(R.string.app_e2e_status_bar), "${statusBarDp.value.toInt()}dp")
+            InsetLegendRow(Color(0x802196F3), stringResource(R.string.app_e2e_nav_bar), "${navBarDp.value.toInt()}dp")
+            InsetLegendRow(Color(0x809C27B0), stringResource(R.string.app_e2e_ime_keyboard), "${imeDp.value.toInt()}dp")
+            InsetLegendRow(Color(0x80FF9800), stringResource(R.string.app_e2e_display_cutout), "${cutoutDp.value.toInt()}dp")
         }
     }
 }
@@ -426,7 +428,7 @@ private fun PhoneMockupWithInsets(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "Status Bar",
+                        text = stringResource(R.string.app_e2e_status_bar),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
@@ -444,7 +446,7 @@ private fun PhoneMockupWithInsets(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "Cutout",
+                        text = stringResource(R.string.app_e2e_cutout),
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
@@ -471,7 +473,7 @@ private fun PhoneMockupWithInsets(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "App Content",
+                        text = stringResource(R.string.app_e2e_app_content),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -488,7 +490,7 @@ private fun PhoneMockupWithInsets(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "IME",
+                        text = "IME", // Demo: abbreviated label
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
@@ -585,14 +587,14 @@ fun BeforeAfterCard() {
             ) {
                 // Before card
                 BeforeAfterMiniCard(
-                    title = "Before E2E",
+                    title = stringResource(R.string.app_e2e_before),
                     description = "Content doesn't extend behind system bars. Fixed padding used.",
                     isE2E = false,
                     modifier = Modifier.weight(1f),
                 )
                 // After card
                 BeforeAfterMiniCard(
-                    title = "After E2E",
+                    title = stringResource(R.string.app_e2e_after),
                     description = "Content draws behind bars with WindowInsets padding.",
                     isE2E = true,
                     modifier = Modifier.weight(1f),
@@ -749,7 +751,7 @@ fun ApiLevelBehaviorCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "API Level Behavior",
+                    text = stringResource(R.string.app_e2e_api_behavior_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -840,7 +842,7 @@ fun CommonPatternsCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Common Patterns",
+                    text = stringResource(R.string.app_e2e_common_patterns),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,

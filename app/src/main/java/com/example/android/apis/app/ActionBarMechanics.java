@@ -22,6 +22,8 @@ import android.view.MenuItem;
 import android.view.Window;
 import android.widget.Toast;
 
+import com.example.android.apis.R;
+
 /**
  * This demonstrates the basics of the Action Bar and how it interoperates with the
  * standard options menu. This demo is for informative purposes only; see ActionBarUsage for
@@ -48,9 +50,9 @@ public class ActionBarMechanics extends Activity {
         // they will show in the standard options menu panel when the menu button is pressed.
         // On xlarge-screen devices a "More" button will appear in the far right of the
         // Action Bar that will display remaining items in a cascading menu.
-        menu.add("Normal item");
+        menu.add(R.string.app_action_bar_normal_item);
 
-        MenuItem actionItem = menu.add("Action Button");
+        MenuItem actionItem = menu.add(R.string.app_action_bar_action_button);
 
         // Items that show as actions should favor the "if room" setting, which will
         // prevent too many buttons from crowding the bar. Extra items will show in the
@@ -67,7 +69,7 @@ public class ActionBarMechanics extends Activity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        Toast.makeText(this, "Selected Item: " + item.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.app_action_bar_selected_item, item.getTitle()), Toast.LENGTH_SHORT).show();
         return true;
     }
 }

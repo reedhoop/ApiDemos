@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -72,6 +73,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 
 /**
  * Demonstrates Dynamic Color / Material You - the theming system
@@ -123,12 +125,12 @@ fun DynamicColorDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Dynamic Color") },
+                title = { Text(stringResource(R.string.app_dynamic_color_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -286,7 +288,7 @@ private fun DynamicColorOverviewCard(isAvailable: Boolean) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Dynamic Color / Material You",
+                    text = stringResource(R.string.app_dynamic_color_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colorScheme.primary,
@@ -294,19 +296,16 @@ private fun DynamicColorOverviewCard(isAvailable: Boolean) {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Dynamic Color (Android 12+) derives app colors from the user's " +
-                    "wallpaper, creating a cohesive and personalized experience. Material You " +
-                    "uses 5 tonal palettes with 13 tonal steps each to generate a complete " +
-                    "color scheme.",
+                text = stringResource(R.string.app_dynamic_color_overview_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoBadge(if (isAvailable) "Available" else "Not Available")
-                InfoBadge("5 Palettes")
-                InfoBadge("13 Tonal Steps")
-                InfoBadge("Wallpaper-Derived")
+                InfoBadge(if (isAvailable) stringResource(R.string.app_dynamic_color_available) else stringResource(R.string.app_dynamic_color_not_available))
+                InfoBadge(stringResource(R.string.app_dynamic_color_5_palettes))
+                InfoBadge(stringResource(R.string.app_dynamic_color_13_tonal_steps))
+                InfoBadge(stringResource(R.string.app_dynamic_color_wallpaper_derived))
             }
         }
     }
@@ -340,7 +339,7 @@ private fun DynamicColorToggleCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Dynamic Color Status",
+                text = stringResource(R.string.app_dynamic_color_status_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colorScheme.primary,
@@ -359,9 +358,9 @@ private fun DynamicColorToggleCard(
                     )
                     Text(
                         text = if (isAvailable) {
-                            "Dynamic Color is supported on this device"
+                            stringResource(R.string.app_dynamic_color_supported)
                         } else {
-                            "Dynamic Color requires Android 12 (API 31)+"
+                            stringResource(R.string.app_dynamic_color_requires_api31)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = if (isAvailable) Color(0xFF4CAF50) else Color(0xFFFF9800),
@@ -383,8 +382,7 @@ private fun DynamicColorToggleCard(
                     ),
                 ) {
                     Text(
-                        text = "This device uses the default Material 3 color scheme. " +
-                            "On Android 12+ devices, colors would be derived from the wallpaper.",
+                        text = stringResource(R.string.app_dynamic_color_fallback_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onTertiaryContainer,
                         modifier = Modifier.padding(8.dp),
@@ -405,7 +403,7 @@ private fun ColorPaletteCard(palette: PaletteInfo) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "${palette.name} Palette",
+                text = "${palette.name} ${stringResource(R.string.app_dynamic_color_palette_suffix)}",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colorScheme.primary,
@@ -414,7 +412,7 @@ private fun ColorPaletteCard(palette: PaletteInfo) {
 
             // Tonal steps
             Text(
-                text = "Tonal Steps (0-100)",
+                text = stringResource(R.string.app_dynamic_color_tonal_steps),
                 style = MaterialTheme.typography.labelSmall,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -437,7 +435,7 @@ private fun ColorPaletteCard(palette: PaletteInfo) {
 
             // Color roles
             Text(
-                text = "Color Roles",
+                text = stringResource(R.string.app_dynamic_color_color_roles),
                 style = MaterialTheme.typography.labelSmall,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -496,7 +494,7 @@ private fun SampleComponentsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Material 3 Components with Dynamic Colors",
+                text = stringResource(R.string.app_dynamic_color_m3_components),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colorScheme.primary,
@@ -505,7 +503,7 @@ private fun SampleComponentsCard() {
 
             // Buttons
             Text(
-                text = "Buttons",
+                text = stringResource(R.string.app_dynamic_color_buttons),
                 style = MaterialTheme.typography.labelMedium,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -513,15 +511,15 @@ private fun SampleComponentsCard() {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(onClick = { }) { Text("Filled") }
-                FilledTonalButton(onClick = { }) { Text("Tonal") }
-                OutlinedButton(onClick = { }) { Text("Outlined") }
+                Button(onClick = { }) { Text(stringResource(R.string.app_dynamic_color_filled)) }
+                FilledTonalButton(onClick = { }) { Text(stringResource(R.string.app_dynamic_color_tonal)) }
+                OutlinedButton(onClick = { }) { Text(stringResource(R.string.app_dynamic_color_outlined)) }
             }
             Spacer(modifier = Modifier.height(12.dp))
 
             // Color swatches
             Text(
-                text = "Surface Colors",
+                text = stringResource(R.string.app_dynamic_color_surface_colors),
                 style = MaterialTheme.typography.labelMedium,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -560,7 +558,7 @@ private fun SampleComponentsCard() {
 
             // Text styles
             Text(
-                text = "Text Styles",
+                text = stringResource(R.string.app_dynamic_color_text_styles),
                 style = MaterialTheme.typography.labelMedium,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -586,7 +584,7 @@ private fun SampleComponentsCard() {
 
             // Interactive elements
             Text(
-                text = "Interactive",
+                text = stringResource(R.string.app_dynamic_color_interactive),
                 style = MaterialTheme.typography.labelMedium,
                 color = colorScheme.onSurfaceVariant,
             )
@@ -602,7 +600,7 @@ private fun SampleComponentsCard() {
             OutlinedTextField(
                 value = "Dynamic Color",
                 onValueChange = { },
-                label = { Text("Text Field") },
+                label = { Text(stringResource(R.string.app_dynamic_color_text_field)) },
                 modifier = Modifier.fillMaxWidth(),
                 readOnly = true,
             )
@@ -628,12 +626,12 @@ private fun DynamicColorBestPracticesCard() {
             Spacer(modifier = Modifier.height(12.dp))
 
             val practices = listOf(
-                "Always provide fallback" to "Use a default MaterialTheme color scheme for devices running API < 31. Never assume dynamic color is available.",
-                "Test with different wallpapers" to "Colors change dramatically with different wallpapers. Test with light, dark, and colorful wallpapers.",
-                "Ensure sufficient contrast" to "Dynamic colors may not always provide enough contrast. Use onPrimary, onSurface, etc. for text on colored backgrounds.",
-                "Use semantic color roles" to "Always use colorScheme.primary, colorScheme.surface, etc. Never hardcode colors in your composables.",
-                "Handle both themes" to "Test your app in both dynamic and default themes. Ensure all components look good in both modes.",
-                "Don't fight the system" to "Embrace the user's color choice. Don't override dynamic colors with your own brand colors.",
+                stringResource(R.string.app_dynamic_color_bp_always_fallback) to stringResource(R.string.app_dynamic_color_bp_always_fallback_desc),
+                stringResource(R.string.app_dynamic_color_bp_test_wallpapers) to stringResource(R.string.app_dynamic_color_bp_test_wallpapers_desc),
+                stringResource(R.string.app_dynamic_color_bp_contrast) to stringResource(R.string.app_dynamic_color_bp_contrast_desc),
+                stringResource(R.string.app_dynamic_color_bp_semantic_roles) to stringResource(R.string.app_dynamic_color_bp_semantic_roles_desc),
+                stringResource(R.string.app_dynamic_color_bp_both_themes) to stringResource(R.string.app_dynamic_color_bp_both_themes_desc),
+                stringResource(R.string.app_dynamic_color_bp_no_fight) to stringResource(R.string.app_dynamic_color_bp_no_fight_desc),
             )
 
             practices.forEach { (title, desc) ->
@@ -676,7 +674,7 @@ private fun DynamicColorCodeReferenceCard(isAvailable: Boolean) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colorScheme.primary,

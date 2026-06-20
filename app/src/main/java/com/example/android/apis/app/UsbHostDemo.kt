@@ -72,7 +72,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import com.example.android.apis.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -203,10 +205,10 @@ fun UsbHostDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("USB Host") },
+                title = { Text(stringResource(R.string.app_usb_host_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -219,9 +221,9 @@ fun UsbHostDemoScreen(onBack: () -> Unit) {
                 .padding(innerPadding),
         ) {
             TabRow(selectedTabIndex = selectedTab) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Devices") })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Monitor") })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Reference") })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text(stringResource(R.string.app_usb_tab_devices)) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text(stringResource(R.string.app_usb_tab_monitor)) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text(stringResource(R.string.app_usb_tab_reference)) })
             }
 
             when (selectedTab) {
@@ -249,10 +251,9 @@ fun UsbDevicesTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Connected USB Devices", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_usb_connected_devices), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "${devices.size} USB device(s) found.\n" +
-                "Tap a device to see detailed interface and endpoint info.",
+                stringResource(R.string.app_usb_device_count, devices.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -267,8 +268,8 @@ fun UsbDevicesTab() {
                     ) {
                         Icon(Icons.Filled.Usb, contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("No USB devices connected", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("Connect a USB device to see it listed here.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.app_usb_no_devices), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.app_usb_connect_device_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -297,18 +298,18 @@ fun UsbDeviceCard(device: UsbDeviceInfo, context: Context) {
                     Text(getUsbClassName(device.deviceClass), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Button(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Hide" else "Details")
+                    Text(if (expanded) stringResource(R.string.app_usb_hide) else stringResource(R.string.app_usb_details))
                 }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                UsbDetail("Vendor ID", "0x${device.vendorId.toString(16).uppercase()}")
-                UsbDetail("Product ID", "0x${device.productId.toString(16).uppercase()}")
+                UsbDetail(stringResource(R.string.app_usb_vendor_id), "0x${device.vendorId.toString(16).uppercase()}")
+                UsbDetail(stringResource(R.string.app_usb_product_id), "0x${device.productId.toString(16).uppercase()}")
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                UsbDetail("Interfaces", "${device.interfaceCount}")
-                UsbDetail("Class", getUsbClassName(device.deviceClass))
+                UsbDetail(stringResource(R.string.app_usb_interfaces), "${device.interfaceCount}")
+                UsbDetail(stringResource(R.string.app_usb_class), getUsbClassName(device.deviceClass))
             }
 
             if (expanded) {
@@ -321,12 +322,12 @@ fun UsbDeviceCard(device: UsbDeviceInfo, context: Context) {
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
-                                "Interface ${iface.id}${iface.name?.let { " — $it" } ?: ""}",
+                                stringResource(R.string.app_usb_interface_label, iface.id) + iface.name?.let { " — $it" }.orEmpty(),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
-                                "Class: ${getUsbClassName(iface.interfaceClass)} • ${iface.endpointCount} endpoint(s)",
+                                stringResource(R.string.app_usb_interface_class_endpoints, getUsbClassName(iface.interfaceClass), iface.endpointCount),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -406,10 +407,9 @@ fun UsbMonitorTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("USB Device Monitor", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_usb_monitor_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Monitoring for USB device attached/detached events.\n" +
-                "Connect or disconnect a USB device to see events.",
+                stringResource(R.string.app_usb_monitor_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -421,14 +421,12 @@ fun UsbMonitorTab() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Cable, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Listening for USB events...", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.app_usb_listening), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     if (events.isEmpty()) {
                         Text(
-                            "No USB events detected yet.\n\n" +
-                            "Connect or disconnect a USB device\n" +
-                            "(flash drive, keyboard, etc.) to see events.",
+                            stringResource(R.string.app_usb_no_events),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -466,11 +464,10 @@ fun UsbMonitorTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Permission Flow", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_usb_permission_flow), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "Before communicating with a USB device, your app must\n" +
-                        "request permission from the user:",
+                        stringResource(R.string.app_usb_permission_desc),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -525,27 +522,25 @@ fun UsbReferenceTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("USB Host vs Accessory", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_usb_host_vs_accessory), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
 
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("USB Host Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Color(0xFF2196F3))
+                    Text(stringResource(R.string.app_usb_host_mode), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Color(0xFF2196F3))
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        "Android device acts as the USB host.\n" +
-                        "It controls and communicates with connected USB devices.\n\n" +
-                        "Examples: USB flash drive, keyboard, mouse, camera, Arduino",
+                        stringResource(R.string.app_usb_host_mode_desc),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Key APIs:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                    Text("• UsbManager.getDeviceList() — enumerate devices", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbDevice — represents a connected device", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbInterface — functional grouping of endpoints", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbEndpoint — communication channel", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbDeviceConnection — data transfer", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_usb_key_apis), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("• UsbManager.getDeviceList() — enumerate devices", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbDevice — represents a connected device", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbInterface — functional grouping of endpoints", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbEndpoint — communication channel", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbDeviceConnection — data transfer", style = MaterialTheme.typography.bodySmall) // Demo: API reference
                 }
             }
         }
@@ -553,19 +548,17 @@ fun UsbReferenceTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("USB Accessory Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Color(0xFFFF9800))
+                    Text(stringResource(R.string.app_usb_accessory_mode), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Color(0xFFFF9800))
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        "Android device acts as a USB accessory (device).\n" +
-                        "An external USB host (e.g., Arduino) controls the Android device.\n\n" +
-                        "Examples: Arduino board, custom hardware controller",
+                        stringResource(R.string.app_usb_accessory_mode_desc),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("Key APIs:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                    Text("• UsbManager.getAccessoryList() — enumerate accessories", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbAccessory — represents an accessory", style = MaterialTheme.typography.bodySmall)
-                    Text("• UsbManager.openAccessory() — establish connection", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.app_usb_key_apis), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("• UsbManager.getAccessoryList() — enumerate accessories", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbAccessory — represents an accessory", style = MaterialTheme.typography.bodySmall) // Demo: API reference
+                    Text("• UsbManager.openAccessory() — establish connection", style = MaterialTheme.typography.bodySmall) // Demo: API reference
                 }
             }
         }
@@ -573,16 +566,16 @@ fun UsbReferenceTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Data Transfer Patterns", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_usb_data_transfer_patterns), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    TransferTypeCard("Bulk Transfer", "Large data, reliable (e.g., file transfer)", "bulkTransfer()")
+                    TransferTypeCard(stringResource(R.string.app_usb_bulk_transfer), stringResource(R.string.app_usb_bulk_transfer_desc), "bulkTransfer()") // Demo: API method
                     Spacer(modifier = Modifier.height(4.dp))
-                    TransferTypeCard("Control Transfer", "Configuration & commands", "controlTransfer()")
+                    TransferTypeCard(stringResource(R.string.app_usb_control_transfer), stringResource(R.string.app_usb_control_transfer_desc), "controlTransfer()") // Demo: API method
                     Spacer(modifier = Modifier.height(4.dp))
-                    TransferTypeCard("Interrupt Transfer", "Small, frequent data (e.g., HID input)", "bulkTransfer() with interrupt endpoint")
+                    TransferTypeCard(stringResource(R.string.app_usb_interrupt_transfer), stringResource(R.string.app_usb_interrupt_transfer_desc), "bulkTransfer() with interrupt endpoint") // Demo: API method
                     Spacer(modifier = Modifier.height(4.dp))
-                    TransferTypeCard("Isochronous Transfer", "Streaming data, time-sensitive (e.g., audio)", "Not directly supported in Android API")
+                    TransferTypeCard(stringResource(R.string.app_usb_isochronous_transfer), stringResource(R.string.app_usb_isochronous_transfer_desc), "Not directly supported in Android API") // Demo: API note
                 }
             }
         }
@@ -590,7 +583,7 @@ fun UsbReferenceTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Complete USB Host Code", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_usb_complete_code), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Card(
                         shape = RoundedCornerShape(8.dp),
@@ -656,7 +649,7 @@ connection.close()""",
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("AndroidManifest Requirements", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_usb_manifest_req), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Card(
                         shape = RoundedCornerShape(8.dp),
@@ -699,7 +692,7 @@ fun TransferTypeCard(name: String, description: String, api: String) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("API: $api", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(R.string.app_usb_transfer_api, api), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

@@ -66,10 +66,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -100,7 +102,8 @@ class ClipboardPrivacyDemo : ComponentActivity() {
 private data class ClipboardReadEntry(
     val timestamp: Long,
     val content: String,
-    val method: String,
+    val methodResId: Int,
+    val isProgrammatic: Boolean = false,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -122,12 +125,12 @@ fun ClipboardPrivacyDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Coupon Code App") },
+                title = { Text(stringResource(R.string.app_clipboard_privacy_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -162,15 +165,16 @@ fun ClipboardPrivacyDemoScreen(onBack: () -> Unit) {
                     onPasteClick = {
                         val clip = clipboardManager.primaryClip
                         if (clip != null && clip.itemCount > 0) {
-                            val text = clip.getItemAt(0)?.text?.toString() ?: "(empty)"
+                            val text = clip.getItemAt(0)?.text?.toString()
+                                ?: context.getString(R.string.app_clipboard_privacy_empty_value)
                             couponField = text
                             readHistory = readHistory + ClipboardReadEntry(
                                 timestamp = System.currentTimeMillis(),
                                 content = text,
-                                method = "User-initiated paste",
+                                methodResId = R.string.app_clipboard_privacy_method_user,
                             )
                         } else {
-                            Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.app_clipboard_privacy_empty_toast), Toast.LENGTH_SHORT).show()
                         }
                     },
                 )
@@ -182,15 +186,17 @@ fun ClipboardPrivacyDemoScreen(onBack: () -> Unit) {
                     onReadClick = {
                         val clip = clipboardManager.primaryClip
                         val content = if (clip != null && clip.itemCount > 0) {
-                            clip.getItemAt(0)?.text?.toString() ?: "(empty)"
+                            clip.getItemAt(0)?.text?.toString()
+                                ?: context.getString(R.string.app_clipboard_privacy_empty_value)
                         } else {
-                            "(no data)"
+                            context.getString(R.string.app_clipboard_privacy_no_data)
                         }
                         clipboardContent = content
                         readHistory = readHistory + ClipboardReadEntry(
                             timestamp = System.currentTimeMillis(),
                             content = content,
-                            method = "Programmatic read",
+                            methodResId = R.string.app_clipboard_privacy_method_programmatic,
+                            isProgrammatic = true,
                         )
                     },
                     clipboardContent = clipboardContent,
@@ -239,18 +245,14 @@ private fun ClipboardOverviewCard(sdkInt: Int) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Clipboard Privacy Changes",
+                    text = stringResource(R.string.app_clipboard_privacy_changes_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Starting with Android 12 (API 31), the system shows a Toast " +
-                    "notification when an app reads clipboard data from another app. " +
-                    "On Android 13+ (API 33), clipboard access is further restricted — " +
-                    "apps can only read clipboard if they are in the foreground or are " +
-                    "the default input method.",
+                text = stringResource(R.string.app_clipboard_privacy_changes_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -275,9 +277,9 @@ private fun ClipboardOverviewCard(sdkInt: Int) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = when {
-                            sdkInt >= 33 -> "Android 13+: Clipboard access is restricted to foreground apps only"
-                            sdkInt >= 31 -> "Android 12+: System Toast shown when reading clipboard from another app"
-                            else -> "Pre-Android 12: No clipboard privacy notifications"
+                            sdkInt >= 33 -> stringResource(R.string.app_clipboard_privacy_android13_restricted)
+                            sdkInt >= 31 -> stringResource(R.string.app_clipboard_privacy_android12_toast)
+                            else -> stringResource(R.string.app_clipboard_privacy_pre12_no_notification)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
@@ -304,7 +306,7 @@ private fun ClipboardPrivacyStatusCard(sdkInt: Int) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Privacy Feature Status on This Device",
+                text = stringResource(R.string.app_clipboard_privacy_status_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -331,7 +333,7 @@ private fun ClipboardPrivacyStatusCard(sdkInt: Int) {
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     Text(
-                        text = if (active) "Active" else "N/A",
+                        text = if (active) stringResource(R.string.app_active) else stringResource(R.string.app_not_available),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (active) Color(0xFF2E7D32) else Color(0xFF9E9E9E),
                         fontWeight = FontWeight.SemiBold,
@@ -364,15 +366,14 @@ private fun PasteCouponCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Paste Coupon Code",
+                    text = stringResource(R.string.app_clipboard_privacy_paste_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "This simulates a user-initiated paste action. Copy a coupon " +
-                    "code from another app, then tap 'Paste from Clipboard' to read it.",
+                text = stringResource(R.string.app_clipboard_privacy_paste_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -380,8 +381,8 @@ private fun PasteCouponCard(
             OutlinedTextField(
                 value = couponField,
                 onValueChange = onCouponChange,
-                label = { Text("Coupon Code") },
-                placeholder = { Text("Paste your coupon code here") },
+                label = { Text(stringResource(R.string.app_clipboard_privacy_coupon_label)) },
+                placeholder = { Text(stringResource(R.string.app_clipboard_privacy_coupon_placeholder)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
@@ -397,7 +398,7 @@ private fun PasteCouponCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Paste from Clipboard")
+                Text(stringResource(R.string.app_clipboard_privacy_paste_button))
             }
         }
     }
@@ -424,16 +425,14 @@ private fun ProgrammaticReadCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Programmatic Clipboard Read",
+                    text = stringResource(R.string.app_clipboard_privacy_programmatic_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "This reads the clipboard programmatically without user action. " +
-                    "On Android 12+, the system will show a Toast notification to the user " +
-                    "when this happens. This is NOT recommended for production apps.",
+                text = stringResource(R.string.app_clipboard_privacy_programmatic_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -448,7 +447,7 @@ private fun ProgrammaticReadCard(
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Read Clipboard Programmatically")
+                Text(stringResource(R.string.app_clipboard_privacy_read_button))
             }
             if (clipboardContent.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -459,7 +458,7 @@ private fun ProgrammaticReadCard(
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            text = "Clipboard Content:",
+                            text = stringResource(R.string.app_clipboard_privacy_content_label),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFFC62828),
@@ -488,14 +487,13 @@ private fun MockToastCard(sdkInt: Int) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "System Toast Notification (Android 12+)",
+                text = stringResource(R.string.app_clipboard_privacy_toast_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "When your app reads clipboard data from another app on " +
-                    "Android 12+, the system shows a Toast like this:",
+                text = stringResource(R.string.app_clipboard_privacy_toast_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -519,7 +517,7 @@ private fun MockToastCard(sdkInt: Int) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Coupon Code App pasted from your clipboard",
+                        text = stringResource(R.string.app_clipboard_privacy_toast_message),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White,
                     )
@@ -528,8 +526,7 @@ private fun MockToastCard(sdkInt: Int) {
             Spacer(modifier = Modifier.height(8.dp))
             if (sdkInt < 31) {
                 Text(
-                    text = "Note: Your device is running below Android 12, so this " +
-                        "Toast notification will NOT appear.",
+                    text = stringResource(R.string.app_clipboard_privacy_toast_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFE65100),
                     fontWeight = FontWeight.Medium,
@@ -557,7 +554,7 @@ private fun ReadHistoryCard(history: List<ClipboardReadEntry>) {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Read History",
+                    text = stringResource(R.string.app_clipboard_privacy_history_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -565,7 +562,7 @@ private fun ReadHistoryCard(history: List<ClipboardReadEntry>) {
             Spacer(modifier = Modifier.height(8.dp))
             if (history.isEmpty()) {
                 Text(
-                    text = "No clipboard reads yet. Try pasting or reading above.",
+                    text = stringResource(R.string.app_clipboard_privacy_history_empty),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -588,7 +585,7 @@ private fun HistoryEntryCard(entry: ClipboardReadEntry, timeStr: String) {
             .fillMaxWidth()
             .padding(vertical = 2.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (entry.method.contains("Programmatic"))
+            containerColor = if (entry.isProgrammatic)
                 Color(0xFFFFEBEE) else Color(0xFFE8F5E9),
         ),
     ) {
@@ -600,10 +597,10 @@ private fun HistoryEntryCard(entry: ClipboardReadEntry, timeStr: String) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = entry.method,
+                    text = stringResource(entry.methodResId),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (entry.method.contains("Programmatic"))
+                    color = if (entry.isProgrammatic)
                         Color(0xFFC62828) else Color(0xFF2E7D32),
                 )
                 Text(
@@ -632,34 +629,34 @@ private fun ClipboardBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Do",
-                "Use user-initiated paste actions (EditText paste menu, keyboard paste)",
+                stringResource(R.string.app_do),
+                stringResource(R.string.app_clipboard_privacy_bp_user_init),
                 true,
             )
             BestPracticeRow(
-                "Don't",
-                "Read clipboard programmatically without user action",
+                stringResource(R.string.app_dont),
+                stringResource(R.string.app_clipboard_privacy_bp_no_programmatic),
                 false,
             )
             BestPracticeRow(
-                "Do",
-                "Let users explicitly choose to paste content",
+                stringResource(R.string.app_do),
+                stringResource(R.string.app_clipboard_privacy_bp_explicit),
                 true,
             )
             BestPracticeRow(
-                "Don't",
-                "Monitor clipboard changes in the background",
+                stringResource(R.string.app_dont),
+                stringResource(R.string.app_clipboard_privacy_bp_no_monitor),
                 false,
             )
             BestPracticeRow(
-                "Do",
-                "Handle empty clipboard gracefully",
+                stringResource(R.string.app_do),
+                stringResource(R.string.app_clipboard_privacy_bp_graceful),
                 true,
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -670,17 +667,14 @@ private fun ClipboardBestPracticesCard() {
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "User-initiated paste vs Programmatic read",
+                        text = stringResource(R.string.app_clipboard_privacy_comparison_title),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF1565C0),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "User-initiated: The user taps 'Paste' in a text field. " +
-                            "No system Toast on Android 12+.\n" +
-                            "Programmatic: App calls ClipboardManager.getPrimaryClip(). " +
-                            "System shows Toast on Android 12+.",
+                        text = stringResource(R.string.app_clipboard_privacy_comparison_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF1565C0),
                     )
@@ -723,7 +717,7 @@ private fun ClipboardCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

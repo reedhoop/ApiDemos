@@ -149,7 +149,7 @@ public class IsolatedService extends Service {
                             if (mActivity.bindService(new Intent(mActivity, mClz),
                                     mConnection, Context.BIND_AUTO_CREATE)) {
                                 mServiceBound = true;
-                                mStatus.setText("BOUND");
+                                mStatus.setText(mActivity.getString(R.string.app_isolated_service_bound));
                             }
                         }
                     } else {
@@ -167,7 +167,7 @@ public class IsolatedService extends Service {
                         IBinder service) {
                     mService = IRemoteService.Stub.asInterface(service);
                     if (mServiceBound) {
-                        mStatus.setText("CONNECTED");
+                        mStatus.setText(mActivity.getString(R.string.app_isolated_service_connected));
                     }
                 }
 
@@ -176,7 +176,7 @@ public class IsolatedService extends Service {
                     // unexpectedly disconnected -- that is, its process crashed.
                     mService = null;
                     if (mServiceBound) {
-                        mStatus.setText("DISCONNECTED");
+                        mStatus.setText(mActivity.getString(R.string.app_isolated_service_disconnected));
                     }
                 }
             };

@@ -48,13 +48,13 @@ public class FragmentTabsFragment extends Fragment {
         View v = inflater.inflate(R.layout.fragment_tabs_fragment, container, false);
         TabHost host = mTabManager.handleCreateView(v);
 
-        mTabManager.addTab(host.newTabSpec("result").setIndicator("Result"),
+        mTabManager.addTab(host.newTabSpec("result").setIndicator(getString(R.string.app_tab_result)),
                 FragmentReceiveResult.ReceiveResultFragment.class, null);
-        mTabManager.addTab(host.newTabSpec("contacts").setIndicator("Contacts"),
+        mTabManager.addTab(host.newTabSpec("contacts").setIndicator(getString(R.string.app_tab_contacts)),
                 LoaderCursor.CursorLoaderListFragment.class, null);
-        mTabManager.addTab(host.newTabSpec("apps").setIndicator("Apps"),
+        mTabManager.addTab(host.newTabSpec("apps").setIndicator(getString(R.string.app_tab_apps)),
                 LoaderCustom.AppListFragment.class, null);
-        mTabManager.addTab(host.newTabSpec("throttle").setIndicator("Throttle"),
+        mTabManager.addTab(host.newTabSpec("throttle").setIndicator(getString(R.string.app_tab_throttle)),
                 LoaderThrottle.ThrottledLoaderListFragment.class, null);
 
         return v;

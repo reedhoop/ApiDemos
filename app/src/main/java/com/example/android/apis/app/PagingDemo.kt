@@ -68,10 +68,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -209,19 +211,19 @@ fun PagingDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Paging 3") },
+                title = { Text(stringResource(R.string.app_paging_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
                 actions = {
                     AssistChip(
                         onClick = { },
-                        label = { Text("${state.totalLoaded} items") },
+                        label = { Text(stringResource(R.string.app_paging_items_count, state.totalLoaded)) },
                         leadingIcon = {
                             Icon(
                                 Icons.Filled.Inventory,
@@ -269,7 +271,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Demo Controls",
+                                text = stringResource(R.string.app_paging_demo_controls),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -289,7 +291,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(if (simulateError) "Error Mode ON" else "Error Mode OFF")
+                                    Text(if (simulateError) stringResource(R.string.app_paging_error_mode_on) else stringResource(R.string.app_paging_error_mode_off))
                                 }
                                 FilledTonalButton(
                                     onClick = {
@@ -303,7 +305,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                 ) {
                                     Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Load More")
+                                    Text(stringResource(R.string.app_paging_load_more))
                                 }
                             }
                         }
@@ -323,7 +325,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                 CircularProgressIndicator()
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "Loading products...",
+                                    text = stringResource(R.string.app_paging_loading),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -354,7 +356,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Loading more...",
+                                    text = stringResource(R.string.app_paging_loading_more),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -381,7 +383,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = state.errorMessage ?: "Error loading data",
+                                        text = state.errorMessage ?: stringResource(R.string.app_paging_error_loading),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onErrorContainer,
                                     )
@@ -396,7 +398,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                                         }
                                     },
                                 ) {
-                                    Text("Retry")
+                                    Text(stringResource(R.string.app_mvvm_retry))
                                 }
                             }
                         }
@@ -413,7 +415,7 @@ fun PagingDemoScreen(onBack: () -> Unit) {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "All products loaded",
+                                text = stringResource(R.string.app_paging_all_loaded),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -442,24 +444,23 @@ private fun PagingOverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Paging 3 Library",
+                text = stringResource(R.string.app_paging_overview_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Paging 3 helps you load and display small chunks of data at a time. " +
-                    "Loading partial data on demand reduces usage of network bandwidth and system resources.",
+                text = stringResource(R.string.app_paging_overview_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoBadge("Reactive")
-                InfoBadge("Kotlin First")
-                InfoBadge("Compose Ready")
-                InfoBadge("Built-in Caching")
+                InfoBadge(stringResource(R.string.app_paging_badge_reactive))
+                InfoBadge(stringResource(R.string.app_paging_badge_kotlin))
+                InfoBadge(stringResource(R.string.app_paging_badge_compose))
+                InfoBadge(stringResource(R.string.app_paging_badge_caching))
             }
         }
     }
@@ -489,18 +490,18 @@ private fun PagingArchitectureCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Paging 3 Data Flow",
+                text = stringResource(R.string.app_paging_architecture_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(12.dp))
             val layers = listOf(
-                "PagingSource" to "Loads data from a single source (network/DB). Override load() to fetch pages.",
-                "RemoteMediator" to "Optional: handles network + DB combo for offline support.",
-                "Pager" to "Configures PagingSource with pageSize & caching. Produces Flow<PagingData>.",
-                "PagingData" to "Container for loaded data. Supports map, filter, insertSeparators.",
-                "LazyPagingItems" to "Compose adapter: collectAsLazyPagingItems() for LazyColumn.",
+                "PagingSource" to stringResource(R.string.app_paging_layer_paging_source_desc),
+                "RemoteMediator" to stringResource(R.string.app_paging_layer_remote_mediator_desc),
+                "Pager" to stringResource(R.string.app_paging_layer_pager_desc),
+                "PagingData" to stringResource(R.string.app_paging_layer_paging_data_desc),
+                "LazyPagingItems" to stringResource(R.string.app_paging_layer_lazy_paging_items_desc),
             )
             layers.forEachIndexed { index, (name, desc) ->
                 Row(verticalAlignment = Alignment.Top) {
@@ -603,7 +604,7 @@ private fun ProductItemCard(product: Product) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (product.inStock) "In Stock" else "Out of Stock",
+                        text = if (product.inStock) stringResource(R.string.app_paging_in_stock) else stringResource(R.string.app_paging_out_of_stock),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (product.inStock) Color(0xFF4CAF50) else Color(0xFFF44336),
                     )
@@ -631,7 +632,7 @@ private fun PagingCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

@@ -123,14 +123,12 @@ public class ReceiveResult extends Activity {
             // activity doesn't supply an explicit result.  It will also
             // be returned if the activity failed to launch.
             if (resultCode == RESULT_CANCELED) {
-                text.append("(cancelled)");
+                text.append(getString(R.string.app_result_cancelled));
 
             // Our protocol with the sending activity is that it will send
             // text in 'data' as its result.
             } else {
-                text.append("(okay ");
-                text.append(Integer.toString(resultCode));
-                text.append(") ");
+                text.append(getString(R.string.app_result_okay, resultCode));
                 if (data != null) {
                     text.append(data.getAction());
                 }

@@ -69,6 +69,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates Glance - Jetpack Compose style widget development.
@@ -104,12 +106,12 @@ fun GlanceWidgetDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Glance Widget") },
+                title = { Text(stringResource(R.string.app_glance_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -158,26 +160,20 @@ private fun GlanceOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is Glance?",
+                    text = stringResource(R.string.app_glance_what_is),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Glance is a Jetpack library that lets you build Android app widgets " +
-                    "using a Kotlin DSL similar to Jetpack Compose. It provides a " +
-                    "declarative API that translates your composable-like code into " +
-                    "RemoteViews at runtime.",
+                text = stringResource(R.string.app_glance_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "\u2022 Write widgets with Compose-like syntax\n" +
-                    "\u2022 Automatic translation to RemoteViews\n" +
-                    "\u2022 Material 3 theming support via glance-material3\n" +
-                    "\u2022 First-class action and state management",
+                text = stringResource(R.string.app_glance_overview_bullets),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -195,18 +191,18 @@ private fun GlanceVsRemoteViewsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Glance vs RemoteViews",
+                text = stringResource(R.string.app_glance_vs_remote_views),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            ComparisonRow("API Style", "Imperative XML", "Declarative Kotlin DSL")
-            ComparisonRow("Type Safety", "No (string references)", "Yes (typed composables)")
-            ComparisonRow("State Mgmt", "Manual (PendingIntent)", "Built-in (StateDefinition)")
-            ComparisonRow("Preview", "No easy preview", "Android Studio preview")
-            ComparisonRow("Compose Reuse", "Not possible", "Similar mental model")
-            ComparisonRow("Material 3", "Manual styling", "glance-material3 support")
-            ComparisonRow("Min SDK", "API 1", "API 21+")
+            ComparisonRow(stringResource(R.string.app_glance_comp_api_style), stringResource(R.string.app_glance_comp_imperative), stringResource(R.string.app_glance_comp_declarative))
+            ComparisonRow(stringResource(R.string.app_glance_comp_type_safety), stringResource(R.string.app_glance_comp_no_string_refs), stringResource(R.string.app_glance_comp_typed))
+            ComparisonRow(stringResource(R.string.app_glance_comp_state_mgmt), stringResource(R.string.app_glance_comp_manual), stringResource(R.string.app_glance_comp_builtin))
+            ComparisonRow(stringResource(R.string.app_glance_comp_preview), stringResource(R.string.app_glance_comp_no_preview), stringResource(R.string.app_glance_comp_as_preview))
+            ComparisonRow(stringResource(R.string.app_glance_comp_compose_reuse), stringResource(R.string.app_glance_comp_not_possible), stringResource(R.string.app_glance_comp_similar_model))
+            ComparisonRow(stringResource(R.string.app_glance_comp_material3), stringResource(R.string.app_glance_comp_manual_styling), stringResource(R.string.app_glance_comp_glance_m3))
+            ComparisonRow(stringResource(R.string.app_glance_comp_min_sdk), "API 1", "API 21+") // Demo: technical identifiers
         }
     }
 }
@@ -239,13 +235,13 @@ private fun ComparisonRow(feature: String, remoteViews: String, glance: String) 
 @Composable
 private fun GlanceComposablesCard() {
     val composables = listOf(
-        "Text" to "Display text content",
-        "Button" to "Clickable button with action",
-        "Image" to "Display images from resources",
-        "LazyColumn" to "Scrollable vertical list",
-        "CheckBox" to "Toggle with checked state",
-        "Switch" to "Toggle switch control",
-        "Spacer" to "Add space between elements",
+        "Text" to stringResource(R.string.app_glance_comp_text_desc),
+        "Button" to stringResource(R.string.app_glance_comp_button_desc),
+        "Image" to stringResource(R.string.app_glance_comp_image_desc),
+        "LazyColumn" to stringResource(R.string.app_glance_comp_lazy_column_desc),
+        "CheckBox" to stringResource(R.string.app_glance_comp_checkbox_desc),
+        "Switch" to stringResource(R.string.app_glance_comp_switch_desc),
+        "Spacer" to stringResource(R.string.app_glance_comp_spacer_desc),
     )
 
     Card(
@@ -256,14 +252,13 @@ private fun GlanceComposablesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Key Glance Composables",
+                text = stringResource(R.string.app_glance_composables_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Glance provides a focused set of composables that map " +
-                    "directly to RemoteViews capabilities:",
+                text = stringResource(R.string.app_glance_composables_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -320,14 +315,13 @@ private fun GlanceLifecycleCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "GlanceAppService Lifecycle",
+                text = stringResource(R.string.app_glance_lifecycle_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "GlanceAppService is the entry point for Glance widgets. " +
-                    "The system calls provideGlance() when the widget needs to update.",
+                text = stringResource(R.string.app_glance_lifecycle_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -335,12 +329,12 @@ private fun GlanceLifecycleCard() {
 
             // Lifecycle flow
             val steps = listOf(
-                "1. System triggers update",
-                "2. provideGlance() called",
-                "3. Read state (StateDefinition)",
-                "4. Build GlanceComposable tree",
-                "5. Translate to RemoteViews",
-                "6. System renders widget",
+                stringResource(R.string.app_glance_lifecycle_step1),
+                stringResource(R.string.app_glance_lifecycle_step2),
+                stringResource(R.string.app_glance_lifecycle_step3),
+                stringResource(R.string.app_glance_lifecycle_step4),
+                stringResource(R.string.app_glance_lifecycle_step5),
+                stringResource(R.string.app_glance_lifecycle_step6),
             )
             steps.forEach { step ->
                 Row(
@@ -409,15 +403,14 @@ private fun TaskCounterWidgetPreviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Widget Preview: Task Counter",
+                    text = stringResource(R.string.app_glance_widget_preview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "This is a Compose-rendered preview of what a Glance " +
-                    "Task Counter widget would look like on the home screen.",
+                text = stringResource(R.string.app_glance_widget_preview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -448,7 +441,7 @@ private fun TaskCounterWidgetPreviewCard() {
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Task Counter",
+                                text = stringResource(R.string.app_glance_task_counter),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -545,24 +538,23 @@ private fun GlanceActionCodeCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Action Handling",
+                text = stringResource(R.string.app_glance_action_handling_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Glance actions let widgets respond to user interactions. " +
-                    "They replace PendingIntent-based approaches with type-safe callbacks.",
+                text = stringResource(R.string.app_glance_action_handling_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
 
             val actionTypes = listOf(
-                "actionStartActivity" to "Launch an Activity from the widget",
-                "actionStartService" to "Start a foreground/background service",
-                "actionRunCallback" to "Execute an ActionCallback directly",
-                "actionToggle" to "Toggle a boolean state parameter",
+                "actionStartActivity" to stringResource(R.string.app_glance_action_start_activity_desc),
+                "actionStartService" to stringResource(R.string.app_glance_action_start_service_desc),
+                "actionRunCallback" to stringResource(R.string.app_glance_action_run_callback_desc),
+                "actionToggle" to stringResource(R.string.app_glance_action_toggle_desc),
             )
             actionTypes.forEach { (name, desc) ->
                 Row(
@@ -632,15 +624,13 @@ private fun GlanceStateManagementCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "State Management",
+                text = stringResource(R.string.app_glance_state_management_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Glance provides built-in state management. " +
-                    "PreferencesGlanceStateDefinition stores key-value pairs that " +
-                    "survive widget updates and app restarts.",
+                text = stringResource(R.string.app_glance_state_management_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -648,11 +638,11 @@ private fun GlanceStateManagementCard() {
 
             // State flow diagram
             val flowSteps = listOf(
-                "ActionCallback modifies state",
-                "State stored via PreferencesGlanceStateDefinition",
-                "updateAll() triggers widget refresh",
-                "provideGlance() reads currentState()",
-                "Widget recomposes with new state",
+                stringResource(R.string.app_glance_state_step1),
+                stringResource(R.string.app_glance_state_step2),
+                stringResource(R.string.app_glance_state_step3),
+                stringResource(R.string.app_glance_state_step4),
+                stringResource(R.string.app_glance_state_step5),
             )
             flowSteps.forEachIndexed { index, step ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -718,14 +708,14 @@ private fun GlanceManifestCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Manifest & XML Registration",
+                text = stringResource(R.string.app_glance_manifest_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Glance widgets require three registrations:",
+                text = stringResource(R.string.app_glance_manifest_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -20,6 +20,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
+import com.example.android.apis.R
 
 /**
  * BroadcastReceiver for the ExactAlarmPermissionDemo.
@@ -37,11 +38,11 @@ class ExactAlarmReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent) {
-        val alarmType = intent.getStringExtra(EXTRA_ALARM_TYPE) ?: "unknown"
+        val alarmType = intent.getStringExtra(EXTRA_ALARM_TYPE) ?: "unknown" // Demo: Intent extra
         val message = when (alarmType) {
-            "exact" -> "Exact alarm fired!"
-            "inexact" -> "Inexact alarm fired!"
-            else -> "Alarm fired!"
+            "exact" -> context.getString(R.string.app_exact_alarm_fired) // Demo: matches Intent extra
+            "inexact" -> context.getString(R.string.app_inexact_alarm_fired) // Demo: matches Intent extra
+            else -> context.getString(R.string.app_alarm_fired)
         }
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
     }

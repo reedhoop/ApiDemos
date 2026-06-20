@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -65,6 +66,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -135,12 +137,12 @@ fun DataStoreDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("DataStore") },
+                title = { Text(stringResource(R.string.app_datastore_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -231,22 +233,21 @@ private fun DataStoreOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "What is DataStore?",
+                    text = stringResource(R.string.app_datastore_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "DataStore is a Jetpack data storage solution that replaces " +
-                    "SharedPreferences. It provides two implementations:",
+                text = stringResource(R.string.app_datastore_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "\u2022 Preferences DataStore \u2014 stores key-value pairs (like SharedPreferences)\n" +
-                    "\u2022 Proto DataStore \u2014 stores typed objects using Protocol Buffers",
+                text = "\u2022 ${stringResource(R.string.app_datastore_overview_prefs)}\n" +
+                    "\u2022 ${stringResource(R.string.app_datastore_overview_proto)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -264,17 +265,17 @@ private fun DsComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "SharedPreferences vs DataStore",
+                text = stringResource(R.string.app_datastore_comparison_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            DsComparisonRow("Async I/O", "No (sync, can cause ANR)", "Yes (Flow-based)")
-            DsComparisonRow("Type Safety", "No (unchecked casts)", "Yes (typed keys)")
-            DsComparisonRow("Error Handling", "No error signals", "Throws exceptions properly")
-            DsComparisonRow("Data Consistency", "Not guaranteed", "Transactional (ACID)")
-            DsComparisonRow("Coroutines", "Not supported", "First-class support")
-            DsComparisonRow("Migration", "N/A", "Can migrate from SharedPreferences")
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_async), stringResource(R.string.app_datastore_comparison_async_sp), stringResource(R.string.app_datastore_comparison_async_ds))
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_type_safety), stringResource(R.string.app_datastore_comparison_type_safety_sp), stringResource(R.string.app_datastore_comparison_type_safety_ds))
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_error), stringResource(R.string.app_datastore_comparison_error_sp), stringResource(R.string.app_datastore_comparison_error_ds))
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_consistency), stringResource(R.string.app_datastore_comparison_consistency_sp), stringResource(R.string.app_datastore_comparison_consistency_ds))
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_coroutines), stringResource(R.string.app_datastore_comparison_coroutines_sp), stringResource(R.string.app_datastore_comparison_coroutines_ds))
+            DsComparisonRow(stringResource(R.string.app_datastore_comparison_migration), stringResource(R.string.app_datastore_comparison_migration_sp), stringResource(R.string.app_datastore_comparison_migration_ds))
         }
     }
 }
@@ -293,7 +294,7 @@ private fun DsComparisonRow(feature: String, sharedPrefs: String, datastore: Str
         )
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "  SharedPreferences: $sharedPrefs",
+                text = "  ${stringResource(R.string.app_datastore_shared_prefs_prefix)} $sharedPrefs",
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFC62828),
                 modifier = Modifier.weight(1f),
@@ -301,7 +302,7 @@ private fun DsComparisonRow(feature: String, sharedPrefs: String, datastore: Str
         }
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "  DataStore: $datastore",
+                text = "  ${stringResource(R.string.app_datastore_ds_prefix)} $datastore",
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF2E7D32),
                 modifier = Modifier.weight(1f),
@@ -338,15 +339,14 @@ private fun SettingsCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Interactive Settings (Preferences DataStore)",
+                    text = stringResource(R.string.app_datastore_settings_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Toggle switches and type text to save preferences " +
-                    "asynchronously using DataStore. Values persist across app restarts.",
+                text = stringResource(R.string.app_datastore_settings_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -358,7 +358,7 @@ private fun SettingsCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Dark Mode", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.app_datastore_dark_mode), style = MaterialTheme.typography.bodyMedium)
                 Switch(checked = darkMode, onCheckedChange = onDarkModeChange)
             }
 
@@ -368,7 +368,7 @@ private fun SettingsCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Notifications", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.app_datastore_notifications), style = MaterialTheme.typography.bodyMedium)
                 Switch(checked = notifications, onCheckedChange = onNotificationsChange)
             }
 
@@ -387,7 +387,7 @@ private fun SettingsCard(
                         else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Auto Sync", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.app_datastore_auto_sync), style = MaterialTheme.typography.bodyMedium)
                 }
                 Switch(checked = autoSync, onCheckedChange = onAutoSyncChange)
             }
@@ -398,7 +398,7 @@ private fun SettingsCard(
             TextField(
                 value = usernameInput,
                 onValueChange = onUsernameChange,
-                label = { Text("Username") },
+                label = { Text(stringResource(R.string.app_datastore_username)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
@@ -413,7 +413,7 @@ private fun SettingsCard(
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
-                        text = "Current stored values:",
+                        text = stringResource(R.string.app_datastore_current_values),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -441,15 +441,13 @@ private fun DsDataFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Data Flow: DataStore \u2192 Flow \u2192 Compose UI",
+                text = stringResource(R.string.app_datastore_flow_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "DataStore exposes data as a Kotlin Flow. In Compose, " +
-                    "use collectAsState() to convert the Flow into a Compose State " +
-                    "that triggers recomposition when the value changes.",
+                text = stringResource(R.string.app_datastore_flow_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -483,7 +481,7 @@ private fun DataStoreCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

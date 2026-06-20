@@ -64,6 +64,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Share Target API / Direct Share on Android 13+.
@@ -122,12 +124,12 @@ fun ShareTargetDemoScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Photo Editor") },
+                title = { Text(stringResource(R.string.app_share_photo_editor)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -228,32 +230,26 @@ private fun ShareTargetOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Share Target API",
+                    text = stringResource(R.string.app_share_target_api),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "On Android 13+, apps can publish share targets that appear " +
-                    "directly in the system share sheet. This replaces the deprecated " +
-                    "ChooserTargetService with ShortcutManager-based share targets.",
+                text = stringResource(R.string.app_share_target_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Share Target Flow:",
+                text = stringResource(R.string.app_share_target_flow),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "1. Define share-target in shortcuts.xml\n" +
-                    "2. Publish dynamic shortcuts via ShortcutManager\n" +
-                    "3. System shows your app in the share sheet\n" +
-                    "4. User selects your app → receive ACTION_SEND intent\n" +
-                    "5. Process the shared content",
+                text = stringResource(R.string.app_share_target_flow_steps),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -286,7 +282,7 @@ private fun ReceivedContentCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Received Shared Content",
+                    text = stringResource(R.string.app_share_received_content),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -308,7 +304,7 @@ private fun ReceivedContentCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "MIME Type: $intentType",
+                            text = stringResource(R.string.app_share_mime_type, intentType),
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                         )
@@ -318,7 +314,7 @@ private fun ReceivedContentCard(
                 // Show subject
                 if (sharedSubject != null) {
                     Text(
-                        text = "Subject: $sharedSubject",
+                        text = stringResource(R.string.app_share_subject, sharedSubject),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -358,7 +354,7 @@ private fun ReceivedContentCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Image URI: $sharedStream",
+                                text = stringResource(R.string.app_share_image_uri, sharedStream),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontFamily = FontFamily.Monospace,
                                 color = Color(0xFF2E7D32),
@@ -368,8 +364,7 @@ private fun ReceivedContentCard(
                 }
             } else {
                 Text(
-                    text = "No shared content received yet. Try sharing text or an image " +
-                        "from another app to this one, or use the simulate buttons below.",
+                    text = stringResource(R.string.app_share_no_content_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -391,14 +386,13 @@ private fun SimulateShareCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Simulate Sharing",
+                text = stringResource(R.string.app_share_simulate_sharing),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Test the share sheet by sending content from this app. " +
-                    "You can also share content FROM another app TO this app.",
+                text = stringResource(R.string.app_share_simulate_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -417,7 +411,7 @@ private fun SimulateShareCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Share Text", maxLines = 1)
+                    Text(stringResource(R.string.app_share_share_text), maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onSimulateImage,
@@ -429,7 +423,7 @@ private fun SimulateShareCard(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Share Image", maxLines = 1)
+                    Text(stringResource(R.string.app_share_share_image), maxLines = 1)
                 }
             }
         }
@@ -446,14 +440,13 @@ private fun ShareTargetXmlCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Share Target XML Resource",
+                text = stringResource(R.string.app_share_xml_resource),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Define your share target in res/xml/shortcuts.xml. This tells " +
-                    "the system your app can receive specific content types:",
+                text = stringResource(R.string.app_share_xml_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -477,15 +470,13 @@ private fun ShareTargetXmlCard() {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Key elements:",
+                text = stringResource(R.string.app_share_key_elements),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "• targetClass: Activity that handles the shared content\n" +
-                    "• data/mimeType: Content types your app accepts\n" +
-                    "• category: Must match the shortcut's category",
+                text = stringResource(R.string.app_share_key_elements_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -503,14 +494,13 @@ private fun ShortcutsXmlCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Publishing Dynamic Shortcuts",
+                text = stringResource(R.string.app_share_publishing_shortcuts),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Publish shortcuts dynamically via ShortcutManager to appear " +
-                    "in the share sheet:",
+                text = stringResource(R.string.app_share_publishing_shortcuts_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -549,13 +539,13 @@ private fun HandlingIntentCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Handling Shared Content",
+                text = stringResource(R.string.app_share_handling_content),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Handle ACTION_SEND and ACTION_SEND_MULTIPLE in your Activity:",
+                text = stringResource(R.string.app_share_handling_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -598,34 +588,30 @@ private fun ShareTargetBestPracticesCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Best Practices",
+                text = stringResource(R.string.app_best_practices),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(8.dp))
             BestPracticeRow(
-                "Publish share shortcuts dynamically",
-                "Use ShortcutManager to add/update shortcuts for share targets. " +
-                    "This makes your app appear in the share sheet.",
+                stringResource(R.string.app_share_bp_publish_shortcuts),
+                stringResource(R.string.app_share_bp_publish_shortcuts_desc),
             )
             BestPracticeRow(
-                "Report usage with reportShortcutUsed()",
-                "Call ShortcutManager.reportShortcutUsed() when a share target is used. " +
-                    "This improves ranking in the share sheet.",
+                stringResource(R.string.app_share_bp_report_usage),
+                stringResource(R.string.app_share_bp_report_usage_desc),
             )
             BestPracticeRow(
-                "Handle both text and image shares",
-                "Support multiple MIME types to be useful in more sharing contexts.",
+                stringResource(R.string.app_share_bp_handle_both),
+                stringResource(R.string.app_share_bp_handle_both_desc),
             )
             BestPracticeRow(
-                "Use ChooserTargetService → ShortcutManager migration",
-                "ChooserTargetService is deprecated. Migrate to ShortcutManager-based " +
-                    "share targets for Android 13+ compatibility.",
+                stringResource(R.string.app_share_bp_migration),
+                stringResource(R.string.app_share_bp_migration_desc),
             )
             BestPracticeRow(
-                "Keep shortcuts up to date",
-                "Update or remove shortcuts when share targets change. " +
-                    "Stale shortcuts confuse users.",
+                stringResource(R.string.app_share_bp_keep_updated),
+                stringResource(R.string.app_share_bp_keep_updated_desc),
             )
         }
     }
@@ -671,7 +657,7 @@ private fun ShareTargetCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

@@ -16,6 +16,7 @@
 
 package com.example.android.apis.app
 
+import com.example.android.apis.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -57,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -91,12 +93,12 @@ fun AppArchivingDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("App Archiving") },
+                title = { Text(stringResource(R.string.app_archive_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -155,18 +157,14 @@ fun AppArchivingOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "App Archiving (Android 15+)",
+                    text = stringResource(R.string.app_archive_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 15+ allows the system to archive rarely used apps to " +
-                    "save storage space. When an app is archived, its APK is removed " +
-                    "but the app's data is preserved. The app icon remains visible " +
-                    "with a cloud download indicator, and users can restore the app " +
-                    "by tapping the icon.",
+                text = stringResource(R.string.app_archive_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -179,17 +177,17 @@ fun AppArchivingOverviewCard() {
             ) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text(
-                        text = "Key Facts:",
+                        text = stringResource(R.string.app_archive_key_facts),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2E7D32),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    ArchiveFact("APK is removed, but app data and cache are preserved")
-                    ArchiveFact("App icon remains with cloud download indicator")
-                    ArchiveFact("Users can restore by tapping the archived app icon")
-                    ArchiveFact("App is re-downloaded from the Play Store on restore")
-                    ArchiveFact("All user data is preserved after restoration")
+                    ArchiveFact(stringResource(R.string.app_archive_fact_1))
+                    ArchiveFact(stringResource(R.string.app_archive_fact_2))
+                    ArchiveFact(stringResource(R.string.app_archive_fact_3))
+                    ArchiveFact(stringResource(R.string.app_archive_fact_4))
+                    ArchiveFact(stringResource(R.string.app_archive_fact_5))
                 }
             }
         }
@@ -225,7 +223,7 @@ fun ArchiveRestoreFlowCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Archive / Restore Flow",
+                text = stringResource(R.string.app_archive_flow_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
@@ -234,26 +232,26 @@ fun ArchiveRestoreFlowCard() {
 
             ArchiveFlowStep(
                 step = "1",
-                title = "App is rarely used",
-                description = "System detects the app hasn't been used for an extended period",
+                title = stringResource(R.string.app_archive_step_1_title),
+                description = stringResource(R.string.app_archive_step_1_desc),
                 color = Color(0xFF78909C),
             )
             ArchiveFlowStep(
                 step = "2",
-                title = "System archives the app",
-                description = "APK is removed, data preserved. Icon shows cloud indicator",
+                title = stringResource(R.string.app_archive_step_2_title),
+                description = stringResource(R.string.app_archive_step_2_desc),
                 color = Color(0xFF1565C0),
             )
             ArchiveFlowStep(
                 step = "3",
-                title = "User taps archived icon",
-                description = "System downloads the APK from Play Store and restores the app",
+                title = stringResource(R.string.app_archive_step_3_title),
+                description = stringResource(R.string.app_archive_step_3_desc),
                 color = Color(0xFF2E7D32),
             )
             ArchiveFlowStep(
                 step = "4",
-                title = "App is restored",
-                description = "Full app with all user data is available again",
+                title = stringResource(R.string.app_archive_step_4_title),
+                description = stringResource(R.string.app_archive_step_4_desc),
                 color = Color(0xFF2E7D32),
                 isLast = true,
             )
@@ -335,7 +333,7 @@ fun ArchiveDetectionCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Detecting Archived State",
+                    text = stringResource(R.string.app_archive_detection_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF4A148C),
@@ -343,9 +341,7 @@ fun ArchiveDetectionCard() {
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Your app can detect if it has been restored from an archived " +
-                    "state using PackageInfo.isArchived. This allows you to handle " +
-                    "restoration gracefully:",
+                text = stringResource(R.string.app_archive_detection_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF7B1FA2),
             )
@@ -396,7 +392,7 @@ fun ArchiveVisualCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Storage Impact",
+                    text = stringResource(R.string.app_archive_storage_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100),
@@ -406,7 +402,7 @@ fun ArchiveVisualCard() {
 
             // Before archiving
             StorageComparison(
-                label = "Before Archiving",
+                label = stringResource(R.string.app_archive_before),
                 apkSize = "~50 MB",
                 dataSize = "~10 MB",
                 totalSize = "~60 MB",
@@ -417,7 +413,7 @@ fun ArchiveVisualCard() {
 
             // After archiving
             StorageComparison(
-                label = "After Archiving",
+                label = stringResource(R.string.app_archive_after),
                 apkSize = "0 MB (removed)",
                 dataSize = "~10 MB (preserved)",
                 totalSize = "~10 MB",
@@ -443,7 +439,7 @@ fun ArchiveVisualCard() {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Archiving can save up to ~80% of app storage space",
+                        text = stringResource(R.string.app_archive_saving_note),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = Color(0xFF2E7D32),
@@ -522,19 +518,19 @@ fun ArchiveBestPracticesCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Best Practices",
+                    text = stringResource(R.string.app_best_practices),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF2E7D32),
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            ArchiveBestPractice("Handle restoration gracefully - check isArchived on startup")
-            ArchiveBestPractice("Preserve user data in local storage or backup service")
-            ArchiveBestPractice("Re-initialize any runtime state after restoration")
-            ArchiveBestPractice("Don't assume the app has been running continuously")
-            ArchiveBestPractice("Test your app's behavior after archive/restore cycle")
-            ArchiveBestPractice("Consider using Auto Backup for key user data")
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_1))
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_2))
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_3))
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_4))
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_5))
+            ArchiveBestPractice(stringResource(R.string.app_archive_bp_6))
         }
     }
 }
@@ -568,7 +564,7 @@ fun ArchiveCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

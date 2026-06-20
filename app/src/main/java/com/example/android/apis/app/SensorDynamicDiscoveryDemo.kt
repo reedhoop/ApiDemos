@@ -75,6 +75,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 
 /**
  * Demonstrates Sensor Dynamic Discovery on Android.
@@ -194,10 +196,10 @@ fun SensorDynamicDiscoveryDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Sensor Discovery") },
+                title = { Text(stringResource(R.string.app_sensor_discovery_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.app_back_cd))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -210,9 +212,9 @@ fun SensorDynamicDiscoveryDemoScreen(onBack: () -> Unit) {
                 .padding(innerPadding),
         ) {
             TabRow(selectedTabIndex = selectedTab) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Sensors") })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Live Data") })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Dynamic") })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text(stringResource(R.string.app_sensor_tab_sensors)) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text(stringResource(R.string.app_sensor_tab_live_data)) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text(stringResource(R.string.app_sensor_tab_dynamic)) })
             }
 
             when (selectedTab) {
@@ -254,10 +256,9 @@ fun SensorListTab() {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            Text("Available Sensors", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_sensor_available_sensors), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "${sensors.size} sensors found on this device.\n" +
-                "Grouped by category below.",
+                stringResource(R.string.app_sensor_sensors_found, sensors.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -312,16 +313,16 @@ fun SensorCard(sensor: SensorInfo) {
             Text(sensor.name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SensorDetail("Vendor", sensor.vendor)
-                SensorDetail("Version", "${sensor.version}")
+                SensorDetail(stringResource(R.string.app_sensor_vendor), sensor.vendor)
+                SensorDetail(stringResource(R.string.app_sensor_version), "${sensor.version}")
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SensorDetail("Range", "%.2f".format(sensor.range))
-                SensorDetail("Resolution", "%.6f".format(sensor.resolution))
+                SensorDetail(stringResource(R.string.app_sensor_range), "%.2f".format(sensor.range))
+                SensorDetail(stringResource(R.string.app_sensor_resolution), "%.6f".format(sensor.resolution))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SensorDetail("Power", "%.1f mA".format(sensor.power))
-                SensorDetail("Min Delay", "${sensor.minDelay} μs")
+                SensorDetail(stringResource(R.string.app_sensor_power), "%.1f mA".format(sensor.power))
+                SensorDetail(stringResource(R.string.app_sensor_min_delay), "${sensor.minDelay} μs")
             }
         }
     }
@@ -384,10 +385,9 @@ fun LiveDataTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Real-Time Sensor Data", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_sensor_realtime_data), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Select a sensor to view live data values.\n" +
-                "Data updates in real-time from the hardware.",
+                stringResource(R.string.app_sensor_realtime_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -396,7 +396,7 @@ fun LiveDataTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Select Sensor", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_sensor_select_sensor), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     LazyColumn(modifier = Modifier.height(200.dp)) {
                         items(sensors.size) { index ->
@@ -464,7 +464,7 @@ fun LiveDataTab() {
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         if (sensorValues.isEmpty()) {
-                            Text("Waiting for data...", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text(stringResource(R.string.app_sensor_waiting_data), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
                         } else {
                             val axisLabels = listOf("X", "Y", "Z", "W", "5th", "6th")
                             sensorValues.forEachIndexed { index, value ->
@@ -493,12 +493,12 @@ fun LiveDataTab() {
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                "Updates: $updateCount",
+                                stringResource(R.string.app_sensor_updates, updateCount),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
                             )
                             Text(
-                                "Range: ±${selectedSensor.maximumRange}",
+                                stringResource(R.string.app_sensor_range_value, selectedSensor.maximumRange),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
                             )
@@ -511,16 +511,16 @@ fun LiveDataTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Sensor Types Reference", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_sensor_types_reference), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_ACCELEROMETER", "Device acceleration (m/s²)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_GYROSCOPE", "Device rotation rate (rad/s)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_MAGNETIC_FIELD", "Ambient magnetic field (μT)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_LIGHT", "Ambient light level (lx)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_PRESSURE", "Atmospheric pressure (hPa)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_PROXIMITY", "Object distance (cm)") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_STEP_COUNTER", "Steps since boot") }
-                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_GRAVITY", "Gravity force (m/s²)") }
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_ACCELEROMETER", stringResource(R.string.app_sensor_type_accel_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_GYROSCOPE", stringResource(R.string.app_sensor_type_gyro_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_MAGNETIC_FIELD", stringResource(R.string.app_sensor_type_mag_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_LIGHT", stringResource(R.string.app_sensor_type_light_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_PRESSURE", stringResource(R.string.app_sensor_type_pressure_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_PROXIMITY", stringResource(R.string.app_sensor_type_proximity_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_STEP_COUNTER", stringResource(R.string.app_sensor_type_step_desc)) } // Demo: sensor constant
+                    Row(modifier = Modifier.fillMaxWidth()) { SensorTypeRef("TYPE_GRAVITY", stringResource(R.string.app_sensor_type_gravity_desc)) } // Demo: sensor constant
                 }
             }
         }
@@ -562,11 +562,9 @@ fun DynamicSensorTab() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Dynamic Sensor Discovery", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.app_sensor_dynamic_discovery), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Android supports hot-pluggable sensors (e.g., external USB\n" +
-                "sensors, wearable sensors). Register a DynamicSensorCallback\n" +
-                "to detect when sensors are connected or disconnected at runtime.",
+                stringResource(R.string.app_sensor_dynamic_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -575,13 +573,13 @@ fun DynamicSensorTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("How It Works", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_sensor_how_it_works), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("1. Get SensorManager from system service")
-                    Text("2. Register DynamicSensorCallback")
-                    Text("3. onDynamicSensorConnected() fires when a new sensor appears")
-                    Text("4. onDynamicSensorDisconnected() fires when a sensor is removed")
-                    Text("5. Use getDynamicSensorList() for runtime-discovered sensors only")
+                    Text(stringResource(R.string.app_sensor_step1))
+                    Text(stringResource(R.string.app_sensor_step2))
+                    Text(stringResource(R.string.app_sensor_step3))
+                    Text(stringResource(R.string.app_sensor_step4))
+                    Text(stringResource(R.string.app_sensor_step5))
                 }
             }
         }
@@ -589,19 +587,17 @@ fun DynamicSensorTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Event Log", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_sensor_event_log), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Explore, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Monitoring for dynamic sensor changes...", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.app_sensor_monitoring_changes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     if (eventLog.isEmpty()) {
                         Text(
-                            "No dynamic sensor events detected yet.\n\n" +
-                            "Try connecting an external USB sensor or\n" +
-                            "wearable device to see events appear here.",
+                            stringResource(R.string.app_sensor_no_events_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -617,7 +613,7 @@ fun DynamicSensorTab() {
                                     ),
                                 ) {
                                     Text(
-                                        if (isConnected) "CONNECTED" else "DISCONNECTED",
+                                        if (isConnected) stringResource(R.string.app_sensor_connected) else stringResource(R.string.app_sensor_disconnected),
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (isConnected) Color(0xFF4CAF50) else Color(0xFFF44336),
@@ -636,7 +632,7 @@ fun DynamicSensorTab() {
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Code Reference", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_code_reference), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Card(
                         shape = RoundedCornerShape(8.dp),
@@ -682,12 +678,12 @@ val dynamicSensors =
         item {
             Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Common Dynamic Sensors", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.app_sensor_common_dynamic), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DynamicSensorRef("USB Sensors", "External environmental sensors via USB-C")
-                    DynamicSensorRef("Wearable Sensors", "Heart rate, SpO2 from smartwatches")
-                    DynamicSensorRef("BLE Sensors", "Temperature, humidity via Bluetooth LE")
-                    DynamicSensorRef("Dock Sensors", "Sensors in docking stations")
+                    DynamicSensorRef(stringResource(R.string.app_sensor_usb_sensors), stringResource(R.string.app_sensor_usb_sensors_desc))
+                    DynamicSensorRef(stringResource(R.string.app_sensor_wearable_sensors), stringResource(R.string.app_sensor_wearable_sensors_desc))
+                    DynamicSensorRef(stringResource(R.string.app_sensor_ble_sensors), stringResource(R.string.app_sensor_ble_sensors_desc))
+                    DynamicSensorRef(stringResource(R.string.app_sensor_dock_sensors), stringResource(R.string.app_sensor_dock_sensors_desc))
                 }
             }
         }

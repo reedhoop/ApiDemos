@@ -67,9 +67,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.android.apis.R
 
 /**
  * Demonstrates the Android 16 Live Updates notification style.
@@ -107,14 +109,12 @@ data class DeliveryStep(
 fun LiveUpdatesDemoScreen(onBack: () -> Unit) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
-    val deliverySteps = remember {
-        listOf(
-            DeliveryStep("Order Placed", Icons.Filled.Restaurant, "Your order has been received"),
-            DeliveryStep("Preparing", Icons.Filled.Timer, "The restaurant is preparing your food"),
-            DeliveryStep("On the Way", Icons.Filled.DeliveryDining, "Your driver is heading to you"),
-            DeliveryStep("Delivered", Icons.Filled.CheckCircle, "Your food has arrived!"),
+    val deliverySteps = listOf(
+            DeliveryStep(stringResource(R.string.app_lu_step_order_placed), Icons.Filled.Restaurant, stringResource(R.string.app_lu_step_order_placed_desc)),
+            DeliveryStep(stringResource(R.string.app_lu_step_preparing), Icons.Filled.Timer, stringResource(R.string.app_lu_step_preparing_desc)),
+            DeliveryStep(stringResource(R.string.app_lu_step_on_the_way), Icons.Filled.DeliveryDining, stringResource(R.string.app_lu_step_on_the_way_desc)),
+            DeliveryStep(stringResource(R.string.app_lu_step_delivered), Icons.Filled.CheckCircle, stringResource(R.string.app_lu_step_delivered_desc)),
         )
-    }
 
     var currentStep by remember { mutableIntStateOf(-1) }
 
@@ -122,12 +122,12 @@ fun LiveUpdatesDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Live Updates") },
+                title = { Text(stringResource(R.string.app_live_updates_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
@@ -192,17 +192,14 @@ fun LiveUpdatesOverviewCard() {
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Live Updates (Android 16)",
+                    text = stringResource(R.string.app_lu_overview_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Live Updates is a new notification style introduced in Android 16, " +
-                    "similar to iOS Live Activity. It enables real-time progress tracking " +
-                    "directly in the notification shade, keeping users informed without " +
-                    "opening the app.",
+                text = stringResource(R.string.app_lu_overview_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -214,8 +211,7 @@ fun LiveUpdatesOverviewCard() {
                 shape = MaterialTheme.shapes.small,
             ) {
                 Text(
-                    text = "Note: This is an informational demo. Live Updates API requires " +
-                        "Android 16+ (API 36+) device support.",
+                    text = stringResource(R.string.app_lu_overview_note),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFF5D4037),
                     modifier = Modifier.padding(8.dp),
@@ -235,7 +231,7 @@ fun LiveUpdatesComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Traditional vs Live Updates",
+                text = stringResource(R.string.app_lu_comparison_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF0D47A1),
@@ -294,14 +290,14 @@ fun DeliverySimulationCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Food Delivery Simulation",
+                text = stringResource(R.string.app_lu_delivery_sim_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFFE65100),
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Simulate a live update notification tracking a food delivery:",
+                text = stringResource(R.string.app_lu_delivery_sim_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFFBF360C),
             )
@@ -385,7 +381,7 @@ fun DeliverySimulationCard(
                     ),
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Next Step")
+                    Text(stringResource(R.string.app_lu_next_step))
                 }
                 Button(
                     onClick = { onStepChange(-1) },
@@ -395,7 +391,7 @@ fun DeliverySimulationCard(
                     ),
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Reset")
+                    Text(stringResource(R.string.app_lu_reset))
                 }
             }
         }
@@ -412,24 +408,23 @@ fun LiveUpdatesNotificationStyleCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Notification.Style for Live Updates",
+                text = stringResource(R.string.app_lu_notif_style_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Android 16 introduces a new Notification.Style specifically " +
-                    "designed for live updates. Key characteristics:",
+                text = stringResource(R.string.app_lu_notif_style_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF2E7D32),
             )
             Spacer(modifier = Modifier.height(6.dp))
-            BulletPointLive("Stays visible and pinned in the notification shade")
-            BulletPointLive("Supports real-time progress indicators")
-            BulletPointLive("Can be updated in-place without replacing the notification")
-            BulletPointLive("Provides inline actions for quick interaction")
-            BulletPointLive("System manages the lifecycle and visibility")
+            BulletPointLive(stringResource(R.string.app_lu_notif_bullet_1))
+            BulletPointLive(stringResource(R.string.app_lu_notif_bullet_2))
+            BulletPointLive(stringResource(R.string.app_lu_notif_bullet_3))
+            BulletPointLive(stringResource(R.string.app_lu_notif_bullet_4))
+            BulletPointLive(stringResource(R.string.app_lu_notif_bullet_5))
         }
     }
 }
@@ -463,17 +458,17 @@ fun LiveUpdatesApiPatternCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Typical Use Cases",
+                text = stringResource(R.string.app_lu_use_cases_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF4A148C),
             )
             Spacer(modifier = Modifier.height(8.dp))
-            UseCaseEntry("Food Delivery", "Track order status from kitchen to door")
-            UseCaseEntry("Ride-Hailing", "See driver location and ETA in real-time")
-            UseCaseEntry("Sports Scores", "Follow live game scores and plays")
-            UseCaseEntry("Transit", "Track bus/train arrival times")
-            UseCaseEntry("Workout", "Monitor active exercise session progress")
+            UseCaseEntry(stringResource(R.string.app_lu_uc_food_delivery), stringResource(R.string.app_lu_uc_food_delivery_desc))
+            UseCaseEntry(stringResource(R.string.app_lu_uc_ride_hailing), stringResource(R.string.app_lu_uc_ride_hailing_desc))
+            UseCaseEntry(stringResource(R.string.app_lu_uc_sports), stringResource(R.string.app_lu_uc_sports_desc))
+            UseCaseEntry(stringResource(R.string.app_lu_uc_transit), stringResource(R.string.app_lu_uc_transit_desc))
+            UseCaseEntry(stringResource(R.string.app_lu_uc_workout), stringResource(R.string.app_lu_uc_workout_desc))
         }
     }
 }
@@ -514,7 +509,7 @@ fun LiveUpdatesCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,

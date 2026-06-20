@@ -132,4 +132,9 @@
     <string name="views_alert_dialog_password_hint">密码</string>
     <string name="views_animation_password_hint">密码</string>
 
+    <!-- ===== Phase 12c: New Kotlin Demo contentDescription ===== -->
+    <string name="app_photo_picker_profile_photo_cd">个人资料照片</string>
+    <string name="app_photo_picker_change_photo_cd">更换照片</string>
+    <string name="app_photo_picker_remove_cd">移除</string>
+
 </resources>

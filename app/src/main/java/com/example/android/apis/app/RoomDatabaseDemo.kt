@@ -81,6 +81,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.res.stringResource
+import com.example.android.apis.R
 import java.util.UUID
 
 /**
@@ -189,29 +191,29 @@ fun RoomDatabaseDemoScreen(onBack: () -> Unit) {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Room Database") },
+                title = { Text(stringResource(R.string.app_room_db_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.app_back_cd),
                         )
                     }
                 },
                 actions = {
                     IconButton(onClick = { showAddDialog = true }) {
-                        Icon(Icons.Filled.Add, contentDescription = "Add Task")
-                    }
-                },
-                scrollBehavior = scrollBehavior,
-            )
-        },
-        floatingActionButton = {
-            if (!showAddDialog) {
-                androidx.compose.material3.FloatingActionButton(
-                    onClick = { showAddDialog = true },
-                ) {
-                    Icon(Icons.Filled.Add, contentDescription = "Add Task")
+                        Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.app_room_db_add_task))
+                }
+            },
+            scrollBehavior = scrollBehavior,
+        )
+    },
+    floatingActionButton = {
+        if (!showAddDialog) {
+            androidx.compose.material3.FloatingActionButton(
+                onClick = { showAddDialog = true },
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.app_room_db_add_task))
                 }
             }
         },
@@ -240,7 +242,7 @@ fun RoomDatabaseDemoScreen(onBack: () -> Unit) {
             item {
                 Column {
                     Text(
-                        text = "Filter by Priority",
+                        text = stringResource(R.string.app_room_db_filter_by_priority),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
@@ -250,14 +252,14 @@ fun RoomDatabaseDemoScreen(onBack: () -> Unit) {
                         FilterChip(
                             selected = selectedPriority == null,
                             onClick = { selectedPriority = null },
-                            label = { Text("All (${stats.total})") },
+                            label = { Text(stringResource(R.string.app_room_db_all_count, stats.total)) },
                         )
                         TaskPriority.entries.forEach { prio ->
                             FilterChip(
                                 selected = selectedPriority == prio,
                                 onClick = { selectedPriority = prio },
                                 label = {
-                                    Text("${prio.name} (${stats.byPriority[prio] ?: 0})")
+                                    Text("${prio.name} (${stats.byPriority[prio] ?: 0})") // Demo: priority enum name
                                 },
                             )
                         }
@@ -288,7 +290,7 @@ fun RoomDatabaseDemoScreen(onBack: () -> Unit) {
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = if (tasks.isEmpty()) "No tasks yet" else "No tasks match filter",
+                                text = if (tasks.isEmpty()) stringResource(R.string.app_room_db_no_tasks) else stringResource(R.string.app_room_db_no_tasks_match),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -296,7 +298,7 @@ fun RoomDatabaseDemoScreen(onBack: () -> Unit) {
                             FilledTonalButton(onClick = { showAddDialog = true }) {
                                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Add Task")
+                                Text(stringResource(R.string.app_room_db_add_task))
                             }
                         }
                     }
@@ -361,25 +363,23 @@ private fun RoomOverviewCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Room Persistence Library",
+                text = stringResource(R.string.app_room_db_persistence_library),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Room provides an abstraction layer over SQLite to allow fluent database " +
-                    "access while harnessing the full power of SQLite. It is the recommended " +
-                    "approach for data persistence in Android apps.",
+                text = stringResource(R.string.app_room_db_persistence_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoBadge("Type-Safe SQL")
-                InfoBadge("Compile-Time Checks")
-                InfoBadge("Flow Support")
-                InfoBadge("Migration")
+                InfoBadge(stringResource(R.string.app_room_db_type_safe_sql))
+                InfoBadge(stringResource(R.string.app_room_db_compile_time_checks))
+                InfoBadge(stringResource(R.string.app_room_db_flow_support))
+                InfoBadge(stringResource(R.string.app_room_db_migration))
             }
         }
     }
@@ -409,7 +409,7 @@ private fun RoomArchitectureCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Room Architecture",
+                text = stringResource(R.string.app_room_db_architecture),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -417,12 +417,12 @@ private fun RoomArchitectureCard() {
             Spacer(modifier = Modifier.height(12.dp))
             // Architecture flow
             val layers = listOf(
-                "Entity" to "Annotated data class representing a table",
-                "DAO" to "Data Access Object - defines SQL queries",
-                "Database" to "RoomDatabase holder, version & migrations",
-                "Repository" to "Single source of truth, mediates DAO",
-                "ViewModel" to "Holds UI state, survives config changes",
-                "UI (Compose)" to "Observes StateFlow/LiveData reactively",
+                stringResource(R.string.app_room_db_layer_entity) to stringResource(R.string.app_room_db_layer_entity_desc),
+                stringResource(R.string.app_room_db_layer_dao) to stringResource(R.string.app_room_db_layer_dao_desc),
+                stringResource(R.string.app_room_db_layer_database) to stringResource(R.string.app_room_db_layer_database_desc),
+                stringResource(R.string.app_room_db_layer_repository) to stringResource(R.string.app_room_db_layer_repository_desc),
+                stringResource(R.string.app_room_db_layer_viewmodel) to stringResource(R.string.app_room_db_layer_viewmodel_desc),
+                stringResource(R.string.app_room_db_layer_ui) to stringResource(R.string.app_room_db_layer_ui_desc),
             )
             layers.forEachIndexed { index, (name, desc) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -480,7 +480,7 @@ private fun TaskStatsCard(stats: TaskStats) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Task Statistics",
+                text = stringResource(R.string.app_room_db_task_statistics),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
@@ -490,9 +490,9 @@ private fun TaskStatsCard(stats: TaskStats) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
-                StatItem("Total", stats.total, MaterialTheme.colorScheme.primary)
-                StatItem("Done", stats.completed, MaterialTheme.colorScheme.tertiary)
-                StatItem("Pending", stats.total - stats.completed, MaterialTheme.colorScheme.error)
+                StatItem(stringResource(R.string.app_room_db_stat_total), stats.total, MaterialTheme.colorScheme.primary)
+                StatItem(stringResource(R.string.app_room_db_stat_done), stats.completed, MaterialTheme.colorScheme.tertiary)
+                StatItem(stringResource(R.string.app_room_db_stat_pending), stats.total - stats.completed, MaterialTheme.colorScheme.error)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Row(
@@ -539,7 +539,7 @@ private fun PriorityStat(priority: TaskPriority, count: Int) {
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = "${priority.name}: $count",
+            text = "${priority.name}: $count", // Demo: priority enum name
             style = MaterialTheme.typography.labelMedium,
         )
     }
@@ -588,7 +588,7 @@ private fun TaskItemCard(
             IconButton(onClick = onToggleComplete, modifier = Modifier.size(32.dp)) {
                 Icon(
                     imageVector = if (task.isCompleted) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
-                    contentDescription = if (task.isCompleted) "Completed" else "Incomplete",
+                    contentDescription = if (task.isCompleted) stringResource(R.string.app_room_db_completed) else stringResource(R.string.app_room_db_incomplete),
                     tint = if (task.isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                     modifier = Modifier.size(24.dp),
                 )
@@ -623,7 +623,7 @@ private fun TaskItemCard(
                 contentColor = priorityColor,
             ) {
                 Text(
-                    text = task.priority.name,
+                    text = task.priority.name, // Demo: priority enum name
                     modifier = Modifier.padding(horizontal = 6.dp),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
@@ -636,7 +636,7 @@ private fun TaskItemCard(
             IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = "Delete",
+                    contentDescription = stringResource(R.string.app_room_db_delete),
                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp),
                 )
@@ -657,25 +657,25 @@ private fun AddTaskDialog(
 
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add New Task") },
+        title = { Text(stringResource(R.string.app_room_db_add_new_task)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") },
+                    label = { Text(stringResource(R.string.app_room_db_title_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description") },
+                    label = { Text(stringResource(R.string.app_room_db_description_label)) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    text = "Priority",
+                    text = stringResource(R.string.app_room_db_priority),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -684,7 +684,7 @@ private fun AddTaskDialog(
                         FilterChip(
                             selected = priority == prio,
                             onClick = { priority = prio },
-                            label = { Text(prio.name) },
+                            label = { Text(prio.name) }, // Demo: priority enum name
                         )
                     }
                 }
@@ -695,12 +695,12 @@ private fun AddTaskDialog(
                 onClick = { if (title.isNotBlank()) onAdd(title, description, priority) },
                 enabled = title.isNotBlank(),
             ) {
-                Text("Add")
+                Text(stringResource(R.string.app_room_db_add))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(android.R.string.cancel))
             }
         },
     )
@@ -716,15 +716,14 @@ private fun RoomMigrationCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Database Migration",
+                text = stringResource(R.string.app_room_db_migration_title),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "When you change your database schema, you must provide a migration " +
-                    "so users don't lose their data. Room validates migrations at compile time.",
+                text = stringResource(R.string.app_room_db_migration_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -760,7 +759,7 @@ private fun RoomCodeReferenceCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Code Reference",
+                text = stringResource(R.string.app_code_reference),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
